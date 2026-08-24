@@ -134,6 +134,44 @@ blocks**.
 
 So the realistic ceiling for this index is somewhere near 87 — not 168.
 
+## Current state of the index
+
+| | |
+|---|---:|
+| block types in the index | 168 |
+| **mapped to a KB block** | **17** |
+| documented as *not* a function block | 75 |
+| still open | 76 |
+
+The 75 are not a gap: hardware wrappers (`TreeSensor`, `DaliGroup`), references
+(`InputRef`, `OutputRef`), system sources (`Sunrise`, `SunAzimuth`, `Minute`) and
+elementary gates (`Not`, `OffDelay`) have nothing in the KB to link to, and each carries
+the reasoning for why.
+
+Every mapping below survived three independent steps — a semantic proposal, an adversarial
+attempt to refute it, and a structural check on port counts — with all three stored as
+evidence in [`data/types.json`](../data/types.json).
+
+| config type | KB block |
+|---|---|
+| `Alarm` | Burglar Alarm |
+| `AlarmChain` | Alarm Chain |
+| `ClimateControllerUS` | HVAC Controller |
+| `EFM` | Energy Flow Monitor |
+| `EdgeDetection` | Edge Detection |
+| `HeatIRoomController2` | Intelligent Room Controller |
+| `Intercom` | Intercom |
+| `LightController2` | Lighting Controller |
+| `MeterAbsBi` | Meter Bidirectional |
+| `MeterAbsSt` | Meter & Storage |
+| `MeterAbsUni` | Meter |
+| `MusicPlayer` | Audio Player |
+| `PButtonT` | Push Button |
+| `PushButton` | Push Button |
+| `RoofWindow` | Window |
+| `ShadeRoof` | Roof Window Shading |
+| `Tablet` | Tablet |
+
 ## What is available now
 
 | | |

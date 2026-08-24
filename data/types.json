@@ -1652,6 +1652,7 @@
       "uuidSeqencing"
     ],
     "kb": "https://www.loxone.com/enen/kb/lighting-controller/",
+    "kb_name": "Lighting Controller",
     "ports": [
       "AQ1",
       "AQ10",
