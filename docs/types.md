@@ -21,7 +21,7 @@ deliberately left blank rather than filled with plausible-looking links.
 |---|---:|---|
 | `Access` | 8 |  |
 | `Actor` | 1 |  |
-| `Alarm` | 48 |  |
+| `Alarm` | 48 | [docs](https://www.loxone.com/enen/kb/burglar-alarm/) |
 | `AlarmChain` | 26 | [docs](https://www.loxone.com/enen/kb/alarm-chain/) |
 | `AnalogInputCaption` | 0 |  |
 | `AnalogOutputCaption` | 0 |  |
@@ -41,7 +41,7 @@ deliberately left blank rather than filled with plausible-looking links.
 | `CategoryCaption` | 0 |  |
 | `CentralLight` | 24 |  |
 | `CentralShade` | 18 |  |
-| `ClimateControllerUS` | 32 |  |
+| `ClimateControllerUS` | 32 | [docs](https://www.loxone.com/enen/kb/hvac-controller/) |
 | `Code16` | 34 |  |
 | `Constant` | 1 |  |
 | `ConstantCaption` | 0 |  |
@@ -60,7 +60,7 @@ deliberately left blank rather than filled with plausible-looking links.
 | `DigitalIn` | 2 |  |
 | `Dimmer` | 1 |  |
 | `Document` | 0 |  |
-| `EFM` | 19 |  |
+| `EFM` | 19 | [docs](https://www.loxone.com/enen/kb/energy-flow-monitor/) |
 | `EdgeDetection` | 5 | [docs](https://www.loxone.com/enen/kb/edge-detection/) |
 | `Eveningtwilight` | 1 |  |
 | `GenAactor` | 1 |  |
@@ -71,7 +71,7 @@ deliberately left blank rather than filled with plausible-looking links.
 | `GenTActor` | 1 |  |
 | `GenTSensor` | 1 |  |
 | `GlobalStates` | 0 |  |
-| `HeatIRoomController2` | 57 |  |
+| `HeatIRoomController2` | 57 | [docs](https://www.loxone.com/enen/kb/intelligent-room-controller/) |
 | `Heatmixer2` | 23 |  |
 | `Hour` | 1 |  |
 | `ImpulseDay` | 1 |  |
@@ -113,9 +113,9 @@ deliberately left blank rather than filled with plausible-looking links.
 | `Memory` | 3 |  |
 | `MemoryCaption` | 0 |  |
 | `MessageCenter` | 0 |  |
-| `MeterAbsBi` | 26 |  |
-| `MeterAbsSt` | 28 |  |
-| `MeterAbsUni` | 15 |  |
+| `MeterAbsBi` | 26 | [docs](https://www.loxone.com/enen/kb/meter-bidirectional/) |
+| `MeterAbsSt` | 28 | [docs](https://www.loxone.com/enen/kb/meter-storage/) |
+| `MeterAbsUni` | 15 | [docs](https://www.loxone.com/enen/kb/meter/) |
 | `Minute` | 1 |  |
 | `Mode` | 2 |  |
 | `ModeCaption` | 0 |  |
@@ -123,7 +123,7 @@ deliberately left blank rather than filled with plausible-looking links.
 | `Morningtwilight` | 1 |  |
 | `MultiClick` | 14 |  |
 | `MusicExt` | 0 |  |
-| `MusicPlayer` | 47 |  |
+| `MusicPlayer` | 47 | [docs](https://www.loxone.com/enen/kb/audio-player/) |
 | `NFCIDCaption` | 0 |  |
 | `NetworkDevice` | 0 |  |
 | `NfcCodeTouch` | 33 |  |
@@ -136,7 +136,7 @@ deliberately left blank rather than filled with plausible-looking links.
 | `OutputRef` | 2 |  |
 | `OutputRefLM` | 2 |  |
 | `OvertempShutdown` | 1 |  |
-| `PButtonT` | 7 |  |
+| `PButtonT` | 7 | [docs](https://www.loxone.com/enen/kb/push-button/) |
 | `Page` | 0 |  |
 | `Permission` | 0 |  |
 | `Place` | 0 |  |
@@ -150,10 +150,10 @@ deliberately left blank rather than filled with plausible-looking links.
 | `Radio` | 26 |  |
 | `RemoteControls` | 0 |  |
 | `RightGroup` | 0 |  |
-| `RoofWindow` | 24 |  |
+| `RoofWindow` | 24 | [docs](https://www.loxone.com/enen/kb/skylight/) |
 | `Second` | 1 |  |
 | `SecondsBoot` | 1 |  |
-| `ShadeRoof` | 38 |  |
+| `ShadeRoof` | 38 | [docs](https://www.loxone.com/enen/kb/skylight-blinds/) |
 | `SmokeAlarm` | 27 |  |
 | `StartPulse` | 1 |  |
 | `State` | 11 |  |

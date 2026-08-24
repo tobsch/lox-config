@@ -8,6 +8,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Ports (Trigger, TrTime, PulseTime, ExternalID, Disable, Q/Qd/TQ) describe an access-control / door-release object (NFC Code Touch, external credential ID, pulsed relay). No access-control block exists in kb_names \u2014 the c",
     "ports": [
       "Disable",
       "ExternalID",
@@ -29,6 +30,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Single input port 'I' and a generic name: this is the actuator/output wrapper object (a physical or virtual output that consumes a signal), not a documented function block. Nothing in the KB list is an unparameterised on",
     "ports": [
       "I"
     ],
@@ -51,7 +53,15 @@
       "WF",
       "WaitAfterRestart"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/burglar-alarm/",
+    "kb_evidence": {
+      "claim": "Ports are a verbatim match for the Loxone \"Alarmanlage\" block documented in English as \"Burglar Alarm\": AQ / AQr (alarm output + delayed-alarm output, confirmed in the KB and forum threads), Active / ActiveDelay / ActiveOO (\"scharf\", \"scharf verzoegert\", \"scha",
+      "method": "semantic proposal \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.88,
+      "refutation_survived": "Semantics line up with the Burglar Alarm block even though the KB uses short abbreviations: arm variants A/Ad/Anp map to Active/ActiveDelay/ActiveOO (each with a P pulse twin), Ca->Confirm plus Sac->AutoConfirm, Ard->Delay, DisPc/no-presence arming->DisMv, and",
+      "shared_name_words": 5
+    },
+    "kb_name": "Burglar Alarm",
     "ports": [
       "AQ",
       "AQr",
@@ -194,6 +204,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Elementary boolean logic gate (I1/I2 -> Q), not a documented function block; the KB documents gates separately from function blocks and no gate names appear in kb_names.",
     "ports": [
       "I1",
       "I2",
@@ -214,6 +225,7 @@
       "gid"
     ],
     "kb": null,
+    "not_a_block": "Generic API/virtual actuator wrapper with a single input 'I' \u2014 an output-object binding to an external API, not a documented function block.",
     "ports": [
       "I"
     ],
@@ -235,6 +247,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Single input 'I' \u2014 a hardware/actuator wrapper for an audio output object, not a function block. The audio function blocks in the KB (Audio Player, Audio Central) have rich port sets (play, volume, source, TTS); a lone '",
     "ports": [
       "I"
     ],
@@ -359,6 +372,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Pure source object with only Q \u2014 a system/infrastructure element (calendar entry / holiday-calendar input used as an operating condition). The KB list contains no calendar function block; time-driven documented blocks (A",
     "ports": [
       "Q"
     ],
@@ -423,6 +437,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "A virtual input fed by the Caller Service (incoming phone call / caller-ID trigger), not a function block. Name is literally \"Caller Virtual In\"; the two outputs Qe/Qm are the plain state outputs of a virtual input objec",
     "ports": [
       "Qe",
       "Qm"
@@ -467,6 +482,7 @@
       "rec"
     ],
     "kb": null,
+    "not_a_block": "Central lighting control block (Sel1..Sel7 scene selectors, InputTriggerUp/Down, EnMove, AlarmClock, Alarm) that fans commands out to many Lighting Controllers. The KB list documents 'Window Central', 'Audio Central' and",
     "ports": [
       "Alarm",
       "AlarmClock",
@@ -507,6 +523,7 @@
       "rec"
     ],
     "kb": null,
+    "not_a_block": "Loxone's central shading block (Zentralbaustein Beschattung). The 'Central*' internal family is confirmed by kb_names containing Window Central, Burglar Alarm Central and Audio Central \u2014 but there is no shading/lighting ",
     "ports": [
       "AutoShade",
       "EnAutoShade",
@@ -540,7 +557,15 @@
       "WF",
       "cCap"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/hvac-controller/",
+    "kb_evidence": {
+      "claim": "US-style forced-air thermostat logic: OutHeat1/OutHeat2 staged heat, OutCompressor, OutCool2, OutEmergency (emergency/auxiliary heat), OutFan/FanDelay, OutHumid, OutValve, HeatAvailable/CoolAvailable, ServiceMode. That is exactly the KB's HVAC Controller (heat",
+      "method": "semantic proposal \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.97,
+      "refutation_survived": "The HVAC Controller page states it is primarily designed for North American HVAC systems, matching the 'US' suffix, and the ports match term for term: W/W1->OutHeat1, W2->OutHeat2, Y->OutCompressor, Y2->OutCool2, E/Emh->OutEmergency/Emergency, G->OutFan, O-B (",
+      "shared_name_words": 9
+    },
+    "kb_name": "HVAC Controller",
     "ports": [
       "Boost",
       "CoolAvailable",
@@ -587,6 +612,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "13 analog inputs and 13 analog outputs (AI1..AI13 / AQ1..AQ13 \u2014 the port list is alphabetically sorted and capped). This exactly matches the Loxone 'Program' block (KB /kb/program/: analog I1-13, O1-13, plus text in/out)",
     "ports": [
       "AI1",
       "AI10",
@@ -671,6 +697,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Hardware wrapper for a DALI actuator/ballast channel on the DALI Extension, not a program function block. Single generic input port I.",
     "ports": [
       "I"
     ],
@@ -718,6 +745,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Hardware wrapper: a group address on the DALI Extension, single I input for the group's brightness/switch value. Not a documented function block.",
     "ports": [
       "I"
     ],
@@ -734,6 +762,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Hardware wrapper for a DALI bus sensor (Q = value, Qe = error/status, the standard Loxone hardware-device port pair). Devices are not function blocks; the KB documents no DALI sensor block.",
     "ports": [
       "Q",
       "Qe"
@@ -748,6 +777,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System clock variable with a single Q output supplying the current date/time. Infrastructure, not a documented function block.",
     "ports": [
       "Q"
     ],
@@ -761,6 +791,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Single digital output Q, no inputs \u2014 a Miniserver system/time state (daylight) used as a source, not a function block. Nothing in the KB list corresponds.",
     "ports": [
       "Q"
     ],
@@ -774,6 +805,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System clock/date value with a single Q output \u2014 an infrastructure/system-variable node (calendar day), not a function block. Nothing in kb_names corresponds.",
     "ports": [
       "Q"
     ],
@@ -787,6 +819,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System clock reference producing the weekday as a value on Q \u2014 an infrastructure/system input object, not a function block.",
     "ports": [
       "Q"
     ],
@@ -805,6 +838,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "The Loxone scheduler / 'Daytimer' (Zeitschaltuhr) control: Mode, Manual, Reset, Qon/Qoff, PulseTime, Remanence, analog outputs AQ/AQm/AQmt for the scheduled value. It is a calendar/timer control documented under Times & ",
     "ports": [
       "AQ",
       "AQm",
@@ -830,6 +864,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Astronomical/system state value (daylight yes/no) provided by the Miniserver, exposed as a single Q. Infrastructure, not a documented function block.",
     "ports": [
       "Q"
     ],
@@ -843,6 +878,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Single Q output, no inputs \u2014 a system/astro sensor value (daylight state) provided by the Miniserver, not a function block. Nothing in kb_names corresponds; Automatic Shading and Lighting Controller consume such a value ",
     "ports": [
       "Q"
     ],
@@ -872,6 +908,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Elementary hardware input wrapper (digital input, Q value + Qe error). Infrastructure, not a documented function block \u2014 'Push Button' etc. are distinct UI/function objects with a full input side.",
     "ports": [
       "Q",
       "Qe"
@@ -897,6 +934,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Hardware actuator wrapper: a single input I driving a dimmed output channel. It carries no logic and has no outputs. The KB's dimming logic lives in Lighting Controller / EIB Dimmer, both of which have distinct internal ",
     "ports": [
       "I"
     ],
@@ -961,7 +999,15 @@
       "V",
       "WF"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/energy-flow-monitor/",
+    "kb_evidence": {
+      "claim": "EFM is the literal abbreviation, and the outputs are unmistakable: OGpwr (grid power), OSpwr (storage power), OCpwr (consumption power), plus daily/yearly energy counters (OGd/OSd/OYd/OYt), storage charge OSc and a CO2 input. That is exactly the Energy Flow Mo",
+      "method": "semantic proposal \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.89,
+      "refutation_survived": "Near-verbatim match against /kb/energy-flow-monitor/: Gpwr/Ppwr/Cpwr/Spwr -> OGpwr/OPpwr/OCpwr/OSpwr, Ed/Id/Pd/Cd/Scd/Co2d/Yd -> OEd/OId/OPd/OCd/OScd/OCo2d/OYd, Rest -> Rest, API -> OutputAPI, and the three parameters Pre/Pri/CO2 appear verbatim as Pre, Pri, C",
+      "shared_name_words": 1
+    },
+    "kb_name": "Energy Flow Monitor",
     "ports": [
       "CO2",
       "OCd",
@@ -1012,6 +1058,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Astronomical system time source (evening twilight/dusk), single Q output. Belongs to the Miniserver's built-in sun/time inputs, not to the documented function-block set.",
     "ports": [
       "Q"
     ],
@@ -1035,6 +1082,7 @@
       "min"
     ],
     "kb": null,
+    "not_a_block": "Generic analogue actuator (hardware output wrapper), single input I. Not a documented function block.",
     "ports": [
       "I"
     ],
@@ -1053,6 +1101,7 @@
       "gid"
     ],
     "kb": null,
+    "not_a_block": "'Generic Actuator' \u2014 a hardware output wrapper with a single input I. Infrastructure, not a function block.",
     "ports": [
       "I"
     ],
@@ -1082,6 +1131,7 @@
       "gid"
     ],
     "kb": null,
+    "not_a_block": "\"Generic analogue sensor\" \u2014 a hardware/IO wrapper object with AQ/Q passthrough, not a KB function block.",
     "ports": [
       "AQ",
       "Q"
@@ -1117,6 +1167,7 @@
       "gid"
     ],
     "kb": null,
+    "not_a_block": "'Generic sensor' hardware/peripheral wrapper with Q plus an error output Qe. Infrastructure, not a KB function block.",
     "ports": [
       "Q",
       "Qe"
@@ -1150,6 +1201,7 @@
       "gid"
     ],
     "kb": null,
+    "not_a_block": "\"Generic Text Sensor\" - a sensor/input wrapper exposing a single Text output. It is a data source, not a function block. Text Generator is the opposite direction (it consumes inputs and produces text) and has many more p",
     "ports": [
       "Text"
     ],
@@ -1186,7 +1238,15 @@
       "custRU",
       "srcName"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/intelligent-room-controller/",
+    "kb_evidence": {
+      "claim": "'IRoomController' expands directly to Intelligent Room Controller, version 2. Ports confirm: Comfort mode, AMode (operating mode), AQt/AQtm (target temperature), staged heating and cooling outputs AQh1..3 / AQc1..3 and combined AQhc, plus InHumid and InCo2 roo",
+      "method": "semantic proposal \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.95,
+      "refutation_survived": "Ports match the IRC page: Mode->AMode, output \u03d1t->AQt/AQtm, H/C/HC plus the up-to-three source outputs H1-3/C1-3/HC1-3 -> AQh/AQh1..3, AQc/AQc1..3, AQhc/AQhc1..3, Shd->AQs, HCm->AQhm, C(comfort)->Comfort, H(humidity)->InHumid, CO2->InCo2, DisP->DisMv. The 'Hea",
+      "shared_name_words": 7
+    },
+    "kb_name": "Intelligent Room Controller",
     "ports": [
       "AMode",
       "AQc",
@@ -1297,6 +1357,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System time reference emitting the current hour on Q. Infrastructure/system input, not a function block.",
     "ports": [
       "Q"
     ],
@@ -1310,6 +1371,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Elementary time object 'Pulse at Day Change' (single Q). Listed among Loxone time objects in /kb/times/, not among the function blocks.",
     "ports": [
       "Q"
     ],
@@ -1323,6 +1385,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System-generated impulse at evening twilight (one of the Miniserver's built-in astro/time impulses), single Q. Not a function block; Pulse Generator is a separate configurable block with its own inputs.",
     "ports": [
       "Q"
     ],
@@ -1336,6 +1399,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Single Q \u2014 the Miniserver's built-in hourly clock impulse (system input). Not a function block; Pulse Generator and Pulse by are configurable blocks with control inputs, which this has none of.",
     "ports": [
       "Q"
     ],
@@ -1349,6 +1413,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System clock source emitting a pulse every minute (Q only, no configuration inputs). Infrastructure time object; the documented 'Pulse Generator' is a configurable block with enable/time inputs, not a fixed minute tick.",
     "ports": [
       "Q"
     ],
@@ -1362,6 +1427,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System clock element \"Impuls bei Monatswechsel\" - emits a pulse on month rollover, single Q output, part of the same family as ImpulseMinute/Hour/Day/Year. I checked the tempting candidate \"Pulse by\": that KB block analy",
     "ports": [
       "Q"
     ],
@@ -1375,6 +1441,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Pulse-only output Q at morning twilight \u2014 an astronomical/time system event source of the Miniserver, not a documented function block. It is not the configurable 'Pulse Generator', whose behaviour is period-driven and pa",
     "ports": [
       "Q"
     ],
@@ -1388,6 +1455,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Built-in one-second system clock pulse (Q only, no inputs). Not the configurable Pulse Generator function block, which needs enable/period inputs \u2014 this is a system time source.",
     "ports": [
       "Q"
     ],
@@ -1401,6 +1469,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Astro-clock impulse fired at sunrise, output-only Q. A system/time input object; not the KB Pulse Generator (which takes triggers and parameters) nor any other documented block.",
     "ports": [
       "Q"
     ],
@@ -1414,6 +1483,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Elementary time object 'Pulse at Sunset' (single Q), documented in /kb/times/ as a time object, not a function block.",
     "ports": [
       "Q"
     ],
@@ -1427,6 +1497,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Built-in yearly system impulse, single Q. Same family as the second/minute/hour/day/year impulses \u2014 infrastructure, not a KB function block.",
     "ports": [
       "Q"
     ],
@@ -1522,6 +1593,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Single Q \u2014 a code/credential input reference (NFC Code Touch keycode, virtual input) used to feed access logic. A peripheral reference, not a documented function block.",
     "ports": [
       "Q"
     ],
@@ -1669,6 +1741,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Single input 'I' \u2014 a lighting group/actor reference that a Lighting Controller drives, i.e. a grouping/output object. The documented lighting block is the Lighting Controller (internal LightControllerV2/LightController2)",
     "ports": [
       "I"
     ],
@@ -1739,6 +1812,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Loxone Air (wireless) actuator hardware wrapper - the internal name spells out Lox-AIR-Actor. Single input I, no logic. Hardware object, not a function block.",
     "ports": [
       "I"
     ],
@@ -1763,6 +1837,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "'Lox AIR sensor' is a hardware wrapper for a Loxone Air wireless sensor device (AQ analog value plus Q status), i.e. an I/O object in the tree, not a programmable function block.",
     "ports": [
       "AQ",
       "Q"
@@ -1809,6 +1884,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Hardware wrapper for a Loxone Air wireless sensor device (Q status, Qe error). Device/periphery representation, not a function block.",
     "ports": [
       "Q",
       "Qe"
@@ -2083,7 +2159,15 @@
       "V",
       "WF"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/meter-bidirectional/",
+    "kb_evidence": {
+      "claim": "'Abs' = absolute-value meter input (as opposed to the pulse-counting variants), 'Bi' = bidirectional, i.e. two directions of counting: the ports come in pairs (Mr1/Mr2, ORd1/ORd2, ORw, ORm, ORy day/week/month/year totals per direction) exactly as in the KB Met",
+      "method": "semantic proposal \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.73,
+      "refutation_survived": "Structure matches /kb/meter-bidirectional/ exactly: the paired consumption/delivery readings Mrc/Mrd->Mr1/Mr2 with offsets Mroc/Mrod->Mro1/Mro2, output readings OMr1/OMr2, power/flow Pf->OPf, and per-direction period totals Rdc/Rdd->ORd1/ORd2, Rldc/Rldd->ORld1",
+      "shared_name_words": 0
+    },
+    "kb_name": "Meter Bidirectional",
     "ports": [
       "Mr1",
       "Mr2",
@@ -2129,7 +2213,15 @@
       "V",
       "WF"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/meter-storage/",
+    "kb_evidence": {
+      "claim": "'Meter, Absolute values, Storage'. Two counter channels (Mr1/Mr2, Mro1/Mro2) with per-direction day/week/month/year totals (ORd1/2, ORw1/2, ORm1/2, ORy1/2) plus OPf \u2014 exactly the charge/discharge bookkeeping of the storage meter. Sibling internal names differe",
+      "method": "semantic proposal \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.71,
+      "refutation_survived": "Payload ports (Mr1/Mr2, Mro1/2, OMr1/2, OPf, ORd/ORld/ORw/ORlw/ORm/ORlm/ORy/ORly x2) are a two-channel meter readout set, matching Meter & Storage's charge/discharge pair (KB: Mrc/Mrd inputs, Rdc/Rdd/Rmc/Rmd/Ryc/Ryd outputs). The port list alone is identical t",
+      "shared_name_words": 0
+    },
+    "kb_name": "Meter & Storage",
     "ports": [
       "Mr1",
       "Mr2",
@@ -2175,7 +2267,15 @@
       "V",
       "WF"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/meter/",
+    "kb_evidence": {
+      "claim": "Decomposes as Meter / Absolute / Unidirectional. Ports are the counter block's readout set: Mr/Mro (meter reading, overall), OMr, ORd/ORw/ORm/ORy and ORld/ORlw/ORlm/ORly (results for current and last day/week/month/year), Pf/OPf (peak/factor), R (reset). Absol",
+      "method": "semantic proposal \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.73,
+      "refutation_survived": "Ports match the KB Meter block port-for-port: inputs Pf (power/flow), Mr (meter reading), R (reset); outputs OPf, OMr/Mro (meter reading total), ORd/ORld (today/yesterday), ORm/ORlm (this/last month), ORy/ORly (this/last year), plus OutputAPI. Single-channel (",
+      "shared_name_words": 0
+    },
+    "kb_name": "Meter",
     "ports": [
       "Mr",
       "Mro",
@@ -2203,6 +2303,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Single Q \u2014 the Miniserver's per-minute clock impulse system input. Infrastructure, not a function block.",
     "ports": [
       "Q"
     ],
@@ -2217,6 +2318,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Generic I/Q operating-mode object (system operating mode such as holiday/absence used as a program condition). No KB function block corresponds; it is an infrastructure state element.",
     "ports": [
       "I",
       "Q"
@@ -2241,6 +2343,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System clock variable returning the current month on Q. Infrastructure, not a function block.",
     "ports": [
       "Q"
     ],
@@ -2254,6 +2357,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Single Q output derived from the Miniserver's location/astro clock (morning twilight state). System input source, no KB function block equivalent.",
     "ports": [
       "Q"
     ],
@@ -2267,6 +2371,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Multi-click/tap detector: one InputTrigger, Time and Max window, Q1..Q4 for single/double/triple/quadruple click plus V1..V4 values on AQ. No corresponding entry in kb_names \u2014 'Command Recognition' was checked and is a t",
     "ports": [
       "AQ",
       "InputTrigger",
@@ -2319,7 +2424,15 @@
       "V",
       "WF"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/audio-player/",
+    "kb_evidence": {
+      "claim": "Zone-level audio block: Fav/DefVol/MaxVol, Next, LineIn, EnBT (Bluetooth), plus the Loxone audio event inputs Alarm/Bell/Buzzer/FireAlarm with their own volumes and HouseOff. That is the per-zone Audio Player; Audio Central is the house-wide sibling and Audio ",
+      "method": "semantic proposal \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.89,
+      "refutation_survived": "Matches /kb/audio-player/ across the whole set: Fav, Next, LineIn, Alarm/FireAlarm/Bell/Buzzer, Cs, Va/Vbell/Vbuzzer->AlarmVol/BellVol/BuzzVol, Von->DefVol, Vm->MaxVol, Tdc->DblClk, Roff->IgnoreROff/HouseOff, BTp->EnBT, P/DisP->Move/DisableMv, Off->Disable, an",
+      "shared_name_words": 16
+    },
+    "kb_name": "Audio Player",
     "ports": [
       "Alarm",
       "AlarmVol",
@@ -2422,6 +2535,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Hardware device block for the Loxone NFC Code Touch (LED colour outputs Lr/Lg/Lb/Lw, buzzer Be/Bg, Q1..Q4 code outputs, ExA external access). A device/wrapper; no corresponding entry exists in the supplied KB function-bl",
     "ports": [
       "Au",
       "Be",
@@ -2467,6 +2581,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System night-time status value with a single Q output. Miniserver-provided state, not a documented function block.",
     "ports": [
       "Q"
     ],
@@ -2480,6 +2595,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Elementary logic gate (inverter, I -> Q). Loxone documents elementary logic separately from function blocks and no kb_name corresponds.",
     "ports": [
       "I",
       "Q"
@@ -2506,6 +2622,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Elementary logic timer: off-delay with InputTrigger, Time, Reset, Remanence and Q \u2014 textbook Loxone basic function, deliberately not part of the documented function-block catalogue (no timer entry exists in the KB list).",
     "ports": [
       "InputTrigger",
       "Q",
@@ -2529,6 +2646,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System status variable signalling online/connectivity state on a single Q output. Status Monitor is a real function block that aggregates and reports multiple inputs; this one-output element is not it.",
     "ports": [
       "Q"
     ],
@@ -2591,6 +2709,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Single Q flag reporting Miniserver/extension over-temperature shutdown \u2014 a device diagnostic status bit, infrastructure rather than a function block. 'Status Monitor' is a user-configured monitoring block, not this hardw",
     "ports": [
       "Q"
     ],
@@ -2604,7 +2723,15 @@
       "V",
       "WF"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/push-button/",
+    "kb_evidence": {
+      "claim": "Port-for-port match with the documented Push Button block: InputTrigger=Tr, Reset=Off, InputDisable=DisPc, Q=O, OutputAPI=API connector, Time=Don (on-duration), Remanence=Rem. 'PButton' = Push Button, 'T' for the timed/Taster variant.",
+      "method": "semantic proposal \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 1.0,
+      "refutation_survived": "Exhaustive 1:1 match with /kb/push-button/, which has exactly seven items: Tr->InputTrigger, Off->Reset, DisPc->InputDisable, O->Q, API->OutputAPI, Don->Time, Rem->Remanence. No unmatched port on either side, and no sibling block in the KB list carries that Do",
+      "shared_name_words": 3
+    },
+    "kb_name": "Push Button",
     "ports": [
       "InputDisable",
       "InputTrigger",
@@ -2757,6 +2884,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "This is the KB 'Pulse at' block (Time parameter, disable input, Q pulse, Remanence, API output). 'Pulse at' is documented but does NOT appear in the supplied kb_names; the similarly named 'Pulse by' is a different block ",
     "ports": [
       "InputDisable",
       "OutputAPI",
@@ -2866,7 +2994,15 @@
       "V",
       "WF"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/skylight/",
+    "kb_evidence": {
+      "claim": "The KB block named 'Window' is the roof-window/skylight block (slug /kb/skylight/). Its ports map one-to-one onto the internal descriptive names: Po/Pc -> Open/Close, Co/Cc -> FullOpen/FullClose, Pos -> MoveToPos/Position, Wp -> Protection, Io/Ic -> IsOpen/IsC",
+      "method": "semantic proposal \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.88,
+      "refutation_survived": "KB slug /kb/skylight/ does document the block literally titled \"Window\" (the motorised window/skylight block), and its ports map 1:1 onto the internal descriptive names: Co/Cc->FullOpen/FullClose, Po/Pc->Open/Close, Pos->MoveToPos + output Position, Wp->Protec",
+      "shared_name_words": 9
+    },
+    "kb_name": "Window",
     "ports": [
       "Block",
       "Close",
@@ -2903,6 +3039,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System clock source ticking each second (Q only). Infrastructure time object, same family as ImpulseMinute; not a function block.",
     "ports": [
       "Q"
     ],
@@ -2916,6 +3053,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System variable: seconds since Miniserver boot, single Q output. Infrastructure, not a function block.",
     "ports": [
       "Q"
     ],
@@ -2931,7 +3069,15 @@
       "V",
       "WF"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/skylight-blinds/",
+    "kb_evidence": {
+      "claim": "Shading block specialised for roof windows: FullUp/FullDown, OutputPos/OutputDown/OutputLock, ManualPosition, and the automatic-shading port family (AutoMode, AutoState, AutoEndState, AutoOffset1/2, Dir with DirTol1/DirTol2 sun-direction tolerances). 'ShadeRoo",
+      "method": "semantic proposal \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.95,
+      "refutation_survived": "Ports are the shading family, not the window family (FullUp/FullDown/OutputDown/OutputPos/OutputLock rather than Open/IsClosed), and every sun-automatic port matches /kb/skylight-blinds/: Sps/DisSp/Spr->AutoEnable/AutoDisable/AutoReacivate, Spm->AutoMode, Spe-",
+      "shared_name_words": 10
+    },
+    "kb_name": "Roof Window Shading",
     "ports": [
       "AutoDisable",
       "AutoEnable",
@@ -2988,6 +3134,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Fire/smoke alarm block (InputAirAnalog, InputAirDigitalS/W, InputTemp/MaxTemp, OutHorn/OutHornSpd, Confirm/Mute, OutAlarm1/2, OutAlarmTest). kb_names contains Burglar Alarm, Burglar Alarm Central, Emergency Alarm, Alarm ",
     "ports": [
       "AlarmDelay",
       "Autoconfirm",
@@ -3027,6 +3174,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Miniserver start-up impulse (single pulse on Q after boot). Infrastructure/system object, not a documented function block.",
     "ports": [
       "Q"
     ],
@@ -3064,6 +3212,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Astronomical sun elevation value supplied by the Miniserver (single Q), used as an input to shading logic. Not itself a KB function block.",
     "ports": [
       "Q"
     ],
@@ -3077,6 +3226,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Single Q \u2014 the Miniserver's astronomical sun azimuth value, a system input consumed by shading blocks. Not itself a documented function block.",
     "ports": [
       "Q"
     ],
@@ -3090,6 +3240,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Astronomical system source (sunrise event, Q only). Infrastructure input used as a condition by blocks like Automatic Shading; not itself a documented function block.",
     "ports": [
       "Q"
     ],
@@ -3103,6 +3254,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Astronomical system variable providing the sunset time on Q. Infrastructure/clock element, not a documented function block.",
     "ports": [
       "Q"
     ],
@@ -3140,6 +3292,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System temperature of the Miniserver/extension exposed as AQ plus a status Q \u2014 a built-in diagnostic sensor value, not a function block in the KB.",
     "ports": [
       "AQ",
       "Q"
@@ -3165,6 +3318,7 @@
       "source"
     ],
     "kb": null,
+    "not_a_block": "System-variable reference node (AI in, AQ/Q out) used to read/write a Miniserver system value. Infrastructure/reference, not a function block.",
     "ports": [
       "AI",
       "AQ",
@@ -3217,6 +3371,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System clock reference emitting the current time on Q. Infrastructure/system input, not a function block.",
     "ports": [
       "Q"
     ],
@@ -3266,6 +3421,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Wrapper for a Loxone Tree-bus actuator (single input I). Hardware reference, not a function block.",
     "ports": [
       "I"
     ],
@@ -3282,6 +3438,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Wrapper for a device on the Loxone Tree bus (Tree Extension actuator), single generic input I. Hardware reference, not a function block.",
     "ports": [
       "I"
     ],
@@ -3306,6 +3463,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Hardware wrapper for an analogue sensor on the Loxone Tree bus (AQ analogue value plus Q). Peripheral device, not a KB function block.",
     "ports": [
       "AQ",
       "Q"
@@ -3359,6 +3517,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Hardware wrapper for a Loxone Tree bus sensor (Q value + Qe error, the standard device port pair); the project's own lox-cli notes list TreeSensor among the internal, undocumented device/reference types alongside InputRe",
     "ports": [
       "Q",
       "Qe"
@@ -3483,6 +3642,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Hardware analogue input wrapper for a voltage-measuring terminal, exposing the raw value on AQ and a binary state on Q. Input object, not a function block. Analogue Value Monitor and Value Validator are logic blocks with",
     "ports": [
       "AQ",
       "Q"
@@ -3514,6 +3674,7 @@
       "WType"
     ],
     "kb": null,
+    "not_a_block": "Single AQ output delivering one field of the Loxone Weather Service forecast data. It is a weather-service data source object; the KB list contains no weather block.",
     "ports": [
       "AQ"
     ],
@@ -3542,6 +3703,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "System clock value for the calendar week (single Q, no inputs). A built-in time source, not a documented function block.",
     "ports": [
       "Q"
     ],
@@ -3585,6 +3747,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Elementary time object 'Year' (single Q emitting the current year), listed under time objects in /kb/times/, not a function block.",
     "ports": [
       "Q"
     ],
