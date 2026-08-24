@@ -8,9 +8,9 @@ installations extend this — see below.
 
 | | |
 |---|---:|
-| block types | 168 |
-| with observed ports | 107 |
-| distinct port names | 547 |
+| block types | 254 |
+| with observed ports | 160 |
+| distinct port names | 669 |
 
 The `KB` column links to Loxone's documentation where the correspondence has been
 **verified**. Loxone uses different names in the Knowledge Base, in the Structure
@@ -19,15 +19,21 @@ deliberately left blank rather than filled with plausible-looking links.
 
 | Type | Ports | KB |
 |---|---:|---|
+| `2Point` | 5 |  |
 | `Access` | 8 |  |
 | `Actor` | 1 |  |
+| `Add4` | 5 |  |
 | `Alarm` | 48 | [docs](https://www.loxone.com/enen/kb/burglar-alarm/) |
 | `AlarmChain` | 26 | [docs](https://www.loxone.com/enen/kb/alarm-chain/) |
 | `AnalogInputCaption` | 0 |  |
+| `AnalogMultiplexer` | 7 |  |
+| `AnalogMultiplexer2` | 5 |  |
 | `AnalogOutputCaption` | 0 |  |
+| `AnalogScaler` | 6 |  |
 | `AnalogThresholdTrigger` | 8 |  |
 | `And` | 3 |  |
 | `ApiActor` | 1 |  |
+| `Application` | 0 |  |
 | `AudioOut` | 1 |  |
 | `AudioServer` | 0 |  |
 | `AutoJalousie` | 49 |  |
@@ -39,10 +45,16 @@ deliberately left blank rather than filled with plausible-looking links.
 | `CallerVirtualIn` | 2 |  |
 | `Category` | 0 |  |
 | `CategoryCaption` | 0 |  |
+| `Central` | 34 |  |
 | `CentralLight` | 24 |  |
 | `CentralShade` | 18 |  |
 | `ClimateControllerUS` | 32 | [docs](https://www.loxone.com/enen/kb/hvac-controller/) |
 | `Code16` | 34 |  |
+| `Comm1wire` | 0 |  |
+| `Comm232` | 0 |  |
+| `Comm485` | 0 |  |
+| `CommDMX` | 0 |  |
+| `CommIR` | 0 |  |
 | `Constant` | 1 |  |
 | `ConstantCaption` | 0 |  |
 | `DaliActor` | 1 |  |
@@ -60,9 +72,25 @@ deliberately left blank rather than filled with plausible-looking links.
 | `DigitalIn` | 2 |  |
 | `Dimmer` | 1 |  |
 | `Document` | 0 |  |
+| `Door` | 19 |  |
+| `Doorcontroller` | 7 |  |
+| `DoubleClick` | 6 |  |
 | `EFM` | 19 | [docs](https://www.loxone.com/enen/kb/energy-flow-monitor/) |
+| `EIBJalousie` | 8 |  |
+| `EIBPush` | 7 |  |
+| `EIBactor` | 1 |  |
+| `EIBactorCaption` | 0 |  |
+| `EIBextsensor` | 1 |  |
+| `EIBline` | 0 |  |
+| `EIBsensor` | 2 |  |
+| `EIBsensorCaption` | 0 |  |
+| `EIBtextsensor` | 1 |  |
 | `EdgeDetection` | 5 | [docs](https://www.loxone.com/enen/kb/edge-detection/) |
+| `EibDimmer` | 13 |  |
+| `Equal` | 3 |  |
 | `Eveningtwilight` | 1 |  |
+| `Gateway` | 0 |  |
+| `GatewayClient` | 0 |  |
 | `GenAactor` | 1 |  |
 | `GenActor` | 1 |  |
 | `GenAsensor` | 2 |  |
@@ -71,9 +99,19 @@ deliberately left blank rather than filled with plausible-looking links.
 | `GenTActor` | 1 |  |
 | `GenTSensor` | 1 |  |
 | `GlobalStates` | 0 |  |
+| `Greater` | 3 |  |
+| `GreaterEqual` | 3 |  |
 | `HeatIRoomController2` | 57 | [docs](https://www.loxone.com/enen/kb/intelligent-room-controller/) |
+| `Heatmixer` | 17 |  |
 | `Heatmixer2` | 23 |  |
 | `Hour` | 1 |  |
+| `IRoomcontrol` | 44 |  |
+| `IconCaptionCat` | 0 |  |
+| `IconCaptionPlace` | 0 |  |
+| `IconCaptionState` | 0 |  |
+| `IconCat` | 0 |  |
+| `IconPlace` | 0 |  |
+| `IconState` | 0 |  |
 | `ImpulseDay` | 1 |  |
 | `ImpulseEveningtwilight` | 1 |  |
 | `ImpulseHour` | 1 |  |
@@ -87,13 +125,24 @@ deliberately left blank rather than filled with plausible-looking links.
 | `InputCaption` | 0 |  |
 | `InputRef` | 4 |  |
 | `Intercom` | 14 | [docs](https://www.loxone.com/enen/kb/intercom-2/) |
+| `JalousieUpDown2` | 19 |  |
 | `Keycode` | 1 |  |
 | `KeycodeCaption` | 0 |  |
 | `LanInt` | 0 |  |
+| `Less` | 3 |  |
+| `LessEqual` | 3 |  |
+| `LightController` | 62 |  |
 | `LightController2` | 75 | [docs](https://www.loxone.com/enen/kb/lighting-controller/) |
 | `LightGroup` | 1 |  |
 | `Logger` | 0 |  |
 | `LoggerOutCaption` | 0 |  |
+| `Lox1wireAsensor` | 2 |  |
+| `Lox1wireDevice` | 0 |  |
+| `Lox1wireFamily` | 0 |  |
+| `Lox1wiresensor` | 1 |  |
+| `Lox232actor` | 1 |  |
+| `Lox232actorCaption` | 0 |  |
+| `Lox232sensorCaption` | 0 |  |
 | `LoxAIR` | 0 |  |
 | `LoxAIRAactor` | 1 |  |
 | `LoxAIRAsensor` | 2 |  |
@@ -101,27 +150,39 @@ deliberately left blank rather than filled with plausible-looking links.
 | `LoxAIRsensor` | 2 |  |
 | `LoxCaption` | 0 |  |
 | `LoxDIMM` | 0 |  |
+| `LoxDMXactor` | 1 |  |
+| `LoxDMXdevice` | 0 |  |
 | `LoxDali` | 0 |  |
 | `LoxDeviceCaption` | 0 |  |
 | `LoxDeviceCaption2` | 0 |  |
 | `LoxDigin` | 0 |  |
+| `LoxIRactor` | 1 |  |
+| `LoxIRrcvdevice` | 0 |  |
+| `LoxIRsensor` | 1 |  |
+| `LoxIRsnddevice` | 0 |  |
 | `LoxLIVE` | 0 |  |
+| `LoxMORE` | 0 |  |
 | `LoxREL` | 0 |  |
 | `LoxTree` | 0 |  |
 | `MTablet` | 0 |  |
 | `Mailer` | 0 |  |
+| `MediaClient` | 31 |  |
+| `MediaServer` | 0 |  |
 | `Memory` | 3 |  |
 | `MemoryCaption` | 0 |  |
 | `MessageCenter` | 0 |  |
 | `MeterAbsBi` | 26 | [docs](https://www.loxone.com/enen/kb/meter-bidirectional/) |
 | `MeterAbsSt` | 28 | [docs](https://www.loxone.com/enen/kb/meter-storage/) |
 | `MeterAbsUni` | 15 | [docs](https://www.loxone.com/enen/kb/meter/) |
+| `Minmax` | 6 |  |
 | `Minute` | 1 |  |
 | `Mode` | 2 |  |
 | `ModeCaption` | 0 |  |
 | `Month` | 1 |  |
 | `Morningtwilight` | 1 |  |
+| `Mult` | 3 |  |
 | `MultiClick` | 14 |  |
+| `MultiFuncSW` | 10 |  |
 | `MusicExt` | 0 |  |
 | `MusicPlayer` | 47 | [docs](https://www.loxone.com/enen/kb/audio-player/) |
 | `NFCIDCaption` | 0 |  |
@@ -129,9 +190,13 @@ deliberately left blank rather than filled with plausible-looking links.
 | `NfcCodeTouch` | 33 |  |
 | `NightTime` | 1 |  |
 | `Not` | 2 |  |
+| `NotEqual` | 3 |  |
 | `Notification` | 0 |  |
 | `OffDelay` | 5 |  |
+| `OnOffDelay` | 6 |  |
+| `OnPulseDelay` | 6 |  |
 | `Online` | 1 |  |
+| `Or` | 3 |  |
 | `OutputCaption` | 0 |  |
 | `OutputRef` | 2 |  |
 | `OutputRefLM` | 2 |  |
@@ -141,31 +206,44 @@ deliberately left blank rather than filled with plausible-looking links.
 | `Permission` | 0 |  |
 | `Place` | 0 |  |
 | `PlaceCaption` | 0 |  |
+| `PlaceGroupCaption` | 0 |  |
 | `Plugin` | 0 |  |
 | `PresenceDetector` | 19 |  |
 | `Program` | 0 |  |
 | `PuDe` | 0 |  |
 | `PulseAt` | 5 |  |
+| `PulseGen` | 6 |  |
 | `PushButton` | 9 | [docs](https://www.loxone.com/enen/kb/push-button/) |
+| `PushButton2Sel` | 12 |  |
+| `PushDimmer` | 16 |  |
+| `RC` | 0 |  |
+| `RCkey` | 0 |  |
 | `Radio` | 26 |  |
+| `Radio2` | 41 |  |
+| `RefUser` | 0 |  |
 | `RemoteControls` | 0 |  |
 | `RightGroup` | 0 |  |
 | `RoofWindow` | 24 | [docs](https://www.loxone.com/enen/kb/skylight/) |
 | `Second` | 1 |  |
 | `SecondsBoot` | 1 |  |
+| `Sequencer` | 16 |  |
 | `ShadeRoof` | 38 | [docs](https://www.loxone.com/enen/kb/skylight-blinds/) |
 | `SmokeAlarm` | 27 |  |
+| `StairwayLS` | 9 |  |
 | `StartPulse` | 1 |  |
 | `State` | 11 |  |
+| `StateV` | 2 |  |
 | `SunAltitude` | 1 |  |
 | `SunAzimuth` | 1 |  |
 | `Sunrise` | 1 |  |
 | `Sunset` | 1 |  |
+| `Switch2Button` | 8 |  |
 | `SwitchingTimer` | 0 |  |
 | `SysTemp` | 2 |  |
 | `SysVar` | 3 |  |
 | `Tablet` | 12 | [docs](https://www.loxone.com/enen/kb/tablet/) |
 | `TaskCaption` | 0 |  |
+| `Text` | 0 |  |
 | `Time` | 1 |  |
 | `TimeCaption` | 0 |  |
 | `Tracker` | 0 |  |
@@ -178,17 +256,31 @@ deliberately left blank rather than filled with plausible-looking links.
 | `UserCaption` | 0 |  |
 | `UserGroup` | 0 |  |
 | `UserGroupCaption` | 0 |  |
+| `VirtualIn` | 2 |  |
 | `VirtualInCaption` | 0 |  |
+| `VirtualOut` | 0 |  |
 | `VirtualOutCaption` | 0 |  |
+| `VirtualOutCmd` | 1 |  |
+| `VirtualUdpIn` | 0 |  |
+| `VirtualUdpInCmd` | 2 |  |
 | `VoltageIn` | 2 |  |
+| `VoltageOut` | 1 |  |
 | `WeatherCaption` | 0 |  |
 | `WeatherData` | 1 |  |
 | `WeatherServer` | 0 |  |
 | `Week` | 1 |  |
 | `WindowsMonitor` | 17 |  |
+| `WipingRelay` | 4 |  |
+| `Xor` | 3 |  |
 | `Year` | 1 |  |
 
 ## Ports per type
+
+### `2Point`
+
+```
+Disable, Hysteresis, Input, Q, Target
+```
 
 ### `Access`
 
@@ -202,6 +294,12 @@ Disable, ExternalID, PulseTime, Q, Qd, TQ, TrTime, Trigger
 I
 ```
 
+### `Add4`
+
+```
+AQ, Input1, Input2, Input3, Input4
+```
+
 ### `Alarm`
 
 ```
@@ -212,6 +310,24 @@ AQ, AQr, Active, ActiveDelay, ActiveDelayP, ActiveOO, ActiveOOP, ActiveP, AutoCo
 
 ```
 ActiveLevel, Alarm, Confirm, ConfirmCause, ConfirmTime, InEmgService, LastStart, LastStop, Level1, Level10, Level2, Level3, Level4, Level5, Level6, Level7, Level8, Level9, MaxRuns, OutEmgService, Reset, Text1, Text2, Text3, Time, Urgent
+```
+
+### `AnalogMultiplexer`
+
+```
+AQ, Input1, Input2, Input3, Input4, InputDisable, Select
+```
+
+### `AnalogMultiplexer2`
+
+```
+AQ, Input1, Input2, InputDisable, Select
+```
+
+### `AnalogScaler`
+
+```
+AQ, Dst1, Dst2, Input, Src1, Src2
 ```
 
 ### `AnalogThresholdTrigger`
@@ -266,6 +382,12 @@ I, Q
 
 ```
 Qe, Qm
+```
+
+### `Central`
+
+```
+AutoShade, Call, DisAutoShade, Disable, EndDown, EndUp, Gesture, JalAlarm, LiAlarm, LiOff, LiOn, QAutoShade, QCall, QDisAutoShade, QDisable, QEndDown, QEndUp, QGesture, QJaAlarm, QLiAlarm, QLiOff, QLiOn, QReactAutoShade, QSafety, QShade, QSound, QStop, QSun, ReactAutoShade, Safety, Shade, Sound, Stop, Sun
 ```
 
 ### `CentralLight`
@@ -370,16 +492,82 @@ Q, Qe
 I
 ```
 
+### `Door`
+
+```
+Close, EndClose, EndOpen, InputDisable, InputStop, Light, Open, OutputActive, OutputClose, OutputOpen, OutputPos, PulseClose, PulseOpen, Remanence, TimeBlock, TimeHigh, TimeLow, Trigger, Type
+```
+
+### `Doorcontroller`
+
+```
+Q1, Q2, Q3, Qb, Reset, Timeout, TriggerFan
+```
+
+### `DoubleClick`
+
+```
+InputTrigger, Max, Q, Remanence, Reset, Time
+```
+
 ### `EFM`
 
 ```
 CO2, OCd, OCo2d, OCpwr, OEd, OGpwr, OId, OPd, OPpwr, OSc, OScd, OSpwr, OYd, OYt, OutputAPI, Pre, Pri, R, Rest
 ```
 
+### `EIBJalousie`
+
+```
+InputDisable, InputPos, InputTriggerDown, InputTriggerUp, OutputLong, OutputPos, OutputShort, Time
+```
+
+### `EIBPush`
+
+```
+InputDisable, InputState, InputTrigger, On, Q, Remanence, Reset
+```
+
+### `EIBactor`
+
+```
+I
+```
+
+### `EIBextsensor`
+
+```
+Q
+```
+
+### `EIBsensor`
+
+```
+AQ, Q
+```
+
+### `EIBtextsensor`
+
+```
+TQ
+```
+
 ### `EdgeDetection`
 
 ```
 Edge, FallingEdge, Input, PulseTime, RisingEdge
+```
+
+### `EibDimmer`
+
+```
+AQ, AQp, InputDisable, InputStateA, InputStateD, InputTrigger 1, InputTrigger 2, InputTrigger Off, InputTrigger On, Position, Q, Repeat, Step
+```
+
+### `Equal`
+
+```
+Input1, Input2, Q
 ```
 
 ### `Eveningtwilight`
@@ -424,10 +612,28 @@ Text
 Text
 ```
 
+### `Greater`
+
+```
+Input1, Input2, Q
+```
+
+### `GreaterEqual`
+
+```
+Input1, Input2, Q
+```
+
 ### `HeatIRoomController2`
 
 ```
 AMode, AQc, AQc1, AQc2, AQc3, AQh, AQh1, AQh2, AQh3, AQhc, AQhc1, AQhc2, AQhc3, AQhm, AQs, AQt, AQtm, Comfort, DisMv, InCo2, InHumid, Input, Move, OutputAPI, Qa, Qb, Qe, Qs, Reset, RtD, Save, Save2, TCCelvin, TComfort, TComfortC, TComfortHC, TDeepSleep, TDiff, TExcess, THCelvin, TMax, TPWM, TSave, TSaveL, TSaveU, TShadeCool, TShadeHeat, TWin, Temp, TempO, TimeC, TimeMove, TimeMv, TimeS, Window, inAirDir, inFan
+```
+
+### `Heatmixer`
+
+```
+AQ, Input, InputDisable, Inv, Ki, Kp, Max, Min, Mode, Q1, Q2, Qe, Sample, Stop, StopMode, Temp, Time
 ```
 
 ### `Heatmixer2`
@@ -440,6 +646,12 @@ AQb, AQf, AQi, AQl, AQr, AQt, Boost, BufferInc, Gain, InBuffer, Max, Min, Outer,
 
 ```
 Q
+```
+
+### `IRoomcontrol`
+
+```
+AMode, AQ, AQ2, AQc, AQc2, AQcm, AQhm, AQs, AQss, AQt, AQti, AQtr, Comfort, DisMv, Input, InputDisable, Move, Q, Q2, Qa, Qc, Qc2, Qe, Qp, Qs, Reset, SMode, Save, TCCelvin, TComfort, TComfortC, TDeepSleep, THCelvin, TMax, TMore, TParty, TSave, Temp, TimeC, TimeMove, TimeMoveC, TimeMv, TimeS, Window
 ```
 
 ### `ImpulseDay`
@@ -514,10 +726,34 @@ AI, AQ, I, Q
 API, Ib, Lbr, Lon, Mute, Q1, Q2, Q3, Qb, Qmute, Reset, TTS, Timeout, Tp
 ```
 
+### `JalousieUpDown2`
+
+```
+Back, DblClk, EndDown, EndUp, InputDisable, InputTriggerDown, InputTriggerUp, MinMove, MinPulse, OutputDown, OutputLPos, OutputPos, OutputUp, Shade, Stop, TimeBlock, TimeEnd, TimeEndDown, Type
+```
+
 ### `Keycode`
 
 ```
 Q
+```
+
+### `Less`
+
+```
+Input1, Input2, Q
+```
+
+### `LessEqual`
+
+```
+Input1, Input2, Q
+```
+
+### `LightController`
+
+```
+AQ1, AQ10, AQ11, AQ12, AQ2, AQ3, AQ4, AQ5, AQ6, AQ7, AQ8, AQ9, Alarm, AlarmPeriod, Brightness, BrightnessLimit, EnMove, Gesture, I1, I10, I11, I12, I2, I3, I4, I5, I6, I7, I8, I9, InputDisable, InputTriggerDown, InputTriggerUp, Learntime, Max, MaxP, Min, Move, MoveIgnore, MoveOn, MoveScene, MoveTimeout, NoLast, On, OutputReset, OutputResetAll, RGBalt, Remanence, Reset, Scene, Sel1, Sel2, Sel3, Sel4, Sel5, Sel6, Sel7, Sel8, Select, Step, Steptime, Wrap
 ```
 
 ### `LightController2`
@@ -527,6 +763,24 @@ AQ1, AQ10, AQ11, AQ12, AQ13, AQ14, AQ15, AQ16, AQ17, AQ18, AQ19, AQ2, AQ20, AQ3,
 ```
 
 ### `LightGroup`
+
+```
+I
+```
+
+### `Lox1wireAsensor`
+
+```
+AQ, Q
+```
+
+### `Lox1wiresensor`
+
+```
+Q
+```
+
+### `Lox232actor`
 
 ```
 I
@@ -548,6 +802,30 @@ AQ, Q
 
 ```
 Q, Qe
+```
+
+### `LoxDMXactor`
+
+```
+I
+```
+
+### `LoxIRactor`
+
+```
+I
+```
+
+### `LoxIRsensor`
+
+```
+Q
+```
+
+### `MediaClient`
+
+```
+DblClk, Gesture, InputDisable, Move, MoveTimeout, Mute, NextSong, NextSource, Pause, Play, Power, PowerOff, PowerOn, PrevSong, Progress, RQ, RaQ, Repeat, RepeatFirst, RepeatRate, Reset, Shuffle, Source, Src, Stop, Trigger, Vol, VolMinus, VolPlus, Volume, VolumeStep
 ```
 
 ### `Memory`
@@ -574,6 +852,12 @@ Mr1, Mr2, Mro1, Mro2, OMr1, OMr2, OPf, ORd1, ORd2, ORld1, ORld2, ORlm1, ORlm2, O
 Mr, Mro, OMr, OPf, ORd, ORld, ORlm, ORlw, ORly, ORm, ORw, ORy, OutputAPI, Pf, R
 ```
 
+### `Minmax`
+
+```
+AQmax, AQmin, Input1, Input2, Input3, Input4
+```
+
 ### `Minute`
 
 ```
@@ -598,10 +882,22 @@ Q
 Q
 ```
 
+### `Mult`
+
+```
+AQ, Input1, Input2
+```
+
 ### `MultiClick`
 
 ```
 AQ, InputTrigger, Max, Q1, Q2, Q3, Q4, Remanence, Reset, Time, V1, V2, V3, V4
+```
+
+### `MultiFuncSW`
+
+```
+InputDisable, InputTrigger, On, Q, Remanence, Reset, TimeHigh, TimeTrigger, TimeWarn, WarnTime
 ```
 
 ### `MusicPlayer`
@@ -628,16 +924,40 @@ Q
 I, Q
 ```
 
+### `NotEqual`
+
+```
+Input1, Input2, Q
+```
+
 ### `OffDelay`
 
 ```
 InputTrigger, Q, Remanence, Reset, Time
 ```
 
+### `OnOffDelay`
+
+```
+InputTrigger, Q, Remanence, Reset, TimeOff, TimeOn
+```
+
+### `OnPulseDelay`
+
+```
+Delay, InputTrigger, Q, Remanence, Reset, Time
+```
+
 ### `Online`
 
 ```
 Q
+```
+
+### `Or`
+
+```
+I1, I2, Q
 ```
 
 ### `OutputRef`
@@ -676,16 +996,40 @@ ControlInput, DeviceActivate, DeviceExtend, DeviceTrigger, InputActivate, InputE
 InputDisable, OutputAPI, Q, Remanence, Time
 ```
 
+### `PulseGen`
+
+```
+InputEnable, InputInvert, Q, Remanence, TimeHigh, TimeLow
+```
+
 ### `PushButton`
 
 ```
 InputDisable, InputTrigger, On, OutputAPI, Q, Qoff, Qon, Remanence, Reset
 ```
 
+### `PushButton2Sel`
+
+```
+AQ, Def, InputDisable, InputPos, InputTrigger 1, InputTrigger 2, Max, Min, Remanence, Repeat, Reset, Step
+```
+
+### `PushDimmer`
+
+```
+AQ, InputDisable, InputTrigger 1, InputTriggerM, InputTriggerP, Max, Min, NoLast, Pos, Q, Remanence, Reset, Step, Steptime, Switchtime, Wrap
+```
+
 ### `Radio`
 
 ```
 AQ, InputDisable, InputSel, InputTrigger 1, InputTrigger 2, InputTrigger 3, InputTrigger 4, InputTrigger 5, InputTrigger 6, InputTrigger 7, InputTrigger 8, InputTriggerM, InputTriggerP, Max, Mode, OutputAPI, Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Remanence, Reset
+```
+
+### `Radio2`
+
+```
+AQ, InputDisable, InputSel, InputTrigger 1, InputTrigger 10, InputTrigger 11, InputTrigger 12, InputTrigger 13, InputTrigger 14, InputTrigger 15, InputTrigger 16, InputTrigger 2, InputTrigger 3, InputTrigger 4, InputTrigger 5, InputTrigger 6, InputTrigger 7, InputTrigger 8, InputTrigger 9, InputTriggerM, InputTriggerP, Max, Mode, Q1, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Remanence, Reset
 ```
 
 ### `RoofWindow`
@@ -706,6 +1050,12 @@ Q
 Q
 ```
 
+### `Sequencer`
+
+```
+AQ, Def, InputDisable, InputPos, InputTrigger, Max, Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Remanence, Reset
+```
+
 ### `ShadeRoof`
 
 ```
@@ -718,6 +1068,12 @@ AutoDisable, AutoEnable, AutoEndState, AutoMode, AutoOffset1, AutoOffset2, AutoR
 AlarmDelay, Autoconfirm, Confirm, InputAirAnalog, InputAirDigitalS, InputAirDigitalW, InputAlarm, InputAlarmS, InputAlarmW, InputTemp, MaxDuration, MaxTemp, Mute, OutActive, OutAlarm1, OutAlarm2, OutAlarmTest, OutHorn, OutHornSpd, OutNumAlarms, OutSilent, OutText, OutTime, OutputAPI, Remanence, Reset, Servicemode
 ```
 
+### `StairwayLS`
+
+```
+InputDisable, InputTrigger, On, Q, Remanence, Reset, TimeHigh, TimeWarn, WarnTime
+```
+
 ### `StartPulse`
 
 ```
@@ -728,6 +1084,12 @@ Q
 
 ```
 AQ, I1, I2, I3, I4, I5, I6, I7, I8, OutputAPI, TQ
+```
+
+### `StateV`
+
+```
+AQ, I
 ```
 
 ### `SunAltitude`
@@ -752,6 +1114,12 @@ Q
 
 ```
 Q
+```
+
+### `Switch2Button`
+
+```
+InputDisable, InputTrigger, On, Q, Qoff, Qon, Reset, Time
 ```
 
 ### `SysTemp`
@@ -802,10 +1170,34 @@ AQ, Q
 Q, Qe
 ```
 
+### `VirtualIn`
+
+```
+Q, Qm
+```
+
+### `VirtualOutCmd`
+
+```
+I
+```
+
+### `VirtualUdpInCmd`
+
+```
+AQ, Q
+```
+
 ### `VoltageIn`
 
 ```
 AQ, Q
+```
+
+### `VoltageOut`
+
+```
+I
 ```
 
 ### `WeatherData`
@@ -824,6 +1216,18 @@ Q
 
 ```
 AQc, AQl, AQo, AQof, AQt, AQu, HI1, HI2, HI3, OutputAPI, Remanence, TQ, TQo, W, Wh, Wl, Wt
+```
+
+### `WipingRelay`
+
+```
+InputTrigger, Q, Remanence, TimeOn
+```
+
+### `Xor`
+
+```
+I1, I2, Q
 ```
 
 ### `Year`

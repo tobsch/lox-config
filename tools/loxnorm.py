@@ -25,6 +25,24 @@ ATTR_RE = re.compile(r'\s([A-Za-z_][\w.-]*)="([^"]*)"')
 TAG_RE = re.compile(r'<[A-Za-z_][\w.-]*(?:\s[^<>]*)?/?>')
 
 
+def documents(text):
+    """Split a .Loxone file into its <ControlList> documents.
+
+    A file usually holds one, but not always: Loxone's own "Communication between
+    Miniservers" sample concatenates two complete documents, one per Miniserver. A
+    plain XML parser rejects the file with "junk after document element".
+    """
+    starts = [m.start() for m in re.finditer(r"<ControlList\b", text)]
+    if len(starts) <= 1:
+        return [text]
+    head = text[:starts[0]]
+    out = []
+    for i, s0 in enumerate(starts):
+        end = starts[i + 1] if i + 1 < len(starts) else len(text)
+        out.append(head + text[s0:end])
+    return out
+
+
 def normalise(text):
     """Returns (new_text, removed, conflicts)."""
     removed, conflicts = [], []

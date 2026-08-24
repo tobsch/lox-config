@@ -20,14 +20,24 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from loxnorm import normalise  # noqa: E402
+from loxnorm import normalise, documents  # noqa: E402
 
 
 def scan(path):
     text = Path(path).read_text(encoding="utf-8", errors="replace")
-    clean, _, _ = normalise(text)
-    root = ET.fromstring(clean)
     out = {}
+    for doc in documents(text):
+        clean, _, _ = normalise(doc)
+        try:
+            root = ET.fromstring(clean)
+        except ET.ParseError as e:
+            print(f"  ! {Path(path).name}: {e}")
+            continue
+        _collect(root, out)
+    return out
+
+
+def _collect(root, out):
     for el in root.iter("C"):
         t = el.get("Type")
         if not t:
@@ -40,7 +50,6 @@ def scan(path):
             # skip identity, labels and canvas geometry — those are instance data
             if k not in ("U", "Title", "Px", "Py", "Px2", "Py2", "Cl"):
                 d["attrs"].add(k)
-    return out
 
 
 def merge(index, found, source_id):

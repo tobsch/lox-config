@@ -126,6 +126,15 @@ Two rules still stand:
 - **Upload the original, not the normalised copy.** There is no upside, and it is no
   longer byte-identical to what Loxone Config produced.
 
+## A file can hold more than one project
+
+Usually there is a single `<ControlList>`. Not always: Loxone's own *Communication
+between Miniservers* sample concatenates **two complete documents**, one per Miniserver.
+A plain XML parser rejects the whole file with `junk after document element`.
+
+`loxnorm.documents()` splits on `<ControlList` boundaries and the tools iterate over the
+result. Worth handling before assuming a parse failure means a corrupt file.
+
 ## Orders of magnitude
 
 To calibrate what "normal" looks like, from a mid-sized installation:

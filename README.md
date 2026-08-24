@@ -74,6 +74,20 @@ python3 tools/loxcheck.py <config> --baseline baseline.json
 [`examples/minimal.Loxone`](examples/minimal.Loxone) is a **synthetic** miniature config
 for testing the tools — handwritten, not derived from any real installation.
 
+## Where the data comes from
+
+The index is built from real configurations:
+
+- one production installation (a family home)
+- **24 official Loxone sample projects** from the Knowledge Base — gate control, alarm
+  zoning, blinds, heating, lighting scenes, KNX, water harvesting and more
+
+The samples matter beyond volume: Loxone authored each one to demonstrate a specific
+documented feature, and the file name names the feature. That makes them a *labelled*
+dataset for mapping internal type names onto documented blocks.
+
+Sample configurations are not redistributed here — only type and port names are extracted.
+
 ## What this repo does not do
 
 It does **not** mirror Loxone's Knowledge Base. That content is Loxone's, a copy would go
