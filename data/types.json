@@ -5,7 +5,19 @@
       "Type",
       "V"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/2-position-controller/",
+    "kb_evidence": {
+      "claim": "Ports Target, Hysteresis, Input, Disable, Q are exactly the two-point (on/off) controller signature: compare Input against Target with a hysteresis band and drive a binary Q. '2Point' is the literal internal spelling of the Zweipunktregler. Provenance corrobor",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.83,
+      "refutation_survived": "KB page 2-position-controller documents PV (process value), Off/Lock, output O, params SP (setpoint), Hys (hysteresis), Inv. The internal ports map 1:1: Input=PV, Disable=Off, Q=O, Target=SP, Hysteresis=Hys. No sibling ambiguity (3 Position Controller would ne",
+      "seen_in_samples": [
+        "Heating control",
+        "Heating with a thermal store"
+      ],
+      "shared_name_words": 1
+    },
+    "kb_name": "2 Position Controller",
     "ports": [
       "Disable",
       "Hysteresis",
@@ -61,7 +73,18 @@
       "Type",
       "V"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/add-4-way/",
+    "kb_evidence": {
+      "claim": "Ports are exactly Input1..Input4 plus a single analogue output AQ - a four-input adder. kb_names contains both a 2-way and a 4-way variant, and the '4' in Add4 pins the arity. Provenance 'Heating with a thermal store' is consistent (summing energy/temperature ",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 1.0,
+      "refutation_survived": "KB add-4-way documents V1-4 -> O, exactly matching Input1..Input4 -> AQ. The arity is visible in the actual ports, so the 2-way/4-way sibling question is answered by evidence rather than by the name alone. Provenance (thermal store) is neutral and harmless.",
+      "seen_in_samples": [
+        "Heating with a thermal store"
+      ],
+      "shared_name_words": 0
+    },
+    "kb_name": "Add (4-way)",
     "ports": [
       "AQ",
       "Input1",
@@ -208,7 +231,18 @@
       "Type",
       "V"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/analogue-multiplexer-4-way/",
+    "kb_evidence": {
+      "claim": "Ports Input1..Input4 plus Select and a single AQ output are exactly a 4-way analogue multiplexer: one selector routes one of four analogue inputs to the output. The KB offers a 2-Way and a 4-Way variant; the four numbered inputs settle it on the 4-Way. Provena",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 1.0,
+      "refutation_survived": "KB analogue-multiplexer-4-way documents V1-4, Off, param Sel, output V. Internal ports Input1..Input4 + Select + InputDisable -> AQ match exactly. The sibling question is settled by the observed four numbered inputs, not by the type name, and AnalogMultiplexer",
+      "seen_in_samples": [
+        "Heating with a thermal store"
+      ],
+      "shared_name_words": 1
+    },
+    "kb_name": "Analogue Multiplexer (4-Way)",
     "ports": [
       "AQ",
       "Input1",
@@ -226,7 +260,19 @@
       "Type",
       "V"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/analogue-multiplexer-2-way/",
+    "kb_evidence": {
+      "claim": "Ports Input1/Input2 plus Select and a single AQ output are exactly a 2-way analogue multiplexer: Select routes one of two analogue inputs to AQ. The '2' in the type name matches the '(2-Way)' variant, and the KB list also carries a (4-Way) sibling matching an ",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 1.0,
+      "refutation_survived": "Real ports are Input1, Input2 + Select + InputDisable -> AQ, i.e. two value inputs, one selector, one output - the 2-Way variant (the 4-Way page documents V1-4 with Sel 0-4). The determination rests on the observed two inputs, not on the digit in the type name",
+      "seen_in_samples": [
+        "Heating with a thermal store",
+        "iButton_Access_Control"
+      ],
+      "shared_name_words": 1
+    },
+    "kb_name": "Analogue Multiplexer (2-Way)",
     "ports": [
       "AQ",
       "Input1",
@@ -272,6 +318,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Verified against the KB: this is the 'Threshold Switch' block (loxone.com/enen/kb/threshold-switch/) \u2014 analog value V with switch-on/switch-off thresholds (hysteresis), digital output O, pulse outputs on rising/falling e",
     "ports": [
       "FallingEdge",
       "Input",
@@ -395,7 +442,19 @@
       "V",
       "WF"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/automatic-blinds/",
+    "kb_evidence": {
+      "claim": "Seen in 'Automatic blind control' and 'Shading and heating'. Ports are the shading-automation vocabulary: EnAutoShade/AutoShade/AutoShadeTime/AutoShadeEnd, sun-direction tolerances (Dir, DirTol, DirTol2), MinMove/Deadtime, ManualPosition/ManualLamelle, EndUp/E",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.9,
+      "refutation_survived": "Survives refutation. KB /kb/automatic-blinds/ is titled 'Automatic Shading' and carries exactly this signature: two sun-direction tolerances Dts/Dte plus compass Dir \u2194 internal DirTol/DirTol2/Dir; manual push-and-hold and complete-move operation Po/Pc/Co/Cc \u2194 ",
+      "seen_in_samples": [
+        "Automatic blind control",
+        "Shading and heating"
+      ],
+      "shared_name_words": 11
+    },
+    "kb_name": "Automatic Shading",
     "ports": [
       "AutMode",
       "AutoShade",
@@ -509,6 +568,7 @@
       "WeekDayInMonth"
     ],
     "kb": null,
+    "not_a_block": "Not a function block: this is the Miniserver calendar-entry object (a system source / reference that emits a binary state while the calendar entry is active). Ports are just generic I/Q, and it shows up sprinkled across ",
     "ports": [
       "I",
       "Q"
@@ -904,6 +964,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "A single AQ output with no inputs is a fixed analogue value source, not a documented function block. It appears across four unrelated sample projects (blinds, heating), i.e. generic wiring furniture. Not to be confused w",
     "ports": [
       "AQ"
     ],
@@ -1319,6 +1380,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Ports (InputTrigger, Time, Max click count, Reset, Q, Remanence) are the multi-click detector; the KB documents it as 'Double Click' (loxone.com/enen/kb/double-click/, alongside 'Analogue Multi Click'). That display name",
     "ports": [
       "InputTrigger",
       "Max",
@@ -1380,7 +1442,18 @@
       "Type",
       "V"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/eib-shading/",
+    "kb_evidence": {
+      "claim": "'Jalousie' = shading, 'EIB' = KNX, and it appears only in 'EIB KNX - Miniserver as user interface'. Ports OutputLong/OutputShort/OutputPos are exactly the KNX long-move/step/position telegram trio of the EIB Shading block.",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 1.0,
+      "refutation_survived": "Survives refutation with an exact port match, not just the name. KB /kb/eib-shading/: inputs Po/Pc (push & hold open/close), Pos (position feedback), DisPc; outputs Lo (long-term operation), So (short-term operation), Pos, API; parameter Tlc (long-click time).",
+      "seen_in_samples": [
+        "EIB KNX - Miniserver as user interface"
+      ],
+      "shared_name_words": 3
+    },
+    "kb_name": "EIB Shading",
     "ports": [
       "InputDisable",
       "InputPos",
@@ -1399,7 +1472,18 @@
       "Type",
       "V"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/eib-push-button/",
+    "kb_evidence": {
+      "claim": "Direct semantic match: EIBPush = EIB (KNX) push-button. Provenance is exclusively the 'EIB KNX - Miniserver as user interface' sample, i.e. a project demonstrating KNX push-button handling. Ports On/Reset/Remanence/InputTrigger/InputState/InputDisable/Q fit a ",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.88,
+      "refutation_survived": "Survives refutation; ports match the KB one-for-one. /kb/eib-push-button/: inputs Tg (toggle), On, Off (permanent 1 locks), DisPc, S (state from EIB actuator, forwarded without triggering); outputs O, API; parameter Rem (remanence). Internal: InputTrigger \u2194 Tg",
+      "seen_in_samples": [
+        "EIB KNX - Miniserver as user interface"
+      ],
+      "shared_name_words": 3
+    },
+    "kb_name": "EIB push-button",
     "ports": [
       "InputDisable",
       "InputState",
@@ -1424,6 +1508,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "A KNX/EIB hardware wrapper \u2014 the actuator group-address object that takes a single input I and writes it to the bus. Its provenance is the two 'EIB KNX - Miniserver as ...' sample projects, which demonstrate bus integrat",
     "ports": [
       "I"
     ],
@@ -1451,6 +1536,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "A KNX/EIB external sensor wrapper: single generic output Q, no parameters, no logic. It represents a bus device/telegram source, not a documented function block. Appearing in 'Heating control' just reflects a KNX room se",
     "ports": [
       "Q"
     ],
@@ -1481,6 +1567,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "KNX/EIB group-address input object (hardware/bus wrapper), producing the received value as AQ and as digital Q. Its provenance is the two 'EIB KNX - Miniserver as user interface / for logic' samples, which demonstrate bu",
     "ports": [
       "AQ",
       "Q"
@@ -1507,6 +1594,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "KNX/EIB text sensor: a bus-object wrapper that publishes a text value on a single TQ output. It is a hardware/bus datapoint representation, not a documented function block. The KB's EIB entries in the list are EIB Dimmer",
     "ports": [
       "TQ"
     ],
@@ -1537,7 +1625,18 @@
       "Type",
       "V"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/eib-dimmer/",
+    "kb_evidence": {
+      "claim": "Direct semantic match: internal 'EibDimmer' vs documented 'EIB Dimmer'. Corroborated by ports typical of a KNX dimming actuator wrapper (InputTrigger On/Off/1/2, Step, Repeat, Position, InputStateA/InputStateD state feedback, AQ/AQp) and by exclusive provenanc",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.92,
+      "refutation_survived": "Survives refutation and the port set corroborates beyond the name. KB /kb/eib-dimmer/: inputs +/- (dim up/down), On, Off, Set, S (status from EIB sensor), Cdv (current dim value from sensor), DisPc; outputs D (analogue dim), S (switch), Cdv; parameters Sts (st",
+      "seen_in_samples": [
+        "EIB KNX - Miniserver as user interface"
+      ],
+      "shared_name_words": 2
+    },
+    "kb_name": "EIB Dimmer",
     "ports": [
       "AQ",
       "AQp",
@@ -1562,6 +1661,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Elementary analogue comparison operator (Input1, Input2, Q), part of the operator toolbox, not a documented function block. kb_names' 'Comparator' is a different, parameterised block (V1/V2 difference against Von/Voff th",
     "ports": [
       "Input1",
       "Input2",
@@ -1729,6 +1829,7 @@
       "gid"
     ],
     "kb": null,
+    "not_a_block": "Reads as 'Generic Text Actor' \u2014 a single 'Text' port and no seen_in. A one-port actor wrapper for a text output/virtual text object, not a documented function block. The KB 'Text Generator' block has multiple trigger inp",
     "ports": [
       "Text"
     ],
@@ -1769,6 +1870,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Elementary logic/arithmetic operator (Input1, Input2, Q) \u2014 the '>' gate, not a documented function block. The KB 'Comparator' is a different, richer block (analogue input with hysteresis/limits), not a two-input greater-",
     "ports": [
       "Input1",
       "Input2",
@@ -1783,6 +1885,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Elementary comparison operator (Input1 >= Input2 -> Q), one of Loxone's basic math/logic operators rather than a documented function block. The KB's 'Comparator' is a different, richer block (threshold with hysteresis an",
     "ports": [
       "Input1",
       "Input2",
@@ -1886,7 +1989,18 @@
       "Type",
       "V"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/mixing-valve-controller/",
+    "kb_evidence": {
+      "claim": "Name plus ports are decisive: Temp (flow temperature), Input setpoint, Kp/Ki (PI controller gains), Sample/Time, Inv, Min/Max, Stop/StopMode, and the pair Q1/Q2 driving a motorised valve open/close, alongside AQ for a 0-10V actuator. That is precisely the mixi",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.89,
+      "refutation_survived": "KB mixing-valve-controller documents inputs Ct/Cc (target/current temperature), Off, DisPc and outputs V (valve, analogue), O (open), C (close), Error. Internal ports match structurally: Input/Temp = target/current temperature, Stop = Off, InputDisable = DisPc",
+      "seen_in_samples": [
+        "Heating with a thermal store"
+      ],
+      "shared_name_words": 2
+    },
+    "kb_name": "Mixing Valve Controller",
     "ports": [
       "AQ",
       "Input",
@@ -1991,7 +2105,20 @@
       "UUIDheatmode",
       "V"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/intelligent-room-controller/",
+    "kb_evidence": {
+      "claim": "The 'I' prefix expands to Intelligent Room control, and the port set is that block's signature: Comfort mode, Move/DisMv presence handling, AMode operating mode, and the large family of analogue outputs for current/target/setpoint temperatures (AQ, AQc, AQt, A",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.81,
+      "refutation_survived": "The port set is the room-climate signature and matches the KB block functionally: Input = current room temperature, AMode = Mode, Comfort = C, Move/DisMv = P (presence)/DisP, Q/Qc = heating/cooling outputs (KB H/C), AQhm/AQcm = heating/cooling mode, AQt/AQs/AQ",
+      "seen_in_samples": [
+        "Automatic blind control",
+        "Communication between Miniservers",
+        "Heating control"
+      ],
+      "shared_name_words": 5
+    },
+    "kb_name": "Intelligent Room Controller",
     "ports": [
       "AMode",
       "AQ",
@@ -2418,6 +2545,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Elementary less-than operator (Input1, Input2, Q), same family as Equal/Greater. Not a KB function block; 'Comparator' is a distinct thresholded block. seen_in 'Automatic blind control' only shows it being used as glue l",
     "ports": [
       "Input1",
       "Input2",
@@ -2432,6 +2560,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Elementary comparison operator (<=) with generic Input1/Input2/Q. Not a documented function block; the KB 'Comparator' is a separate, parameterised block with hysteresis-style ports, not this two-input primitive.",
     "ports": [
       "Input1",
       "Input2",
@@ -2695,6 +2824,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Hardware wrapper for a 1-Wire analogue sensor (temperature/humidity probe) on the 1-Wire extension \u2014 'Lox' prefix plus 'Asensor' marks it as a device object, and its AQ/Q ports are the raw measured value and validity. Sa",
     "ports": [
       "AQ",
       "Q"
@@ -2732,6 +2862,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "A 1-Wire hardware sensor input (Loxone 1-Wire Extension), single output Q. Hardware wrapper, not a function block. Its spread across alarm, music and iButton access samples confirms it is just a sensor/iButton reader inp",
     "ports": [
       "Q"
     ],
@@ -2748,6 +2879,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "RS232 output/actor wrapper \u2014 a single input I that sends a serial command to a connected device. Seen only in 'Home cinema', where AV gear is driven over RS232. Hardware interface object, not a documented function block.",
     "ports": [
       "I"
     ],
@@ -2949,6 +3081,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "A DMX actuator: hardware wrapper for a single DMX channel on the DMX extension, with just one input I. Lighting samples contain it because DMX fixtures are driven from the Lighting Controller, but the object itself is an",
     "ports": [
       "I"
     ],
@@ -3054,6 +3187,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Single 'I' port and the 'Lox...actor' naming mark this as a hardware output wrapper - an IR transmit actor (Loxone IR extension / IR code output), used in 'Home cinema' to send remote-control codes. A one-input actuator ",
     "ports": [
       "I"
     ],
@@ -3077,6 +3211,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Hardware wrapper for a Loxone IR/motion sensor input (single generic Q, 'Lox' prefix marks the device-object family), not a function block. The behavioural block for occupancy would be 'Presence', but this type is the se",
     "ports": [
       "Q"
     ],
@@ -3495,7 +3630,18 @@
       "Type",
       "V"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/minmax/",
+    "kb_evidence": {
+      "claim": "Ports AQmin/AQmax with Input1..Input4 are exactly the min/max evaluator over several analogue inputs. No Reset port, so it is 'MinMax' rather than 'MinMax since Reset'. Provenance 'Heating with a thermal store' fits comparing several buffer-tank temperatures.",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.86,
+      "refutation_survived": "Survives refutation and the sibling is positively excluded. KB /kb/minmax/ documents four analogue value inputs V1-V4 with Min and Max outputs \u2014 matching Input1\u2026Input4 \u2192 AQmin/AQmax exactly (the 6-port list is short, not truncated). The sibling /kb/minmax-sinc",
+      "seen_in_samples": [
+        "Heating with a thermal store"
+      ],
+      "shared_name_words": 0
+    },
+    "kb_name": "MinMax",
     "ports": [
       "AQmax",
       "AQmin",
@@ -3585,7 +3731,18 @@
       "Type",
       "V"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/multiply/",
+    "kb_evidence": {
+      "claim": "Two analogue inputs and one analogue output (Input1, Input2, AQ) with the abbreviated internal name 'Mult' maps directly onto the documented arithmetic block 'Multiply'. The KB documents the basic arithmetic blocks (Add, Subtract, Multiply, Divide, Modulo), an",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 1.0,
+      "refutation_survived": "Real ports are exactly Input1, Input2 -> AQ, a two-operand arithmetic block. kb_names carries only one Multiply entry (no 2-way/4-way siblings, unlike Add), so arity cannot mis-select a sibling. 'Multiplicator Project' is a project-scaling block with a differe",
+      "seen_in_samples": [
+        "Heating control"
+      ],
+      "shared_name_words": 0
+    },
+    "kb_name": "Multiply",
     "ports": [
       "AQ",
       "Input1",
@@ -3860,6 +4017,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Elementary comparison operator (Input1, Input2, Q) \u2014 the '\u2260' math/logic gate. The KB's 'Comparator' is a threshold block with hysteresis and setpoint parameters, a different and richer object; mapping this bare operator ",
     "ports": [
       "Input1",
       "Input2",
@@ -3904,6 +4062,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Elementary timer/logic element (switch-on and switch-off delay: InputTrigger, TimeOn, TimeOff, Reset, Remanence, Q). It belongs to the basic logic/timer palette, and no corresponding entry exists in kb_names \u2014 'Pulse Gen",
     "ports": [
       "InputTrigger",
       "Q",
@@ -3921,6 +4080,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Elementary timing element: InputTrigger with Delay/Time parameters, Reset and Remanence, single Q. This is the on-delay/pulse timer primitive from the logic toolbox, appearing wherever timing is needed (gate runtime, cin",
     "ports": [
       "Delay",
       "InputTrigger",
@@ -3959,6 +4119,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Elementary logic gate (I1, I2, Q). Appears in two unrelated samples ('Heating with a thermal store', 'iButton_Access_Control'), which is exactly the provenance signature of generic glue logic rather than a feature block.",
     "ports": [
       "I1",
       "I2",
@@ -4230,7 +4391,20 @@
       "Type",
       "V"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/pulse-generator/",
+    "kb_evidence": {
+      "claim": "TimeHigh/TimeLow/InputEnable/InputInvert/Remanence/Q is a textbook astable pulse generator; name maps directly to the documented 'Pulse Generator'. Used as generic timing glue across three unrelated samples, consistent with a general-purpose block.",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 1.0,
+      "refutation_survived": "Survived refutation attempt. KB page /kb/pulse-generator/ documents exactly six ports/parameters: Off (disable), Inv (invert), P (pulse output), Rem (remanence), Don (on-duration), Doff (off-duration). The internal type has exactly six, one-to-one isomorphic: ",
+      "seen_in_samples": [
+        "Loxone Music Server",
+        "Smart water harvesting",
+        "iButton_Access_Control"
+      ],
+      "shared_name_words": 2
+    },
+    "kb_name": "Pulse Generator",
     "ports": [
       "InputEnable",
       "InputInvert",
@@ -4272,7 +4446,18 @@
       "Type",
       "V"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/selection-switch-plus-minus/",
+    "kb_evidence": {
+      "claim": "Min, Max, Step, Def, InputPos, two InputTriggers and an analogue AQ describe a block that steps an analogue value up and down between limits from two buttons \u2014 precisely 'Selection Switch +/-'. The internal name reads 'push buttons to selection'. Provenance cl",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.92,
+      "refutation_survived": "KB selection-switch-plus-minus lists inputs +, -, V (set value), Off, DisPc; output O; params Rem, Vmin, Vmax, Sts, Rr (repetition rate), Vdef. The internal ports map term-for-term: InputTrigger 1/2 = +/-, InputPos = V, Reset = Off, InputDisable = DisPc, AQ = ",
+      "seen_in_samples": [
+        "Integrating Sonos with Loxone"
+      ],
+      "shared_name_words": 3
+    },
+    "kb_name": "Selection Switch +/-",
     "ports": [
       "AQ",
       "Def",
@@ -4400,7 +4585,18 @@
       "Type",
       "V"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/radio-buttons-16x/",
+    "kb_evidence": {
+      "claim": "Sixteen numbered InputTrigger 1\u202616 plus InputTriggerP/M for stepping up/down, a Mode and Max parameter, InputSel and an AQ reporting the active selection \u2014 precisely the 16-fold radio-button block. Name 'Radio' plus the exact count of 16 triggers makes this ne",
+      "method": "semantic proposal (with sample provenance) \u2192 adversarial refutation \u2192 structural check",
+      "port_count_ratio": 0.98,
+      "refutation_survived": "Survives refutation. Real ports: InputTrigger 1\u202616, InputTriggerP/M, InputSel, Max, Mode, AQ, Q1 (list is truncated at 24 alphabetically, so Q2\u2026Q16 are cut). KB page /kb/radio-buttons-16x/ documents exactly 16 trigger inputs I1-I16, 16 outputs O1-O16, +/- step",
+      "seen_in_samples": [
+        "Home cinema"
+      ],
+      "shared_name_words": 3
+    },
+    "kb_name": "Radio Buttons (16x)",
     "ports": [
       "AQ",
       "InputDisable",
@@ -4698,6 +4894,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Staircase/stairwell light timer: InputTrigger, InputDisable, TimeHigh (on time), TimeWarn/WarnTime (pre-off warning), Reset, Remanence \u2014 and seen only in 'Lighting control with switches'. The KB documents it as 'Stairwel",
     "ports": [
       "InputDisable",
       "InputTrigger",
@@ -5231,6 +5428,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Virtual input - a system/IO source object exposing Q and Qm (analogue/pulse mirror), used to inject external values into the program. Not a function block, and its presence across four unrelated samples confirms generic ",
     "ports": [
       "Q",
       "Qm"
@@ -5289,6 +5487,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Virtual output command object \u2014 a single input I that fires a configured HTTP/UDP/serial command string. Appears wherever third-party gear is controlled (Sonos, Music Server, home cinema). It is an output/interface wrapp",
     "ports": [
       "I"
     ],
@@ -5321,6 +5520,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "A virtual UDP input command: a communication/IO object that parses an incoming UDP datagram and exposes its value as Q/AQ. It is an input source definition (hardware-equivalent), not a function block, and nothing in kb_n",
     "ports": [
       "AQ",
       "Q"
@@ -5373,6 +5573,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Single 'I' port and a name describing a physical 0-10V analogue output terminal: a hardware output wrapper, not a function block. Its scattered provenance across four unrelated samples (alarm, blinds, Miniserver communic",
     "ports": [
       "I"
     ],
@@ -5450,6 +5651,7 @@
       "WF"
     ],
     "kb": null,
+    "not_a_block": "Matches the KB 'Door and Window Monitor' (loxone.com/enen/kb/door-window-monitor/) port for port: counting outputs Open/Tilt/Closed/Offline/Secured/Unlocked = AQo/AQt/AQc/AQof/AQl/AQu, text outputs Txlt/Txu = TQ/TQo, API",
     "ports": [
       "AQc",
       "AQl",
@@ -5478,6 +5680,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Wiping relay (Wischrelais): elementary timer primitive \u2014 InputTrigger, TimeOn, Remanence, Q. Basic logic/timer function, not one of the documented function blocks; 'Pulse Generator' is a repeating clock, a different elem",
     "ports": [
       "InputTrigger",
       "Q",
@@ -5493,6 +5696,7 @@
       "V"
     ],
     "kb": null,
+    "not_a_block": "Elementary XOR logic gate (I1, I2, Q). Basic operator in Loxone Config's logic palette, not a documented function block; no KB entry corresponds to it.",
     "ports": [
       "I1",
       "I2",

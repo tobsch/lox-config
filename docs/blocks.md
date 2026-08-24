@@ -138,39 +138,53 @@ So the realistic ceiling for this index is somewhere near 87 — not 168.
 
 | | |
 |---|---:|
-| block types in the index | 168 |
-| **mapped to a KB block** | **17** |
-| documented as *not* a function block | 75 |
-| still open | 76 |
+| block types in the index | 254 |
+| **mapped to a KB block** | **32** |
+| documented as *not* a function block | 107 |
+| still open | 115 |
 
-The 75 are not a gap: hardware wrappers (`TreeSensor`, `DaliGroup`), references
-(`InputRef`, `OutputRef`), system sources (`Sunrise`, `SunAzimuth`, `Minute`) and
-elementary gates (`Not`, `OffDelay`) have nothing in the KB to link to, and each carries
-the reasoning for why.
+Built from one production installation plus 24 official Loxone sample projects. The
+107 non-blocks are hardware wrappers, references, system sources and elementary
+operators — each carries the reasoning for why nothing links.
 
-Every mapping below survived three independent steps — a semantic proposal, an adversarial
-attempt to refute it, and a structural check on port counts — with all three stored as
-evidence in [`data/types.json`](../data/types.json).
+Every mapping survived a semantic proposal, an adversarial refutation attempt and a
+structural check on port counts. Where a type appears only in a feature-named sample
+project, that provenance is recorded as further evidence.
 
-Full reference for each — observed ports beside documented codes and names — in
+Full reference — observed ports beside documented codes and names — in
 [mapped-blocks.md](mapped-blocks.md).
 
 | config type | KB block |
 |---|---|
+| `2Point` | 2 Position Controller |
+| `Add4` | Add (4-way) |
 | `Alarm` | Burglar Alarm |
 | `AlarmChain` | Alarm Chain |
+| `AnalogMultiplexer` | Analogue Multiplexer (4-Way) |
+| `AnalogMultiplexer2` | Analogue Multiplexer (2-Way) |
+| `AutoJalousie` | Automatic Shading |
 | `ClimateControllerUS` | HVAC Controller |
 | `EFM` | Energy Flow Monitor |
+| `EIBJalousie` | EIB Shading |
+| `EIBPush` | EIB push-button |
 | `EdgeDetection` | Edge Detection |
+| `EibDimmer` | EIB Dimmer |
 | `HeatIRoomController2` | Intelligent Room Controller |
+| `Heatmixer` | Mixing Valve Controller |
+| `IRoomcontrol` | Intelligent Room Controller |
 | `Intercom` | Intercom |
 | `LightController2` | Lighting Controller |
 | `MeterAbsBi` | Meter Bidirectional |
 | `MeterAbsSt` | Meter & Storage |
 | `MeterAbsUni` | Meter |
+| `Minmax` | MinMax |
+| `Mult` | Multiply |
 | `MusicPlayer` | Audio Player |
 | `PButtonT` | Push Button |
+| `PulseGen` | Pulse Generator |
 | `PushButton` | Push Button |
+| `PushButton2Sel` | Selection Switch +/- |
+| `Radio2` | Radio Buttons (16x) |
 | `RoofWindow` | Window |
 | `ShadeRoof` | Roof Window Shading |
 | `Tablet` | Tablet |

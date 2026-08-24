@@ -1,6 +1,6 @@
 # Mapped blocks — reference
 
-The 17 config block types whose Knowledge Base counterpart has been
+The 32 config block types whose Knowledge Base counterpart has been
 established, with the observed ports on one side and the documented codes and names
 on the other.
 
@@ -10,6 +10,71 @@ Regenerate rather than edit.
 
 How a mapping got here, and what the evidence figures mean, is in
 [blocks.md](blocks.md).
+
+---
+
+## `2Point`
+
+**Knowledge Base:** [2 Position Controller](https://www.loxone.com/enen/kb/2-position-controller/)
+
+*Evidence: port-count ratio **0.83** · **1** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> Ports Target, Hysteresis, Input, Disable, Q are exactly the two-point (on/off) controller signature: compare Input against Target with a hysteresis band and drive a binary Q. '2Point' is the literal internal spelling of the Zweipunktregler. Provenance corrobor
+
+**Survived refutation:** KB page 2-position-controller documents PV (process value), Off/Lock, output O, params SP (setpoint), Hys (hysteresis), Inv. The internal ports map 1:1: Input=PV, Disable=Off, Q=O, Target=SP, Hysteresis=Hys. No sibling ambiguity (3 Position Controller would ne
+
+**Observed ports (5)** — bold where the name also appears in the documentation
+
+`Disable` · **`Hysteresis`** · `Input` · `Q` · `Target`
+
+**Documented inputs**
+
+| code | name |
+|---|---|
+| `PV` | Process value |
+| `Off` | Off / Lock |
+
+**Documented outputs**
+
+| code | name |
+|---|---|
+| `O` | Output |
+
+**Documented parameters**
+
+| code | name |
+|---|---|
+| `SP` | Setpoint |
+| `Hys` | Hysteresis |
+| `Inv` | Inverted |
+
+---
+
+## `Add4`
+
+**Knowledge Base:** [Add (4-way)](https://www.loxone.com/enen/kb/add-4-way/)
+
+*Evidence: port-count ratio **1.0** · **0** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> Ports are exactly Input1..Input4 plus a single analogue output AQ - a four-input adder. kb_names contains both a 2-way and a 4-way variant, and the '4' in Add4 pins the arity. Provenance 'Heating with a thermal store' is consistent (summing energy/temperature 
+
+**Survived refutation:** KB add-4-way documents V1-4 -> O, exactly matching Input1..Input4 -> AQ. The arity is visible in the actual ports, so the 2-way/4-way sibling question is answered by evidence rather than by the name alone. Provenance (thermal store) is neutral and harmless.
+
+**Observed ports (5)** — bold where the name also appears in the documentation
+
+`AQ` · `Input1` · `Input2` · `Input3` · `Input4`
+
+**Documented outputs**
+
+| code | name |
+|---|---|
+| `O` | (O) = (V1) + (V2) + (V3) + (V4) |
+
+**Documented parameters**
+
+| code | name |
+|---|---|
+| `V1-4` | Value 1-4 |
 
 ---
 
@@ -127,6 +192,136 @@ How a mapping got here, and what the evidence figures mean, is in
 
 ---
 
+## `AnalogMultiplexer`
+
+**Knowledge Base:** [Analogue Multiplexer (4-Way)](https://www.loxone.com/enen/kb/analogue-multiplexer-4-way/)
+
+*Evidence: port-count ratio **1.0** · **1** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> Ports Input1..Input4 plus Select and a single AQ output are exactly a 4-way analogue multiplexer: one selector routes one of four analogue inputs to the output. The KB offers a 2-Way and a 4-Way variant; the four numbered inputs settle it on the 4-Way. Provena
+
+**Survived refutation:** KB analogue-multiplexer-4-way documents V1-4, Off, param Sel, output V. Internal ports Input1..Input4 + Select + InputDisable -> AQ match exactly. The sibling question is settled by the observed four numbered inputs, not by the type name, and AnalogMultiplexer
+
+**Observed ports (7)** — bold where the name also appears in the documentation
+
+`AQ` · `Input1` · `Input2` · `Input3` · `Input4` · `InputDisable` · **`Select`**
+
+**Documented inputs**
+
+| code | name |
+|---|---|
+| `V1-4` | Value 1-4 |
+| `Off` | Off / Lock |
+
+**Documented outputs**
+
+| code | name |
+|---|---|
+| `V` | Value |
+
+**Documented parameters**
+
+| code | name |
+|---|---|
+| `Sel` | Select value |
+
+---
+
+## `AnalogMultiplexer2`
+
+**Knowledge Base:** [Analogue Multiplexer (2-Way)](https://www.loxone.com/enen/kb/analogue-multiplexer-2-way/)
+
+*Evidence: port-count ratio **1.0** · **1** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> Ports Input1/Input2 plus Select and a single AQ output are exactly a 2-way analogue multiplexer: Select routes one of two analogue inputs to AQ. The '2' in the type name matches the '(2-Way)' variant, and the KB list also carries a (4-Way) sibling matching an 
+
+**Survived refutation:** Real ports are Input1, Input2 + Select + InputDisable -> AQ, i.e. two value inputs, one selector, one output - the 2-Way variant (the 4-Way page documents V1-4 with Sel 0-4). The determination rests on the observed two inputs, not on the digit in the type name
+
+**Observed ports (5)** — bold where the name also appears in the documentation
+
+`AQ` · `Input1` · `Input2` · `InputDisable` · **`Select`**
+
+**Documented inputs**
+
+| code | name |
+|---|---|
+| `V1` | Value 1 |
+| `V2` | Value 2 |
+| `Off` | Off / Lock |
+
+**Documented outputs**
+
+| code | name |
+|---|---|
+| `V` | Value |
+
+**Documented parameters**
+
+| code | name |
+|---|---|
+| `Sel` | Select value |
+
+---
+
+## `AutoJalousie`
+
+**Knowledge Base:** [Automatic Shading](https://www.loxone.com/enen/kb/automatic-blinds/)
+
+*Evidence: port-count ratio **0.9** · **11** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> Seen in 'Automatic blind control' and 'Shading and heating'. Ports are the shading-automation vocabulary: EnAutoShade/AutoShade/AutoShadeTime/AutoShadeEnd, sun-direction tolerances (Dir, DirTol, DirTol2), MinMove/Deadtime, ManualPosition/ManualLamelle, EndUp/E
+
+**Survived refutation:** Survives refutation. KB /kb/automatic-blinds/ is titled 'Automatic Shading' and carries exactly this signature: two sun-direction tolerances Dts/Dte plus compass Dir ↔ internal DirTol/DirTol2/Dir; manual push-and-hold and complete-move operation Po/Pc/Co/Cc ↔ 
+
+**Observed ports (49)** — bold where the name also appears in the documentation
+
+**`AutMode`** · `AutoShade` · **`AutoShadeEnd`** · `AutoShadeTime` · `Back` · `DblClk` · `Deadtime` · `Dir` · `DirTol` · `DirTol2` · `EnAutoShade` · **`EndDown`** · **`EndUp`** · `Gesture` · **`InputDisable`** · `InputTrigger` · **`InputTriggerDown`** · `InputTriggerUp` · `ManualLamelle` · **`ManualPosition`** · `MinMove` · `MinPulse` · `OutputAPI` · `OutputAutoShade` · `OutputCombined` · **`OutputDown`** · `OutputLPos` · **`OutputLock`** · `OutputPos` · `OutputSafety` · `OutputUp` · `Rdd` · `ReactAutoShade` · `SO` · `SRoff` · `SSoff` · `Safety` · `Shade` · `Space` · `Stop` · **`TargetPos`** · `TimeBlock` · **`TimeEnd`** · **`TimeEndDown`** · **`TurnOffset`** · **`Type`** · `WP` · **`Width`** · **`Window`**
+
+**Documented inputs**
+
+| code | name |
+|---|---|
+| `Tg` | Toggle |
+| `Po` | Partial open with push & hold |
+| `Pc` | Partial close with push & hold |
+| `Co` | Complete open |
+| `Cc` | Complete close |
+| `So` | Slightly open |
+| `Sps` | Sun position automatic start |
+| `DisSp` | Disable sun position automatic |
+| `Spr` | Sun position automatic restart |
+| `Wa` | Wind alarm |
+| `Dwc` | Door/window contact |
+| `Off` | Off / Lock |
+| `Pos` | Position of shading |
+| `Slat` | Position of slats |
+| `T5` | T5 control |
+| `DisPc` | Disable periphery control |
+
+**Documented outputs**
+
+| code | name |
+|---|---|
+| `Op` | Open |
+| `Cl` | Close |
+| `Pos` | Position of shading |
+| `Slat` | Position of slats |
+| `Sp` | Sun position automatic |
+| `Wds` | Wind, door/window contact state |
+| `Off` | Off |
+| `AQpp` | Command output |
+| `TPos` | Target position |
+| `API` | API Connector |
+
+**Documented parameters**
+
+codes · `Wap` `Spe` `Tlc` `Opd` `Cld` `Mld` `Tdc` `Rd` `Bldo` `Bld` `minTd` `Dir` `Dts` `Dte` `Sw` `Sd` `Spm` `Spi` `Spos` `Spoe` `Rdd`
+
+names · Shading type · Wind alarm position · Sun position automatic end action · Time long-click · Opening duration · Closing duration · Motor lock duration · Time double-click · Return duration · Backlash duration opposite · Backlash duration · Minimum travel duration · Compass direction · Direction tolerance start · Direction tolerance end · Slat width · Slat distance · Sun position automatic mode · Sun position automatic interval · Sun position automatic start offset · Sun position automatic end offset · Reference Drive Down
+
+
+---
+
 ## `ClimateControllerUS`
 
 **Knowledge Base:** [HVAC Controller](https://www.loxone.com/enen/kb/hvac-controller/)
@@ -230,6 +425,85 @@ names · Mode · Outdoor temperature · Boost · Off / Lock · Emergency Heat ·
 
 ---
 
+## `EIBJalousie`
+
+**Knowledge Base:** [EIB Shading](https://www.loxone.com/enen/kb/eib-shading/)
+
+*Evidence: port-count ratio **1.0** · **3** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> 'Jalousie' = shading, 'EIB' = KNX, and it appears only in 'EIB KNX - Miniserver as user interface'. Ports OutputLong/OutputShort/OutputPos are exactly the KNX long-move/step/position telegram trio of the EIB Shading block.
+
+**Survived refutation:** Survives refutation with an exact port match, not just the name. KB /kb/eib-shading/: inputs Po/Pc (push & hold open/close), Pos (position feedback), DisPc; outputs Lo (long-term operation), So (short-term operation), Pos, API; parameter Tlc (long-click time).
+
+**Observed ports (8)** — bold where the name also appears in the documentation
+
+**`InputDisable`** · `InputPos` · `InputTriggerDown` · `InputTriggerUp` · **`OutputLong`** · `OutputPos` · **`OutputShort`** · `Time`
+
+**Documented inputs**
+
+| code | name |
+|---|---|
+| `Po` | Partial open with push & hold |
+| `Pc` | Partial close with push & hold |
+| `Pos` | Position |
+| `DisPc` | Disable periphery control |
+
+**Documented outputs**
+
+| code | name |
+|---|---|
+| `Lo` | Long-term operation |
+| `So` | Short-term operation |
+| `Pos` | Position of shading |
+| `API` | API Connector |
+
+**Documented parameters**
+
+| code | name |
+|---|---|
+| `Tlc` | Time long-click |
+
+---
+
+## `EIBPush`
+
+**Knowledge Base:** [EIB push-button](https://www.loxone.com/enen/kb/eib-push-button/)
+
+*Evidence: port-count ratio **0.88** · **3** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> Direct semantic match: EIBPush = EIB (KNX) push-button. Provenance is exclusively the 'EIB KNX - Miniserver as user interface' sample, i.e. a project demonstrating KNX push-button handling. Ports On/Reset/Remanence/InputTrigger/InputState/InputDisable/Q fit a 
+
+**Survived refutation:** Survives refutation; ports match the KB one-for-one. /kb/eib-push-button/: inputs Tg (toggle), On, Off (permanent 1 locks), DisPc, S (state from EIB actuator, forwarded without triggering); outputs O, API; parameter Rem (remanence). Internal: InputTrigger ↔ Tg
+
+**Observed ports (7)** — bold where the name also appears in the documentation
+
+**`InputDisable`** · **`InputState`** · `InputTrigger` · `On` · `Q` · **`Remanence`** · `Reset`
+
+**Documented inputs**
+
+| code | name |
+|---|---|
+| `Tg` | Toggle |
+| `Off` | Off |
+| `On` | On |
+| `DisPc` | Disable periphery control |
+| `S` | State |
+
+**Documented outputs**
+
+| code | name |
+|---|---|
+| `O` | Output |
+| `API` | API Connector |
+
+**Documented parameters**
+
+| code | name |
+|---|---|
+| `Rem` | Remanence input |
+
+---
+
 ## `EdgeDetection`
 
 **Knowledge Base:** [Edge Detection](https://www.loxone.com/enen/kb/edge-detection/)
@@ -260,6 +534,51 @@ names · Mode · Outdoor temperature · Boost · Off / Lock · Emergency Heat ·
 
 ---
 
+## `EibDimmer`
+
+**Knowledge Base:** [EIB Dimmer](https://www.loxone.com/enen/kb/eib-dimmer/)
+
+*Evidence: port-count ratio **0.92** · **2** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> Direct semantic match: internal 'EibDimmer' vs documented 'EIB Dimmer'. Corroborated by ports typical of a KNX dimming actuator wrapper (InputTrigger On/Off/1/2, Step, Repeat, Position, InputStateA/InputStateD state feedback, AQ/AQp) and by exclusive provenanc
+
+**Survived refutation:** Survives refutation and the port set corroborates beyond the name. KB /kb/eib-dimmer/: inputs +/- (dim up/down), On, Off, Set, S (status from EIB sensor), Cdv (current dim value from sensor), DisPc; outputs D (analogue dim), S (switch), Cdv; parameters Sts (st
+
+**Observed ports (13)** — bold where the name also appears in the documentation
+
+`AQ` · `AQp` · **`InputDisable`** · `InputStateA` · `InputStateD` · `InputTrigger 1` · `InputTrigger 2` · `InputTrigger Off` · `InputTrigger On` · `Position` · `Q` · `Repeat` · **`Step`**
+
+**Documented inputs**
+
+| code | name |
+|---|---|
+| `+` | Dim+ |
+| `-` | Dim- |
+| `DisPc` | Disable periphery control |
+| `On` | On |
+| `Off` | Off |
+| `Set` | Sets output (Cdv) to value of input (Set) |
+| `S` | Status |
+| `Cdv` | Current dim value |
+
+**Documented outputs**
+
+| code | name |
+|---|---|
+| `D` | Dimmer output |
+| `S` | Status |
+| `Cdv` | Current dim value |
+| `API` | API Connector |
+
+**Documented parameters**
+
+| code | name |
+|---|---|
+| `Sts` | Step size |
+| `Rr` | Repetition rate |
+
+---
+
 ## `HeatIRoomController2`
 
 **Knowledge Base:** [Intelligent Room Controller](https://www.loxone.com/enen/kb/intelligent-room-controller/)
@@ -273,6 +592,130 @@ names · Mode · Outdoor temperature · Boost · Off / Lock · Emergency Heat ·
 **Observed ports (57)** — bold where the name also appears in the documentation
 
 **`AMode`** · `AQc` · `AQc1` · `AQc2` · `AQc3` · `AQh` · `AQh1` · `AQh2` · `AQh3` · `AQhc` · `AQhc1` · `AQhc2` · `AQhc3` · `AQhm` · `AQs` · `AQt` · `AQtm` · **`Comfort`** · `DisMv` · `InCo2` · `InHumid` · `Input` · `Move` · `OutputAPI` · `Qa` · `Qb` · `Qe` · `Qs` · **`Reset`** · `RtD` · `Save` · `Save2` · `TCCelvin` · **`TComfort`** · **`TComfortC`** · **`TComfortHC`** · `TDeepSleep` · `TDiff` · **`TExcess`** · `THCelvin` · `TMax` · `TPWM` · `TSave` · `TSaveL` · `TSaveU` · `TShadeCool` · **`TShadeHeat`** · `TWin` · `Temp` · `TempO` · `TimeC` · `TimeMove` · `TimeMv` · `TimeS` · **`Window`** · `inAirDir` · **`inFan`**
+
+**Documented inputs**
+
+| code | name |
+|---|---|
+| `Mode` | Mode |
+| `ϑt` | Target temperature |
+| `ϑc` | Current room temperature |
+| `Dwc` | Door / window contact |
+| `C` | Comfort |
+| `E` | Eco |
+| `Bp` | Building protection |
+| `P` | Presence |
+| `Off` | Off / Lock |
+| `DisP` | Disable presence |
+| `ϑo` | Outdoor temperature |
+| `CO2` | CO2 |
+| `H` | Humidity |
+| `Fan` | Fan speed 0-7 |
+| `ADir` | Airflow direction up/down 1-8 |
+| `Rtd` | Reset to default |
+
+**Documented outputs**
+
+| code | name |
+|---|---|
+| `H` | Heating |
+| `C` | Cooling |
+| `HC` | Heating/Cooling |
+| `H1-3` | Heating source 1-3 |
+| `C1-3` | Cooling source 1-3 |
+| `HC1-3` | Heating/Cooling source 1-3 |
+| `Shd` | Shading demand |
+| `HCm` | Heating / Cooling mode |
+| `Error` | Error |
+| `TxErr` | Error text |
+| `ϑt` | Target temperature |
+| `Om` | Current operating mode |
+| `Boost` | Boost |
+| `Os` | Current temperature mode |
+| `API` | API Connector |
+
+**Documented parameters**
+
+| code | name |
+|---|---|
+| `ϑch` | Temperature comfort heating |
+| `ϑcc` | Temperature comfort cooling |
+| `ϑchc` | Temperature comfort heating and cooling |
+| `ϑd` | Allowed Deviation |
+| `ϑeh` | Temperature eco heating |
+| `ϑec` | Temperature eco cooling |
+| `ϑe` | Allowed Deviation eco mode |
+| `ϑsh` | Temperature shading heating |
+| `ϑsc` | Temperature shading cooling |
+| `ϑfp` | Temperature frost protection |
+| `ϑhp` | Temperature heat protection |
+| `Vs` | Valve standstill |
+| `Cet` | Comfort extend time |
+| `EBpet` | Eco / Building protection extend time |
+| `Pet` | Presence extend time |
+| `Hs` | Heating up speed |
+| `Cs` | Cooling down speed |
+| `Pwm` | PWM interval |
+| `Ddwc` | Delay door/window contact |
+| `ϑExc` | Temperature offset Excess Heating/Cooling |
+
+---
+
+## `Heatmixer`
+
+**Knowledge Base:** [Mixing Valve Controller](https://www.loxone.com/enen/kb/mixing-valve-controller/)
+
+*Evidence: port-count ratio **0.89** · **2** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> Name plus ports are decisive: Temp (flow temperature), Input setpoint, Kp/Ki (PI controller gains), Sample/Time, Inv, Min/Max, Stop/StopMode, and the pair Q1/Q2 driving a motorised valve open/close, alongside AQ for a 0-10V actuator. That is precisely the mixi
+
+**Survived refutation:** KB mixing-valve-controller documents inputs Ct/Cc (target/current temperature), Off, DisPc and outputs V (valve, analogue), O (open), C (close), Error. Internal ports match structurally: Input/Temp = target/current temperature, Stop = Off, InputDisable = DisPc
+
+**Observed ports (17)** — bold where the name also appears in the documentation
+
+`AQ` · `Input` · **`InputDisable`** · `Inv` · `Ki` · `Kp` · `Max` · `Min` · **`Mode`** · `Q1` · `Q2` · `Qe` · `Sample` · `Stop` · **`StopMode`** · `Temp` · `Time`
+
+**Documented inputs**
+
+| code | name |
+|---|---|
+| `ϑt` | Target temperature |
+| `ϑc` | Current temperature |
+| `Off` | Off |
+| `DisPc` | Disable periphery control |
+
+**Documented outputs**
+
+| code | name |
+|---|---|
+| `V` | Valve |
+| `O` | Open |
+| `C` | Close |
+| `Error` | Error |
+| `API` | API Connector |
+
+**Documented parameters**
+
+codes · `Td` `St` `Kp%` `Ki%` `Offm` `Mode` `MinP` `MaxP` `Inv` `Vs`
+
+names · Travel duration mixing valve · Sampling time · Gain · Integral part · Off mode · Mode · Minimum Position · Maximum Position · Invert · Valve standstill · Use for System Status Messages
+
+
+---
+
+## `IRoomcontrol`
+
+**Knowledge Base:** [Intelligent Room Controller](https://www.loxone.com/enen/kb/intelligent-room-controller/)
+
+*Evidence: port-count ratio **0.81** · **5** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> The 'I' prefix expands to Intelligent Room control, and the port set is that block's signature: Comfort mode, Move/DisMv presence handling, AMode operating mode, and the large family of analogue outputs for current/target/setpoint temperatures (AQ, AQc, AQt, A
+
+**Survived refutation:** The port set is the room-climate signature and matches the KB block functionally: Input = current room temperature, AMode = Mode, Comfort = C, Move/DisMv = P (presence)/DisP, Q/Qc = heating/cooling outputs (KB H/C), AQhm/AQcm = heating/cooling mode, AQt/AQs/AQ
+
+**Observed ports (44)** — bold where the name also appears in the documentation
+
+**`AMode`** · `AQ` · `AQ2` · `AQc` · `AQc2` · `AQcm` · `AQhm` · `AQs` · `AQss` · `AQt` · `AQti` · `AQtr` · **`Comfort`** · `DisMv` · `Input` · **`InputDisable`** · `Move` · `Q` · `Q2` · `Qa` · `Qc` · `Qc2` · `Qe` · `Qp` · `Qs` · **`Reset`** · **`SMode`** · `Save` · `TCCelvin` · **`TComfort`** · **`TComfortC`** · `TDeepSleep` · `THCelvin` · `TMax` · `TMore` · `TParty` · `TSave` · `Temp` · `TimeC` · `TimeMove` · `TimeMoveC` · `TimeMv` · `TimeS` · **`Window`**
 
 **Documented inputs**
 
@@ -600,6 +1043,68 @@ names · Meter reading offset consumption · Meter reading offset delivery · Po
 
 ---
 
+## `Minmax`
+
+**Knowledge Base:** [MinMax](https://www.loxone.com/enen/kb/minmax/)
+
+*Evidence: port-count ratio **0.86** · **0** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> Ports AQmin/AQmax with Input1..Input4 are exactly the min/max evaluator over several analogue inputs. No Reset port, so it is 'MinMax' rather than 'MinMax since Reset'. Provenance 'Heating with a thermal store' fits comparing several buffer-tank temperatures.
+
+**Survived refutation:** Survives refutation and the sibling is positively excluded. KB /kb/minmax/ documents four analogue value inputs V1-V4 with Min and Max outputs — matching Input1…Input4 → AQmin/AQmax exactly (the 6-port list is short, not truncated). The sibling /kb/minmax-sinc
+
+**Observed ports (6)** — bold where the name also appears in the documentation
+
+`AQmax` · `AQmin` · `Input1` · `Input2` · `Input3` · `Input4`
+
+**Documented inputs**
+
+| code | name |
+|---|---|
+| `Off` | Off / Lock |
+
+**Documented outputs**
+
+| code | name |
+|---|---|
+| `Min` | Current minimum value |
+| `Max` | Current maximum value |
+
+**Documented parameters**
+
+| code | name |
+|---|---|
+| `V1-4` | Value 1-4 |
+
+---
+
+## `Mult`
+
+**Knowledge Base:** [Multiply](https://www.loxone.com/enen/kb/multiply/)
+
+*Evidence: port-count ratio **1.0** · **0** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> Two analogue inputs and one analogue output (Input1, Input2, AQ) with the abbreviated internal name 'Mult' maps directly onto the documented arithmetic block 'Multiply'. The KB documents the basic arithmetic blocks (Add, Subtract, Multiply, Divide, Modulo), an
+
+**Survived refutation:** Real ports are exactly Input1, Input2 -> AQ, a two-operand arithmetic block. kb_names carries only one Multiply entry (no 2-way/4-way siblings, unlike Add), so arity cannot mis-select a sibling. 'Multiplicator Project' is a project-scaling block with a differe
+
+**Observed ports (3)** — bold where the name also appears in the documentation
+
+`AQ` · `Input1` · `Input2`
+
+**Documented outputs**
+
+codes · `O`
+
+
+**Documented parameters**
+
+| code | name |
+|---|---|
+| `V1-2` | Value 1-2 |
+
+---
+
 ## `MusicPlayer`
 
 **Knowledge Base:** [Audio Player](https://www.loxone.com/enen/kb/audio-player/)
@@ -715,6 +1220,43 @@ names · Meter reading offset consumption · Meter reading offset delivery · Po
 
 ---
 
+## `PulseGen`
+
+**Knowledge Base:** [Pulse Generator](https://www.loxone.com/enen/kb/pulse-generator/)
+
+*Evidence: port-count ratio **1.0** · **2** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> TimeHigh/TimeLow/InputEnable/InputInvert/Remanence/Q is a textbook astable pulse generator; name maps directly to the documented 'Pulse Generator'. Used as generic timing glue across three unrelated samples, consistent with a general-purpose block.
+
+**Survived refutation:** Survived refutation attempt. KB page /kb/pulse-generator/ documents exactly six ports/parameters: Off (disable), Inv (invert), P (pulse output), Rem (remanence), Don (on-duration), Doff (off-duration). The internal type has exactly six, one-to-one isomorphic: 
+
+**Observed ports (6)** — bold where the name also appears in the documentation
+
+`InputEnable` · **`InputInvert`** · `Q` · **`Remanence`** · `TimeHigh` · `TimeLow`
+
+**Documented inputs**
+
+| code | name |
+|---|---|
+| `Off` | Off / Lock |
+| `Inv` | Invert |
+
+**Documented outputs**
+
+| code | name |
+|---|---|
+| `P` | Pulse |
+
+**Documented parameters**
+
+| code | name |
+|---|---|
+| `Rem` | Remanence input |
+| `Don` | Duration On |
+| `Doff` | Duration Off |
+
+---
+
 ## `PushButton`
 
 **Knowledge Base:** [Push Button](https://www.loxone.com/enen/kb/push-button/)
@@ -744,6 +1286,93 @@ names · Meter reading offset consumption · Meter reading offset delivery · Po
 |---|---|
 | `Rem` | Remanence input |
 | `Don` | On-duration of output (O) |
+
+---
+
+## `PushButton2Sel`
+
+**Knowledge Base:** [Selection Switch +/-](https://www.loxone.com/enen/kb/selection-switch-plus-minus/)
+
+*Evidence: port-count ratio **0.92** · **3** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> Min, Max, Step, Def, InputPos, two InputTriggers and an analogue AQ describe a block that steps an analogue value up and down between limits from two buttons — precisely 'Selection Switch +/-'. The internal name reads 'push buttons to selection'. Provenance cl
+
+**Survived refutation:** KB selection-switch-plus-minus lists inputs +, -, V (set value), Off, DisPc; output O; params Rem, Vmin, Vmax, Sts, Rr (repetition rate), Vdef. The internal ports map term-for-term: InputTrigger 1/2 = +/-, InputPos = V, Reset = Off, InputDisable = DisPc, AQ = 
+
+**Observed ports (12)** — bold where the name also appears in the documentation
+
+`AQ` · `Def` · **`InputDisable`** · `InputPos` · `InputTrigger 1` · `InputTrigger 2` · `Max` · `Min` · **`Remanence`** · `Repeat` · `Reset` · **`Step`**
+
+**Documented inputs**
+
+| code | name |
+|---|---|
+| `+` | Value+ |
+| `-` | Value- |
+| `V` | Set value |
+| `Off` | Off / Lock |
+| `DisPc` | Disable periphery control |
+
+**Documented outputs**
+
+| code | name |
+|---|---|
+| `O` | Output |
+| `API` | API Connector |
+
+**Documented parameters**
+
+| code | name |
+|---|---|
+| `Rem` | Remanence input |
+| `Vmin` | Minimum value |
+| `Vmax` | Maximum value |
+| `Sts` | Step size |
+| `Rr` | Repetition rate |
+| `Vdef` | Default value |
+
+---
+
+## `Radio2`
+
+**Knowledge Base:** [Radio Buttons (16x)](https://www.loxone.com/enen/kb/radio-buttons-16x/)
+
+*Evidence: port-count ratio **0.98** · **3** shared name words · semantic proposal (with sample provenance) → adversarial refutation → structural check*
+
+> Sixteen numbered InputTrigger 1…16 plus InputTriggerP/M for stepping up/down, a Mode and Max parameter, InputSel and an AQ reporting the active selection — precisely the 16-fold radio-button block. Name 'Radio' plus the exact count of 16 triggers makes this ne
+
+**Survived refutation:** Survives refutation. Real ports: InputTrigger 1…16, InputTriggerP/M, InputSel, Max, Mode, AQ, Q1 (list is truncated at 24 alphabetically, so Q2…Q16 are cut). KB page /kb/radio-buttons-16x/ documents exactly 16 trigger inputs I1-I16, 16 outputs O1-O16, +/- step
+
+**Observed ports (41)** — bold where the name also appears in the documentation
+
+`AQ` · **`InputDisable`** · `InputSel` · `InputTrigger 1` · `InputTrigger 10` · `InputTrigger 11` · `InputTrigger 12` · `InputTrigger 13` · `InputTrigger 14` · `InputTrigger 15` · `InputTrigger 16` · `InputTrigger 2` · `InputTrigger 3` · `InputTrigger 4` · `InputTrigger 5` · `InputTrigger 6` · `InputTrigger 7` · `InputTrigger 8` · `InputTrigger 9` · `InputTriggerM` · `InputTriggerP` · **`Max`** · `Mode` · `Q1` · `Q10` · `Q11` · `Q12` · `Q13` · `Q14` · `Q15` · `Q16` · `Q2` · `Q3` · `Q4` · `Q5` · `Q6` · `Q7` · `Q8` · `Q9` · **`Remanence`** · `Reset`
+
+**Documented inputs**
+
+| code | name |
+|---|---|
+| `I1-16` | Input 1-16 |
+| `+` | Next output |
+| `-` | Previous output |
+| `Sel` | Select output |
+| `Off` | Off / Lock |
+| `DisPc` | Disable periphery control |
+
+**Documented outputs**
+
+| code | name |
+|---|---|
+| `O1-16` | Output 1-16 |
+| `N` | Number of active output |
+| `API` | API Connector |
+
+**Documented parameters**
+
+| code | name |
+|---|---|
+| `Rem` | Remanence input |
+| `Max` | Max. outputs |
+| `Sk0` | Skip 0 |
 
 ---
 
