@@ -14,6 +14,53 @@ The good news: **the KB documents the semantics**. Every input, output and param
 a description, a value range and a default. What it does not give you is the mapping onto
 the wire format — that has to be established per block type.
 
+## How the index actually gets built
+
+Three tiers, in decreasing order of automation and increasing order of effort. The
+numbers are from one real installation of 168 config types.
+
+### Tier 1 — lexical matching (automatic, weak)
+
+`tools/loxkb.py` normalises both sides and matches. Yield: **5 types**.
+
+```
+AlarmChain → Alarm Chain · EdgeDetection → Edge Detection
+Intercom → Intercom · PushButton → Push Button · Tablet → Tablet
+```
+
+Weak because config names are internal abbreviations while KB names are display names.
+`LightController2` → *Lighting Controller*, `HeatIRoomController2` → *Intelligent Room
+Controller*, `AutoJalousie` → *Automatic Shading*: semantically obvious, lexically far
+apart. Fuzzy matching just produces confident-looking mistakes, so the tool prints those
+as candidates and refuses to write them.
+
+### Tier 2 — evidence from ports (semi-automatic, strong)
+
+The reliable signal is the **ports**. A KB page lists inputs, outputs and parameters with
+their abbreviations; the config gives the observed `K=` values. Comparing counts and
+looking for shared abbreviations turns a guess into evidence.
+
+Worked example below: for the lighting controller, `On`, `Alarm` and `RtD` appear on both
+sides verbatim — three independent confirmations that the mapping is right.
+
+This needs one KB page fetch per block, so it is a one-off crawl rather than something
+that runs on every config.
+
+### Tier 3 — reading (manual)
+
+What is left after tiers 1 and 2. Realistically only worth doing for the block types you
+actually use.
+
+### Why the totals do not line up
+
+Of 168 config types, roughly **52 are not function blocks at all** — `InputRef`,
+`OutputRef`, `Place`, `Category`, `Page`, `Display`, `TreeSensor`, `TreeDevice` and
+friends are structure, and the KB has nothing to link them to. That leaves about **116
+block candidates**, 89 of them with observed ports, against **87 documented function
+blocks**.
+
+So the realistic ceiling for this index is somewhere near 87 — not 168.
+
 ## The method
 
 For each block type you actually use:

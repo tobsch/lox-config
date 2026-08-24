@@ -22,7 +22,7 @@ deliberately left blank rather than filled with plausible-looking links.
 | `Access` | 8 |  |
 | `Actor` | 1 |  |
 | `Alarm` | 48 |  |
-| `AlarmChain` | 26 |  |
+| `AlarmChain` | 26 | [docs](https://www.loxone.com/enen/kb/alarm-chain/) |
 | `AnalogInputCaption` | 0 |  |
 | `AnalogOutputCaption` | 0 |  |
 | `AnalogThresholdTrigger` | 8 |  |
@@ -61,7 +61,7 @@ deliberately left blank rather than filled with plausible-looking links.
 | `Dimmer` | 1 |  |
 | `Document` | 0 |  |
 | `EFM` | 19 |  |
-| `EdgeDetection` | 5 |  |
+| `EdgeDetection` | 5 | [docs](https://www.loxone.com/enen/kb/edge-detection/) |
 | `Eveningtwilight` | 1 |  |
 | `GenAactor` | 1 |  |
 | `GenActor` | 1 |  |
@@ -86,7 +86,7 @@ deliberately left blank rather than filled with plausible-looking links.
 | `ImpulseYear` | 1 |  |
 | `InputCaption` | 0 |  |
 | `InputRef` | 4 |  |
-| `Intercom` | 14 |  |
+| `Intercom` | 14 | [docs](https://www.loxone.com/enen/kb/intercom-2/) |
 | `Keycode` | 1 |  |
 | `KeycodeCaption` | 0 |  |
 | `LanInt` | 0 |  |
@@ -146,7 +146,7 @@ deliberately left blank rather than filled with plausible-looking links.
 | `Program` | 0 |  |
 | `PuDe` | 0 |  |
 | `PulseAt` | 5 |  |
-| `PushButton` | 9 |  |
+| `PushButton` | 9 | [docs](https://www.loxone.com/enen/kb/push-button/) |
 | `Radio` | 26 |  |
 | `RemoteControls` | 0 |  |
 | `RightGroup` | 0 |  |
@@ -164,7 +164,7 @@ deliberately left blank rather than filled with plausible-looking links.
 | `SwitchingTimer` | 0 |  |
 | `SysTemp` | 2 |  |
 | `SysVar` | 3 |  |
-| `Tablet` | 12 |  |
+| `Tablet` | 12 | [docs](https://www.loxone.com/enen/kb/tablet/) |
 | `TaskCaption` | 0 |  |
 | `Time` | 1 |  |
 | `TimeCaption` | 0 |  |

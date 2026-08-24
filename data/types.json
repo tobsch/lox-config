@@ -114,7 +114,8 @@
       "V",
       "WF"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/alarm-chain/",
+    "kb_name": "Alarm Chain",
     "ports": [
       "ActiveLevel",
       "Alarm",
@@ -992,7 +993,8 @@
       "V",
       "WF"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/edge-detection/",
+    "kb_name": "Edge Detection",
     "ports": [
       "Edge",
       "FallingEdge",
@@ -1479,7 +1481,8 @@
       "ans",
       "bpv"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/intercom-2/",
+    "kb_name": "Intercom",
     "ports": [
       "API",
       "Ib",
@@ -2773,7 +2776,8 @@
       "V",
       "WF"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/push-button/",
+    "kb_name": "Push Button",
     "ports": [
       "InputDisable",
       "InputTrigger",
@@ -3175,7 +3179,8 @@
       "V",
       "WF"
     ],
-    "kb": null,
+    "kb": "https://www.loxone.com/enen/kb/tablet/",
+    "kb_name": "Tablet",
     "ports": [
       "API",
       "DBr",

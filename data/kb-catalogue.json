@@ -1,0 +1,350 @@
+[
+  {
+    "name": "2 Position Controller",
+    "url": "https://www.loxone.com/enen/kb/2-position-controller/"
+  },
+  {
+    "name": "3 Position Controller",
+    "url": "https://www.loxone.com/enen/kb/3-position-controller/"
+  },
+  {
+    "name": "AAL Smart Alarm",
+    "url": "https://www.loxone.com/enen/kb/aal-smart-alarm/"
+  },
+  {
+    "name": "AC Central Controller",
+    "url": "https://www.loxone.com/enen/kb/ac-central-controller/"
+  },
+  {
+    "name": "AC Unit Controller",
+    "url": "https://www.loxone.com/enen/kb/ac-control/"
+  },
+  {
+    "name": "Add (2-way)",
+    "url": "https://www.loxone.com/enen/kb/add-2-way/"
+  },
+  {
+    "name": "Add (4-way)",
+    "url": "https://www.loxone.com/enen/kb/add-4-way/"
+  },
+  {
+    "name": "Alarm Chain",
+    "url": "https://www.loxone.com/enen/kb/alarm-chain/"
+  },
+  {
+    "name": "Analogue Memory",
+    "url": "https://www.loxone.com/enen/kb/analogue-memory/"
+  },
+  {
+    "name": "Analogue Multiplexer (2-Way)",
+    "url": "https://www.loxone.com/enen/kb/analogue-multiplexer-2-way/"
+  },
+  {
+    "name": "Analogue Multiplexer (4-Way)",
+    "url": "https://www.loxone.com/enen/kb/analogue-multiplexer-4-way/"
+  },
+  {
+    "name": "Analogue Value Monitor",
+    "url": "https://www.loxone.com/enen/kb/analogue-watchdog/"
+  },
+  {
+    "name": "App",
+    "url": "https://www.loxone.com/enen/kb/app/"
+  },
+  {
+    "name": "Audio Central",
+    "url": "https://www.loxone.com/enen/kb/audio-central/"
+  },
+  {
+    "name": "Audio Player",
+    "url": "https://www.loxone.com/enen/kb/audio-player/"
+  },
+  {
+    "name": "Audio Player Fixed Group",
+    "url": "https://www.loxone.com/enen/kb/audio-player-fixed-group/"
+  },
+  {
+    "name": "Automatic Rule",
+    "url": "https://www.loxone.com/enen/kb/automatic-rule/"
+  },
+  {
+    "name": "Automatic Shading",
+    "url": "https://www.loxone.com/enen/kb/automatic-blinds/"
+  },
+  {
+    "name": "Automatic Shading Integrated",
+    "url": "https://www.loxone.com/enen/kb/automatic-blinds-integrated/"
+  },
+  {
+    "name": "BACnet",
+    "url": "https://www.loxone.com/enen/kb/bacnet/"
+  },
+  {
+    "name": "Binary Decoder",
+    "url": "https://www.loxone.com/enen/kb/binary-decoder-2/"
+  },
+  {
+    "name": "Binary Encoder",
+    "url": "https://www.loxone.com/enen/kb/binary-encoder/"
+  },
+  {
+    "name": "Burglar Alarm",
+    "url": "https://www.loxone.com/enen/kb/burglar-alarm/"
+  },
+  {
+    "name": "Burglar Alarm Central",
+    "url": "https://www.loxone.com/enen/kb/security-overview/"
+  },
+  {
+    "name": "Combined Window Contact",
+    "url": "https://www.loxone.com/enen/kb/combined-window-contact/"
+  },
+  {
+    "name": "Command Recognition",
+    "url": "https://www.loxone.com/enen/kb/command-recognition/"
+  },
+  {
+    "name": "Comparator",
+    "url": "https://www.loxone.com/enen/kb/comparator/"
+  },
+  {
+    "name": "Dewpoint Calculator",
+    "url": "https://www.loxone.com/enen/kb/dewpoint-calculator/"
+  },
+  {
+    "name": "Divide",
+    "url": "https://www.loxone.com/enen/kb/divide/"
+  },
+  {
+    "name": "EIB Dimmer",
+    "url": "https://www.loxone.com/enen/kb/eib-dimmer/"
+  },
+  {
+    "name": "EIB Shading",
+    "url": "https://www.loxone.com/enen/kb/eib-shading/"
+  },
+  {
+    "name": "EIB push-button",
+    "url": "https://www.loxone.com/enen/kb/eib-push-button/"
+  },
+  {
+    "name": "Edge Detection",
+    "url": "https://www.loxone.com/enen/kb/edge-detection/"
+  },
+  {
+    "name": "Emergency Alarm",
+    "url": "https://www.loxone.com/enen/kb/emergency-alarm/"
+  },
+  {
+    "name": "Energy Flow Monitor",
+    "url": "https://www.loxone.com/enen/kb/energy-flow-monitor/"
+  },
+  {
+    "name": "Energy Manager",
+    "url": "https://www.loxone.com/enen/kb/energy-manager-2/"
+  },
+  {
+    "name": "Event Database Connector",
+    "url": "https://www.loxone.com/enen/kb/event-database-connector/"
+  },
+  {
+    "name": "Fixed Value Meter",
+    "url": "https://www.loxone.com/enen/kb/fixed-value-meter/"
+  },
+  {
+    "name": "HVAC Controller",
+    "url": "https://www.loxone.com/enen/kb/hvac-controller/"
+  },
+  {
+    "name": "Home Connect",
+    "url": "https://www.loxone.com/enen/kb/home-connect/"
+  },
+  {
+    "name": "Intelligent Room Controller",
+    "url": "https://www.loxone.com/enen/kb/intelligent-room-controller/"
+  },
+  {
+    "name": "Intercom",
+    "url": "https://www.loxone.com/enen/kb/intercom-2/"
+  },
+  {
+    "name": "Irrigation",
+    "url": "https://www.loxone.com/enen/kb/irrigation/"
+  },
+  {
+    "name": "Lighting Controller",
+    "url": "https://www.loxone.com/enen/kb/lighting-controller/"
+  },
+  {
+    "name": "Load Manager",
+    "url": "https://www.loxone.com/enen/kb/load-manager/"
+  },
+  {
+    "name": "Mail and Parcel Box",
+    "url": "https://www.loxone.com/enen/kb/mail-and-parcel-box/"
+  },
+  {
+    "name": "Meter",
+    "url": "https://www.loxone.com/enen/kb/meter/"
+  },
+  {
+    "name": "Meter & Storage",
+    "url": "https://www.loxone.com/enen/kb/meter-storage/"
+  },
+  {
+    "name": "Meter Bidirectional",
+    "url": "https://www.loxone.com/enen/kb/meter-bidirectional/"
+  },
+  {
+    "name": "MinMax",
+    "url": "https://www.loxone.com/enen/kb/minmax/"
+  },
+  {
+    "name": "MinMax since Reset",
+    "url": "https://www.loxone.com/enen/kb/minmax-since-reset/"
+  },
+  {
+    "name": "Miniserver Shortcut",
+    "url": "https://www.loxone.com/enen/kb/miniserver-shortcut/"
+  },
+  {
+    "name": "Mixing Valve Controller",
+    "url": "https://www.loxone.com/enen/kb/mixing-valve-controller/"
+  },
+  {
+    "name": "Modulo",
+    "url": "https://www.loxone.com/enen/kb/modulo/"
+  },
+  {
+    "name": "Multiplicator Project",
+    "url": "https://www.loxone.com/enen/kb/multiplicator-project/"
+  },
+  {
+    "name": "Multiply",
+    "url": "https://www.loxone.com/enen/kb/multiply/"
+  },
+  {
+    "name": "Network Intercommunication",
+    "url": "https://www.loxone.com/enen/kb/network-intercommunication/"
+  },
+  {
+    "name": "Power Supply & Backup",
+    "url": "https://www.loxone.com/enen/kb/power-supply-backup-block/"
+  },
+  {
+    "name": "Presence",
+    "url": "https://www.loxone.com/enen/kb/presence/"
+  },
+  {
+    "name": "Pulse Generator",
+    "url": "https://www.loxone.com/enen/kb/pulse-generator/"
+  },
+  {
+    "name": "Pulse Meter",
+    "url": "https://www.loxone.com/enen/kb/pulse-meter/"
+  },
+  {
+    "name": "Pulse Meter & Storage",
+    "url": "https://www.loxone.com/enen/kb/pulse-meter-storage/"
+  },
+  {
+    "name": "Pulse Meter Bidirectional",
+    "url": "https://www.loxone.com/enen/kb/pulse-meter-bidirectional/"
+  },
+  {
+    "name": "Pulse by",
+    "url": "https://www.loxone.com/enen/kb/pulse-by/"
+  },
+  {
+    "name": "Push Button",
+    "url": "https://www.loxone.com/enen/kb/push-button/"
+  },
+  {
+    "name": "Push Notification",
+    "url": "https://www.loxone.com/enen/kb/push-notification/"
+  },
+  {
+    "name": "RGB Lighting Controller",
+    "url": "https://www.loxone.com/enen/kb/rgb-scene-controller/"
+  },
+  {
+    "name": "Radio Buttons (16x)",
+    "url": "https://www.loxone.com/enen/kb/radio-buttons-16x/"
+  },
+  {
+    "name": "Roof Window Shading",
+    "url": "https://www.loxone.com/enen/kb/skylight-blinds/"
+  },
+  {
+    "name": "SIA DC-09",
+    "url": "https://www.loxone.com/enen/kb/sia-dc-09/"
+  },
+  {
+    "name": "Selection Switch +/-",
+    "url": "https://www.loxone.com/enen/kb/selection-switch-plus-minus/"
+  },
+  {
+    "name": "Sequence Controller",
+    "url": "https://www.loxone.com/enen/kb/sequential-controller/"
+  },
+  {
+    "name": "Session Database Connector",
+    "url": "https://www.loxone.com/enen/kb/session-database-connector/"
+  },
+  {
+    "name": "Spot Price Optimizer",
+    "url": "https://www.loxone.com/enen/kb/spot-price-optimizer/"
+  },
+  {
+    "name": "Status Monitor",
+    "url": "https://www.loxone.com/enen/kb/status-monitor/"
+  },
+  {
+    "name": "Subtract",
+    "url": "https://www.loxone.com/enen/kb/subtract/"
+  },
+  {
+    "name": "Switch (On/Off)",
+    "url": "https://www.loxone.com/enen/kb/selection-switch-onoff/"
+  },
+  {
+    "name": "Tablet",
+    "url": "https://www.loxone.com/enen/kb/tablet/"
+  },
+  {
+    "name": "Text Generator",
+    "url": "https://www.loxone.com/enen/kb/text-generator/"
+  },
+  {
+    "name": "Touch Pure Flex Controller",
+    "url": "https://www.loxone.com/enen/kb/touch-pure-flex-controller/"
+  },
+  {
+    "name": "Trust",
+    "url": "https://www.loxone.com/enen/kb/trust/"
+  },
+  {
+    "name": "Value Validator",
+    "url": "https://www.loxone.com/enen/kb/value-validator/"
+  },
+  {
+    "name": "Virtual Status",
+    "url": "https://www.loxone.com/enen/kb/virtual-status/"
+  },
+  {
+    "name": "Wallbox",
+    "url": "https://www.loxone.com/enen/kb/wallbox-block/"
+  },
+  {
+    "name": "Wallbox Manager",
+    "url": "https://www.loxone.com/enen/kb/wallbox-manager/"
+  },
+  {
+    "name": "Window",
+    "url": "https://www.loxone.com/enen/kb/skylight/"
+  },
+  {
+    "name": "Window Central",
+    "url": "https://www.loxone.com/enen/kb/window-central/"
+  }
+]
