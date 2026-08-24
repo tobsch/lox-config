@@ -57,6 +57,7 @@ python3 tools/loxcheck.py <config> --baseline baseline.json
 | | |
 |---|---|
 | [docs/format.md](docs/format.md) | The data model — objects, ports, wiring, references |
+| [docs/blocks.md](docs/blocks.md) | Function blocks: mapping KB names to config names, and how to work one out |
 | [docs/validation.md](docs/validation.md) | Why not an XSD, and what to check instead |
 | [docs/editing.md](docs/editing.md) | What's safe, what isn't, and the workflow around it |
 | [docs/workflow.md](docs/workflow.md) | Working together with `lox` |
