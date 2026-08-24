@@ -25,6 +25,85 @@ def camel(s):
     return {w for w in re.findall(r"[a-z]+", spaced.lower()) if w not in STOP and len(w) > 2}
 
 
+def align(ports, block):
+    """Match each observed port to a documented entry — deterministically.
+
+    Two signals, in order: an exact code match, then word overlap between the port name
+    and the documented name. Ports whose port name is spelled out (FadingTime,
+    MasterBr) resolve via the name column; terse ones (Mr, Pf) via the code column.
+    Anything below threshold is reported as unmatched rather than guessed.
+    """
+    entries = []
+    for ckey, nkey, side in (("inputs", "input_names", "in"),
+                             ("outputs", "output_names", "out"),
+                             ("parameters", "parameter_names", "param")):
+        codes, names = block.get(ckey) or [], block.get(nkey) or []
+        for i in range(max(len(codes), len(names))):
+            entries.append({"code": codes[i] if i < len(codes) else None,
+                            "name": names[i] if i < len(names) else None,
+                            "side": side})
+    # Ranges on the KB side ("Light circuit 1-18", code "Lc1-18") carry no lexical
+    # signal against numbered config ports (AQ1…AQ18). Resolve them positionally when
+    # the arity fits — structural, and marked as such.
+    ranges = []
+    for e in entries:
+        m = re.search(r"(\d+)\s*-\s*(\d+)\s*$", e.get("name") or "") or \
+            re.search(r"(\d+)\s*-\s*(\d+)\s*$", e.get("code") or "")
+        if m:
+            lo, hi = int(m.group(1)), int(m.group(2))
+            if 1 < hi - lo < 64:
+                ranges.append((e, lo, hi))
+    fams = {}
+    for p in ports:
+        m = re.fullmatch(r"([A-Za-z]+)(\d+)", p)
+        if m:
+            fams.setdefault(m.group(1), []).append(int(m.group(2)))
+    positional = {}
+    for fam, nums in fams.items():
+        if len(nums) < 3:
+            continue
+        for e, lo, hi in ranges:
+            if len(nums) <= hi - lo + 1 and e["side"] in ("in", "out"):
+                for n in sorted(nums):
+                    positional[f"{fam}{n}"] = (e, f"positional in {e['code'] or e['name']}")
+                break
+
+    rows = []
+    for p in ports:
+        pw = camel(p)
+        best, how = positional.get(p, (None, None))
+        if best:
+            rows.append((p, best, how))
+            continue
+        for e in entries:
+            if e["code"] and e["code"].lower() == p.lower():
+                best, how = e, "code"
+                break
+        if not best:
+            scored = []
+            for e in entries:
+                if not e["name"]:
+                    continue
+                shared = pw & toks(e["name"])
+                if shared:
+                    scored.append((len(shared), len(toks(e["name"])), e, shared))
+            if scored:
+                scored.sort(key=lambda x: (-x[0], x[1]))
+                n, _, e, shared = scored[0]
+                if n >= 2:
+                    best, how = e, f"{n} words"
+                elif n == 1:
+                    # A single shared word only counts when it points at exactly one
+                    # entry. "Alarm" is shared by half this block's ports and settles
+                    # nothing; reporting the first hit would be false confidence.
+                    w = next(iter(shared))
+                    rivals = [x for x in entries if x.get("name") and w in toks(x["name"])]
+                    if len(rivals) == 1:
+                        best, how = e, "1 word, unique"
+        rows.append((p, best, how))
+    return rows
+
+
 def render(types, kb_by_name, out):
     mapped = [(k, v) for k, v in sorted(types.items()) if v.get("kb")]
     L = ["# Mapped blocks — reference",
@@ -69,10 +148,20 @@ def render(types, kb_by_name, out):
         for key in ("input_names", "output_names", "parameter_names"):
             for x in b.get(key) or []:
                 kbwords |= toks(x)
-        if ports:
-            marked = [f"**`{p}`**" if camel(p) & kbwords else f"`{p}`" for p in ports]
-            L += [f"**Observed ports ({len(ports)})** — bold where the name also appears in the documentation",
-                  "", " · ".join(marked), ""]
+        if ports and b:
+            rows = align(ports, b)
+            hit = [r for r in rows if r[1]]
+            L += [f"**Port alignment** — {len(hit)} of {len(ports)} observed ports resolve to a "
+                  "documented entry, computed from code and name overlap",
+                  "", "| observed port | documented | side | matched via |", "|---|---|---|---|"]
+            for p, e, how in rows:
+                if e:
+                    L.append(f"| `{p}` | {e['name'] or ''} `{e['code'] or ''}` | {e['side']} | {how} |")
+                else:
+                    L.append(f"| `{p}` | — | | *unmatched* |")
+            L.append("")
+        elif ports:
+            L += [f"**Observed ports ({len(ports)})**", "", " · ".join(f"`{p}`" for p in ports), ""]
         for label, ckey, nkey in (("Inputs", "inputs", "input_names"),
                                   ("Outputs", "outputs", "output_names"),
                                   ("Parameters", "parameters", "parameter_names")):

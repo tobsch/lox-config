@@ -232,61 +232,33 @@ In this format, parameters are wireable. The distinction exists only in the UI.
 
 ---
 
-## `LightController2` — Lighting Controller
+## Worked examples
 
-Structure File name: `LightControllerV2` · KB: [Lighting Controller](https://www.loxone.com/enen/kb/lighting-controller/)
+Per-block references live in [mapped-blocks.md](mapped-blocks.md), generated from the
+data rather than written by hand. Each entry lists the observed ports beside the
+documented codes and names, and — where it can be computed — **which documented entry
+each individual port corresponds to.**
 
-Observed on a real instance with 55 ports (`Nio="75"`).
+That port-level alignment uses three deterministic rules, in order:
 
-### Confirmed
+| rule | example |
+|---|---|
+| exact code match | `Alarm` → `Alarm` |
+| two or more shared words | `AlarmBrightness` → *Maximum alarm brightness* |
+| one shared word, **but only if it points at exactly one entry** | `MasterBr` → *Master Brightness* |
+| ranges resolved positionally when the arity fits | `I1`…`I8` → *Light circuit 1-8* |
 
-| KB | Config `K=` | Meaning |
-|---|---|---|
-| `On` | `On` | Switch on |
-| `Alarm` | `Alarm` | Alarm |
-| `Rtd` | `RtD` | Return to default |
+The uniqueness condition on the third rule matters. Half of the lighting controller's
+ports contain the word "alarm"; taking the first hit would have mapped `AlarmClock`,
+`AlarmClockPeriod` and `AlarmPeriod` all onto *Alarm*. Ambiguity is reported as
+unmatched instead.
 
-### Inferred from position and semantics
+Nothing is forced. For `LightController2`, **28 of 75 ports resolve** — the twenty `AQ`
+outputs stay open because the documentation lists eighteen light circuits and the
+installation exposes twenty, so the arity does not fit. That gap is information, not a
+defect: it points at a version difference between the documented block and the one in
+use.
 
-| KB | Config `K=` | Confidence |
-|---|---|---|
-| `Lc1`…`Lc8` | `I1`…`I8` | high — count and role match |
-| `T5/1-8` | `Sel1`…`Sel8` | high — mood selection |
-| `Br` | `Brightness` | high |
-| `MBr` | `MasterBr` | high |
-| `P` | `Presence` | high |
-| `DisP` | `InputDisable` | medium |
-| `Rem` | `Remanence` | high |
-| `Ft` | `FadingTime` | medium |
-
-### Config-only ports
-
-Not mentioned in the KB, present on the instance:
-
-`InputTriggerUp` · `InputTriggerDown` · `Select` · `Reset` · `EnMove` · `Move` ·
-`AlarmClock` · `BrightnessLimit` · `MoveOn` · `MoveIgnore` · `Step` · `Steptime` ·
-`Min` · `Max` · `Wrap` · `NoLast` · `MoveScene` · `MaxP` · `MoveTimeout` · `RGBalt` ·
-`SceneMixTime` · `AlarmClockPeriod` · `DayMinTemp` · `DayMaxTemp` · `AlarmPeriod` ·
-`AlarmBrightness`
-
-Outputs on this instance: `AQ1`…`AQ4`. The KB lists `Lc1-18`, `M`, `2C`, `3C`, `API` —
-the instance clearly exposes only the circuits it uses, so **output count is
-instance-specific, not type-specific.**
-
-### Instance attributes
-
-Per light circuit, on the `<C>` element itself:
-
-| Attribute | Example | Meaning |
-|---|---|---|
-| `NameAI0`, `NameAI1`, … | `Spots` | Name of the light circuit |
-| `CapAI0`, `CapAI1`, … | `16` | Capability bitmask |
-| `PresM0`, `PresM1`, … | `65535` | Presence mask |
-| `Nio` | `75` | Number of I/O |
-| `Px`, `Py`, `Px2`, `Py2` | `4992`, `576`, … | Position on the sheet |
-| `Cl` | `255,230,71` | Block colour |
-
----
 
 ## Contributing a block
 

@@ -23,9 +23,15 @@ How a mapping got here, and what the evidence figures mean, is in
 
 **Survived refutation:** KB page 2-position-controller documents PV (process value), Off/Lock, output O, params SP (setpoint), Hys (hysteresis), Inv. The internal ports map 1:1: Input=PV, Disable=Off, Q=O, Target=SP, Hysteresis=Hys. No sibling ambiguity (3 Position Controller would ne
 
-**Observed ports (5)** — bold where the name also appears in the documentation
+**Port alignment** — 1 of 5 observed ports resolve to a documented entry, computed from code and name overlap
 
-`Disable` · **`Hysteresis`** · `Input` · `Q` · `Target`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `Disable` | — | | *unmatched* |
+| `Hysteresis` | Hysteresis `Hys` | param | 1 word, unique |
+| `Input` | — | | *unmatched* |
+| `Q` | — | | *unmatched* |
+| `Target` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -60,9 +66,15 @@ How a mapping got here, and what the evidence figures mean, is in
 
 **Survived refutation:** KB add-4-way documents V1-4 -> O, exactly matching Input1..Input4 -> AQ. The arity is visible in the actual ports, so the 2-way/4-way sibling question is answered by evidence rather than by the name alone. Provenance (thermal store) is neutral and harmless.
 
-**Observed ports (5)** — bold where the name also appears in the documentation
+**Port alignment** — 0 of 5 observed ports resolve to a documented entry, computed from code and name overlap
 
-`AQ` · `Input1` · `Input2` · `Input3` · `Input4`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AQ` | — | | *unmatched* |
+| `Input1` | — | | *unmatched* |
+| `Input2` | — | | *unmatched* |
+| `Input3` | — | | *unmatched* |
+| `Input4` | — | | *unmatched* |
 
 **Documented outputs**
 
@@ -88,9 +100,58 @@ How a mapping got here, and what the evidence figures mean, is in
 
 **Survived refutation:** Semantics line up with the Burglar Alarm block even though the KB uses short abbreviations: arm variants A/Ad/Anp map to Active/ActiveDelay/ActiveOO (each with a P pulse twin), Ca->Confirm plus Sac->AutoConfirm, Ard->Delay, DisPc/no-presence arming->DisMv, and
 
-**Observed ports (48)** — bold where the name also appears in the documentation
+**Port alignment** — 8 of 48 observed ports resolve to a documented entry, computed from code and name overlap
 
-`AQ` · `AQr` · **`Active`** · **`ActiveDelay`** · **`ActiveDelayP`** · **`ActiveOO`** · **`ActiveOOP`** · **`ActiveP`** · **`AutoConfirm`** · **`Confirm`** · **`Delay`** · `DisMv` · `HI1` · `HI2` · `HI3` · `HI4` · `I1` · `I2` · `I3` · `I4` · `I5` · `IInit` · `Inactive` · **`InputDisable`** · `MaxDurOut` · `OutTime` · `OutputAPI` · `Q` · `Q1` · `Q2` · `Q3` · `Q4` · `Q5` · `Q6` · `QT` · `Qo` · **`Remanence`** · `TI` · `TM` · `TQ` · `TQ1` · `TQ2` · `TQ3` · `TQ4` · `TQ5` · `TQ6` · `TTS` · `WI2`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AQ` | — | | *unmatched* |
+| `AQr` | — | | *unmatched* |
+| `Active` | Number of active sensors `N` | out | 1 word, unique |
+| `ActiveDelay` | — | | *unmatched* |
+| `ActiveDelayP` | — | | *unmatched* |
+| `ActiveOO` | Number of active sensors `N` | out | 1 word, unique |
+| `ActiveOOP` | Number of active sensors `N` | out | 1 word, unique |
+| `ActiveP` | Number of active sensors `N` | out | 1 word, unique |
+| `AutoConfirm` | Confirm alarm `Ca` | in | 1 word, unique |
+| `Confirm` | Confirm alarm `Ca` | in | 1 word, unique |
+| `Delay` | — | | *unmatched* |
+| `DisMv` | — | | *unmatched* |
+| `HI1` | — | | *unmatched* |
+| `HI2` | — | | *unmatched* |
+| `HI3` | — | | *unmatched* |
+| `HI4` | — | | *unmatched* |
+| `I1` | — | | *unmatched* |
+| `I2` | — | | *unmatched* |
+| `I3` | — | | *unmatched* |
+| `I4` | — | | *unmatched* |
+| `I5` | — | | *unmatched* |
+| `IInit` | — | | *unmatched* |
+| `Inactive` | — | | *unmatched* |
+| `InputDisable` | Disable periphery control `DisPc` | in | 1 word, unique |
+| `MaxDurOut` | — | | *unmatched* |
+| `OutTime` | — | | *unmatched* |
+| `OutputAPI` | — | | *unmatched* |
+| `Q` | — | | *unmatched* |
+| `Q1` | — | | *unmatched* |
+| `Q2` | — | | *unmatched* |
+| `Q3` | — | | *unmatched* |
+| `Q4` | — | | *unmatched* |
+| `Q5` | — | | *unmatched* |
+| `Q6` | — | | *unmatched* |
+| `QT` | — | | *unmatched* |
+| `Qo` | — | | *unmatched* |
+| `Remanence` | Remanence input `Rem` | param | 1 word, unique |
+| `TI` | — | | *unmatched* |
+| `TM` | — | | *unmatched* |
+| `TQ` | — | | *unmatched* |
+| `TQ1` | — | | *unmatched* |
+| `TQ2` | — | | *unmatched* |
+| `TQ3` | — | | *unmatched* |
+| `TQ4` | — | | *unmatched* |
+| `TQ5` | — | | *unmatched* |
+| `TQ6` | — | | *unmatched* |
+| `TTS` | — | | *unmatched* |
+| `WI2` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -156,9 +217,36 @@ How a mapping got here, and what the evidence figures mean, is in
 
 **Knowledge Base:** [Alarm Chain](https://www.loxone.com/enen/kb/alarm-chain/)
 
-**Observed ports (26)** — bold where the name also appears in the documentation
+**Port alignment** — 21 of 26 observed ports resolve to a documented entry, computed from code and name overlap
 
-`ActiveLevel` · **`Alarm`** · **`Confirm`** · **`ConfirmCause`** · **`ConfirmTime`** · **`InEmgService`** · **`LastStart`** · **`LastStop`** · `Level1` · `Level10` · `Level2` · `Level3` · `Level4` · `Level5` · `Level6` · `Level7` · `Level8` · `Level9` · `MaxRuns` · **`OutEmgService`** · `Reset` · **`Text1`** · **`Text2`** · **`Text3`** · `Time` · **`Urgent`**
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `ActiveLevel` | — | | *unmatched* |
+| `Alarm` | — | | *unmatched* |
+| `Confirm` | Confirm alarm `Ca` | in | 1 word, unique |
+| `ConfirmCause` | Confirm alarm `Ca` | in | 1 word, unique |
+| `ConfirmTime` | Confirm alarm `Ca` | in | 1 word, unique |
+| `InEmgService` | Alarm emergency service `AEs` | in | 1 word, unique |
+| `LastStart` | Time of last alarm start `Ton` | out | 2 words |
+| `LastStop` | Time of last alarm stop `Toff` | out | 2 words |
+| `Level1` | Alarm chain stage 1-10 `A1-10` | out | positional in A1-10 |
+| `Level10` | Alarm chain stage 1-10 `A1-10` | out | positional in A1-10 |
+| `Level2` | Alarm chain stage 1-10 `A1-10` | out | positional in A1-10 |
+| `Level3` | Alarm chain stage 1-10 `A1-10` | out | positional in A1-10 |
+| `Level4` | Alarm chain stage 1-10 `A1-10` | out | positional in A1-10 |
+| `Level5` | Alarm chain stage 1-10 `A1-10` | out | positional in A1-10 |
+| `Level6` | Alarm chain stage 1-10 `A1-10` | out | positional in A1-10 |
+| `Level7` | Alarm chain stage 1-10 `A1-10` | out | positional in A1-10 |
+| `Level8` | Alarm chain stage 1-10 `A1-10` | out | positional in A1-10 |
+| `Level9` | Alarm chain stage 1-10 `A1-10` | out | positional in A1-10 |
+| `MaxRuns` | — | | *unmatched* |
+| `OutEmgService` | Alarm emergency service `AEs` | in | 1 word, unique |
+| `Reset` | — | | *unmatched* |
+| `Text1` | Alarm texts 1-3 `T1-3` | in | positional in T1-3 |
+| `Text2` | Alarm texts 1-3 `T1-3` | in | positional in T1-3 |
+| `Text3` | Alarm texts 1-3 `T1-3` | in | positional in T1-3 |
+| `Time` | — | | *unmatched* |
+| `Urgent` | Urgent alarm `Au` | in | 1 word, unique |
 
 **Documented inputs**
 
@@ -202,9 +290,17 @@ How a mapping got here, and what the evidence figures mean, is in
 
 **Survived refutation:** KB analogue-multiplexer-4-way documents V1-4, Off, param Sel, output V. Internal ports Input1..Input4 + Select + InputDisable -> AQ match exactly. The sibling question is settled by the observed four numbered inputs, not by the type name, and AnalogMultiplexer
 
-**Observed ports (7)** — bold where the name also appears in the documentation
+**Port alignment** — 5 of 7 observed ports resolve to a documented entry, computed from code and name overlap
 
-`AQ` · `Input1` · `Input2` · `Input3` · `Input4` · `InputDisable` · **`Select`**
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AQ` | — | | *unmatched* |
+| `Input1` | Value 1-4 `V1-4` | in | positional in V1-4 |
+| `Input2` | Value 1-4 `V1-4` | in | positional in V1-4 |
+| `Input3` | Value 1-4 `V1-4` | in | positional in V1-4 |
+| `Input4` | Value 1-4 `V1-4` | in | positional in V1-4 |
+| `InputDisable` | — | | *unmatched* |
+| `Select` | Select value `Sel` | param | 1 word, unique |
 
 **Documented inputs**
 
@@ -237,9 +333,15 @@ How a mapping got here, and what the evidence figures mean, is in
 
 **Survived refutation:** Real ports are Input1, Input2 + Select + InputDisable -> AQ, i.e. two value inputs, one selector, one output - the 2-Way variant (the 4-Way page documents V1-4 with Sel 0-4). The determination rests on the observed two inputs, not on the digit in the type name
 
-**Observed ports (5)** — bold where the name also appears in the documentation
+**Port alignment** — 1 of 5 observed ports resolve to a documented entry, computed from code and name overlap
 
-`AQ` · `Input1` · `Input2` · `InputDisable` · **`Select`**
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AQ` | — | | *unmatched* |
+| `Input1` | — | | *unmatched* |
+| `Input2` | — | | *unmatched* |
+| `InputDisable` | — | | *unmatched* |
+| `Select` | Select value `Sel` | param | 1 word, unique |
 
 **Documented inputs**
 
@@ -273,9 +375,59 @@ How a mapping got here, and what the evidence figures mean, is in
 
 **Survived refutation:** Survives refutation. KB /kb/automatic-blinds/ is titled 'Automatic Shading' and carries exactly this signature: two sun-direction tolerances Dts/Dte plus compass Dir ↔ internal DirTol/DirTol2/Dir; manual push-and-hold and complete-move operation Po/Pc/Co/Cc ↔ 
 
-**Observed ports (49)** — bold where the name also appears in the documentation
+**Port alignment** — 9 of 49 observed ports resolve to a documented entry, computed from code and name overlap
 
-**`AutMode`** · `AutoShade` · **`AutoShadeEnd`** · `AutoShadeTime` · `Back` · `DblClk` · `Deadtime` · `Dir` · `DirTol` · `DirTol2` · `EnAutoShade` · **`EndDown`** · **`EndUp`** · `Gesture` · **`InputDisable`** · `InputTrigger` · **`InputTriggerDown`** · `InputTriggerUp` · `ManualLamelle` · **`ManualPosition`** · `MinMove` · `MinPulse` · `OutputAPI` · `OutputAutoShade` · `OutputCombined` · **`OutputDown`** · `OutputLPos` · **`OutputLock`** · `OutputPos` · `OutputSafety` · `OutputUp` · `Rdd` · `ReactAutoShade` · `SO` · `SRoff` · `SSoff` · `Safety` · `Shade` · `Space` · `Stop` · **`TargetPos`** · `TimeBlock` · **`TimeEnd`** · **`TimeEndDown`** · **`TurnOffset`** · **`Type`** · `WP` · **`Width`** · **`Window`**
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AutMode` | Sun position automatic mode `Spi` | param | 1 word, unique |
+| `AutoShade` | — | | *unmatched* |
+| `AutoShadeEnd` | — | | *unmatched* |
+| `AutoShadeTime` | — | | *unmatched* |
+| `Back` | — | | *unmatched* |
+| `DblClk` | — | | *unmatched* |
+| `Deadtime` | — | | *unmatched* |
+| `Dir` | Minimum travel duration `Dir` | param | code |
+| `DirTol` | — | | *unmatched* |
+| `DirTol2` | — | | *unmatched* |
+| `EnAutoShade` | — | | *unmatched* |
+| `EndDown` | — | | *unmatched* |
+| `EndUp` | — | | *unmatched* |
+| `Gesture` | — | | *unmatched* |
+| `InputDisable` | — | | *unmatched* |
+| `InputTrigger` | — | | *unmatched* |
+| `InputTriggerDown` | Reference Drive Down `` | param | 1 word, unique |
+| `InputTriggerUp` | — | | *unmatched* |
+| `ManualLamelle` | — | | *unmatched* |
+| `ManualPosition` | — | | *unmatched* |
+| `MinMove` | — | | *unmatched* |
+| `MinPulse` | — | | *unmatched* |
+| `OutputAPI` | — | | *unmatched* |
+| `OutputAutoShade` | — | | *unmatched* |
+| `OutputCombined` | — | | *unmatched* |
+| `OutputDown` | Reference Drive Down `` | param | 1 word, unique |
+| `OutputLPos` | — | | *unmatched* |
+| `OutputLock` | — | | *unmatched* |
+| `OutputPos` | — | | *unmatched* |
+| `OutputSafety` | — | | *unmatched* |
+| `OutputUp` | — | | *unmatched* |
+| `Rdd` | Sun position automatic end offset `Rdd` | param | code |
+| `ReactAutoShade` | — | | *unmatched* |
+| `SO` | Slightly open `So` | in | code |
+| `SRoff` | — | | *unmatched* |
+| `SSoff` | — | | *unmatched* |
+| `Safety` | — | | *unmatched* |
+| `Shade` | — | | *unmatched* |
+| `Space` | — | | *unmatched* |
+| `Stop` | — | | *unmatched* |
+| `TargetPos` | Target position `TPos` | out | 1 word, unique |
+| `TimeBlock` | — | | *unmatched* |
+| `TimeEnd` | — | | *unmatched* |
+| `TimeEndDown` | — | | *unmatched* |
+| `TurnOffset` | — | | *unmatched* |
+| `Type` | Shading type `Wap` | param | 1 word, unique |
+| `WP` | — | | *unmatched* |
+| `Width` | Slat width `Sd` | param | 1 word, unique |
+| `Window` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -332,9 +484,42 @@ names · Shading type · Wind alarm position · Sun position automatic end actio
 
 **Survived refutation:** The HVAC Controller page states it is primarily designed for North American HVAC systems, matching the 'US' suffix, and the ports match term for term: W/W1->OutHeat1, W2->OutHeat2, Y->OutCompressor, Y2->OutCool2, E/Emh->OutEmergency/Emergency, G->OutFan, O-B (
 
-**Observed ports (32)** — bold where the name also appears in the documentation
+**Port alignment** — 7 of 32 observed ports resolve to a documented entry, computed from code and name overlap
 
-**`Boost`** · `CoolAvailable` · `DirV` · **`Emergency`** · **`Fan`** · **`FanDelay`** · `HTarget` · **`HeatAvailable`** · `InHumid` · **`Mode`** · **`OnThreshold`** · **`OutCompressor`** · `OutCool2` · **`OutEmergency`** · **`OutFan`** · **`OutHeat1`** · **`OutHeat2`** · `OutHumid` · **`OutValve`** · `OutputAPI` · **`ServiceMode`** · `Stop` · `TOm` · `TPMax` · `TPMin` · `TPMinH` · `Temp` · **`TempDelta`** · `TempLimitC` · `TempLimitH` · `TimeAddional` · `TimeOffPump`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `Boost` | Boost `B` | in | 1 word, unique |
+| `CoolAvailable` | — | | *unmatched* |
+| `DirV` | Direction valve `DirV` | param | code |
+| `Emergency` | — | | *unmatched* |
+| `Fan` | Fan `Fan` | in | code |
+| `FanDelay` | — | | *unmatched* |
+| `HTarget` | — | | *unmatched* |
+| `HeatAvailable` | — | | *unmatched* |
+| `InHumid` | — | | *unmatched* |
+| `Mode` | Mode `Mode` | in | code |
+| `OnThreshold` | Switch-on threshold `Sot` | param | 1 word, unique |
+| `OutCompressor` | Compressor `Y` | out | 1 word, unique |
+| `OutCool2` | — | | *unmatched* |
+| `OutEmergency` | — | | *unmatched* |
+| `OutFan` | — | | *unmatched* |
+| `OutHeat1` | — | | *unmatched* |
+| `OutHeat2` | — | | *unmatched* |
+| `OutHumid` | — | | *unmatched* |
+| `OutValve` | — | | *unmatched* |
+| `OutputAPI` | — | | *unmatched* |
+| `ServiceMode` | — | | *unmatched* |
+| `Stop` | — | | *unmatched* |
+| `TOm` | — | | *unmatched* |
+| `TPMax` | — | | *unmatched* |
+| `TPMin` | — | | *unmatched* |
+| `TPMinH` | — | | *unmatched* |
+| `Temp` | — | | *unmatched* |
+| `TempDelta` | Delta temperature second stage `∆ϑ` | param | 1 word, unique |
+| `TempLimitC` | — | | *unmatched* |
+| `TempLimitH` | — | | *unmatched* |
+| `TimeAddional` | — | | *unmatched* |
+| `TimeOffPump` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -387,9 +572,29 @@ names · Mode · Outdoor temperature · Boost · Off / Lock · Emergency Heat ·
 
 **Survived refutation:** Near-verbatim match against /kb/energy-flow-monitor/: Gpwr/Ppwr/Cpwr/Spwr -> OGpwr/OPpwr/OCpwr/OSpwr, Ed/Id/Pd/Cd/Scd/Co2d/Yd -> OEd/OId/OPd/OCd/OScd/OCo2d/OYd, Rest -> Rest, API -> OutputAPI, and the three parameters Pre/Pri/CO2 appear verbatim as Pre, Pri, C
 
-**Observed ports (19)** — bold where the name also appears in the documentation
+**Port alignment** — 4 of 19 observed ports resolve to a documented entry, computed from code and name overlap
 
-`CO2` · `OCd` · `OCo2d` · `OCpwr` · `OEd` · `OGpwr` · `OId` · `OPd` · `OPpwr` · `OSc` · `OScd` · `OSpwr` · `OYd` · `OYt` · `OutputAPI` · `Pre` · `Pri` · `R` · **`Rest`**
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `CO2` | Kg/kWh for CO2 savings `CO2` | param | code |
+| `OCd` | — | | *unmatched* |
+| `OCo2d` | — | | *unmatched* |
+| `OCpwr` | — | | *unmatched* |
+| `OEd` | — | | *unmatched* |
+| `OGpwr` | — | | *unmatched* |
+| `OId` | — | | *unmatched* |
+| `OPd` | — | | *unmatched* |
+| `OPpwr` | — | | *unmatched* |
+| `OSc` | — | | *unmatched* |
+| `OScd` | — | | *unmatched* |
+| `OSpwr` | — | | *unmatched* |
+| `OYd` | — | | *unmatched* |
+| `OYt` | — | | *unmatched* |
+| `OutputAPI` | — | | *unmatched* |
+| `Pre` | kWh price export `Pre` | param | code |
+| `Pri` | kWh price import `Pri` | param | code |
+| `R` | — | | *unmatched* |
+| `Rest` | Top Rest Power `Rest` | out | code |
 
 **Documented inputs**
 
@@ -435,9 +640,18 @@ names · Mode · Outdoor temperature · Boost · Off / Lock · Emergency Heat ·
 
 **Survived refutation:** Survives refutation with an exact port match, not just the name. KB /kb/eib-shading/: inputs Po/Pc (push & hold open/close), Pos (position feedback), DisPc; outputs Lo (long-term operation), So (short-term operation), Pos, API; parameter Tlc (long-click time).
 
-**Observed ports (8)** — bold where the name also appears in the documentation
+**Port alignment** — 2 of 8 observed ports resolve to a documented entry, computed from code and name overlap
 
-**`InputDisable`** · `InputPos` · `InputTriggerDown` · `InputTriggerUp` · **`OutputLong`** · `OutputPos` · **`OutputShort`** · `Time`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `InputDisable` | Disable periphery control `DisPc` | in | 1 word, unique |
+| `InputPos` | — | | *unmatched* |
+| `InputTriggerDown` | — | | *unmatched* |
+| `InputTriggerUp` | — | | *unmatched* |
+| `OutputLong` | — | | *unmatched* |
+| `OutputPos` | — | | *unmatched* |
+| `OutputShort` | Short-term operation `So` | out | 1 word, unique |
+| `Time` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -475,9 +689,17 @@ names · Mode · Outdoor temperature · Boost · Off / Lock · Emergency Heat ·
 
 **Survived refutation:** Survives refutation; ports match the KB one-for-one. /kb/eib-push-button/: inputs Tg (toggle), On, Off (permanent 1 locks), DisPc, S (state from EIB actuator, forwarded without triggering); outputs O, API; parameter Rem (remanence). Internal: InputTrigger ↔ Tg
 
-**Observed ports (7)** — bold where the name also appears in the documentation
+**Port alignment** — 4 of 7 observed ports resolve to a documented entry, computed from code and name overlap
 
-**`InputDisable`** · **`InputState`** · `InputTrigger` · `On` · `Q` · **`Remanence`** · `Reset`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `InputDisable` | Disable periphery control `DisPc` | in | 1 word, unique |
+| `InputState` | State `S` | in | 1 word, unique |
+| `InputTrigger` | — | | *unmatched* |
+| `On` | On `On` | in | code |
+| `Q` | — | | *unmatched* |
+| `Remanence` | Remanence input `Rem` | param | 1 word, unique |
+| `Reset` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -508,9 +730,15 @@ names · Mode · Outdoor temperature · Boost · Off / Lock · Emergency Heat ·
 
 **Knowledge Base:** [Edge Detection](https://www.loxone.com/enen/kb/edge-detection/)
 
-**Observed ports (5)** — bold where the name also appears in the documentation
+**Port alignment** — 2 of 5 observed ports resolve to a documented entry, computed from code and name overlap
 
-**`Edge`** · **`FallingEdge`** · `Input` · **`PulseTime`** · **`RisingEdge`**
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `Edge` | — | | *unmatched* |
+| `FallingEdge` | Pulse at falling edge `Off` | out | 2 words |
+| `Input` | — | | *unmatched* |
+| `PulseTime` | — | | *unmatched* |
+| `RisingEdge` | Pulse at rising edge `On` | out | 2 words |
 
 **Documented inputs**
 
@@ -544,9 +772,23 @@ names · Mode · Outdoor temperature · Boost · Off / Lock · Emergency Heat ·
 
 **Survived refutation:** Survives refutation and the port set corroborates beyond the name. KB /kb/eib-dimmer/: inputs +/- (dim up/down), On, Off, Set, S (status from EIB sensor), Cdv (current dim value from sensor), DisPc; outputs D (analogue dim), S (switch), Cdv; parameters Sts (st
 
-**Observed ports (13)** — bold where the name also appears in the documentation
+**Port alignment** — 2 of 13 observed ports resolve to a documented entry, computed from code and name overlap
 
-`AQ` · `AQp` · **`InputDisable`** · `InputStateA` · `InputStateD` · `InputTrigger 1` · `InputTrigger 2` · `InputTrigger Off` · `InputTrigger On` · `Position` · `Q` · `Repeat` · **`Step`**
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AQ` | — | | *unmatched* |
+| `AQp` | — | | *unmatched* |
+| `InputDisable` | Disable periphery control `DisPc` | in | 1 word, unique |
+| `InputStateA` | — | | *unmatched* |
+| `InputStateD` | — | | *unmatched* |
+| `InputTrigger 1` | — | | *unmatched* |
+| `InputTrigger 2` | — | | *unmatched* |
+| `InputTrigger Off` | — | | *unmatched* |
+| `InputTrigger On` | — | | *unmatched* |
+| `Position` | — | | *unmatched* |
+| `Q` | — | | *unmatched* |
+| `Repeat` | — | | *unmatched* |
+| `Step` | Step size `Sts` | param | 1 word, unique |
 
 **Documented inputs**
 
@@ -589,9 +831,67 @@ names · Mode · Outdoor temperature · Boost · Off / Lock · Emergency Heat ·
 
 **Survived refutation:** Ports match the IRC page: Mode->AMode, output ϑt->AQt/AQtm, H/C/HC plus the up-to-three source outputs H1-3/C1-3/HC1-3 -> AQh/AQh1..3, AQc/AQc1..3, AQhc/AQhc1..3, Shd->AQs, HCm->AQhm, C(comfort)->Comfort, H(humidity)->InHumid, CO2->InCo2, DisP->DisMv. The 'Hea
 
-**Observed ports (57)** — bold where the name also appears in the documentation
+**Port alignment** — 14 of 57 observed ports resolve to a documented entry, computed from code and name overlap
 
-**`AMode`** · `AQc` · `AQc1` · `AQc2` · `AQc3` · `AQh` · `AQh1` · `AQh2` · `AQh3` · `AQhc` · `AQhc1` · `AQhc2` · `AQhc3` · `AQhm` · `AQs` · `AQt` · `AQtm` · **`Comfort`** · `DisMv` · `InCo2` · `InHumid` · `Input` · `Move` · `OutputAPI` · `Qa` · `Qb` · `Qe` · `Qs` · **`Reset`** · `RtD` · `Save` · `Save2` · `TCCelvin` · **`TComfort`** · **`TComfortC`** · **`TComfortHC`** · `TDeepSleep` · `TDiff` · **`TExcess`** · `THCelvin` · `TMax` · `TPWM` · `TSave` · `TSaveL` · `TSaveU` · `TShadeCool` · **`TShadeHeat`** · `TWin` · `Temp` · `TempO` · `TimeC` · `TimeMove` · `TimeMv` · `TimeS` · **`Window`** · `inAirDir` · **`inFan`**
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AMode` | — | | *unmatched* |
+| `AQc` | — | | *unmatched* |
+| `AQc1` | Fan speed 0-7 `Fan` | in | positional in Fan |
+| `AQc2` | Fan speed 0-7 `Fan` | in | positional in Fan |
+| `AQc3` | Fan speed 0-7 `Fan` | in | positional in Fan |
+| `AQh` | — | | *unmatched* |
+| `AQh1` | Fan speed 0-7 `Fan` | in | positional in Fan |
+| `AQh2` | Fan speed 0-7 `Fan` | in | positional in Fan |
+| `AQh3` | Fan speed 0-7 `Fan` | in | positional in Fan |
+| `AQhc` | — | | *unmatched* |
+| `AQhc1` | Fan speed 0-7 `Fan` | in | positional in Fan |
+| `AQhc2` | Fan speed 0-7 `Fan` | in | positional in Fan |
+| `AQhc3` | Fan speed 0-7 `Fan` | in | positional in Fan |
+| `AQhm` | — | | *unmatched* |
+| `AQs` | — | | *unmatched* |
+| `AQt` | — | | *unmatched* |
+| `AQtm` | — | | *unmatched* |
+| `Comfort` | — | | *unmatched* |
+| `DisMv` | — | | *unmatched* |
+| `InCo2` | — | | *unmatched* |
+| `InHumid` | — | | *unmatched* |
+| `Input` | — | | *unmatched* |
+| `Move` | — | | *unmatched* |
+| `OutputAPI` | — | | *unmatched* |
+| `Qa` | — | | *unmatched* |
+| `Qb` | — | | *unmatched* |
+| `Qe` | — | | *unmatched* |
+| `Qs` | — | | *unmatched* |
+| `Reset` | Reset to default `Rtd` | in | 1 word, unique |
+| `RtD` | Reset to default `Rtd` | in | code |
+| `Save` | — | | *unmatched* |
+| `Save2` | — | | *unmatched* |
+| `TCCelvin` | — | | *unmatched* |
+| `TComfort` | — | | *unmatched* |
+| `TComfortC` | — | | *unmatched* |
+| `TComfortHC` | — | | *unmatched* |
+| `TDeepSleep` | — | | *unmatched* |
+| `TDiff` | — | | *unmatched* |
+| `TExcess` | Temperature offset Excess Heating/Cooling `ϑExc` | param | 1 word, unique |
+| `THCelvin` | — | | *unmatched* |
+| `TMax` | — | | *unmatched* |
+| `TPWM` | — | | *unmatched* |
+| `TSave` | — | | *unmatched* |
+| `TSaveL` | — | | *unmatched* |
+| `TSaveU` | — | | *unmatched* |
+| `TShadeCool` | — | | *unmatched* |
+| `TShadeHeat` | Temperature heat protection `ϑhp` | param | 1 word, unique |
+| `TWin` | — | | *unmatched* |
+| `Temp` | — | | *unmatched* |
+| `TempO` | — | | *unmatched* |
+| `TimeC` | — | | *unmatched* |
+| `TimeMove` | — | | *unmatched* |
+| `TimeMv` | — | | *unmatched* |
+| `TimeS` | — | | *unmatched* |
+| `Window` | — | | *unmatched* |
+| `inAirDir` | — | | *unmatched* |
+| `inFan` | Fan speed 0-7 `Fan` | in | 1 word, unique |
 
 **Documented inputs**
 
@@ -671,9 +971,27 @@ names · Mode · Outdoor temperature · Boost · Off / Lock · Emergency Heat ·
 
 **Survived refutation:** KB mixing-valve-controller documents inputs Ct/Cc (target/current temperature), Off, DisPc and outputs V (valve, analogue), O (open), C (close), Error. Internal ports match structurally: Input/Temp = target/current temperature, Stop = Off, InputDisable = DisPc
 
-**Observed ports (17)** — bold where the name also appears in the documentation
+**Port alignment** — 3 of 17 observed ports resolve to a documented entry, computed from code and name overlap
 
-`AQ` · `Input` · **`InputDisable`** · `Inv` · `Ki` · `Kp` · `Max` · `Min` · **`Mode`** · `Q1` · `Q2` · `Qe` · `Sample` · `Stop` · **`StopMode`** · `Temp` · `Time`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AQ` | — | | *unmatched* |
+| `Input` | — | | *unmatched* |
+| `InputDisable` | Disable periphery control `DisPc` | in | 1 word, unique |
+| `Inv` | Invert `Inv` | param | code |
+| `Ki` | — | | *unmatched* |
+| `Kp` | — | | *unmatched* |
+| `Max` | — | | *unmatched* |
+| `Min` | — | | *unmatched* |
+| `Mode` | Mode `Mode` | param | code |
+| `Q1` | — | | *unmatched* |
+| `Q2` | — | | *unmatched* |
+| `Qe` | — | | *unmatched* |
+| `Sample` | — | | *unmatched* |
+| `Stop` | — | | *unmatched* |
+| `StopMode` | — | | *unmatched* |
+| `Temp` | — | | *unmatched* |
+| `Time` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -713,9 +1031,54 @@ names · Travel duration mixing valve · Sampling time · Gain · Integral part 
 
 **Survived refutation:** The port set is the room-climate signature and matches the KB block functionally: Input = current room temperature, AMode = Mode, Comfort = C, Move/DisMv = P (presence)/DisP, Q/Qc = heating/cooling outputs (KB H/C), AQhm/AQcm = heating/cooling mode, AQt/AQs/AQ
 
-**Observed ports (44)** — bold where the name also appears in the documentation
+**Port alignment** — 2 of 44 observed ports resolve to a documented entry, computed from code and name overlap
 
-**`AMode`** · `AQ` · `AQ2` · `AQc` · `AQc2` · `AQcm` · `AQhm` · `AQs` · `AQss` · `AQt` · `AQti` · `AQtr` · **`Comfort`** · `DisMv` · `Input` · **`InputDisable`** · `Move` · `Q` · `Q2` · `Qa` · `Qc` · `Qc2` · `Qe` · `Qp` · `Qs` · **`Reset`** · **`SMode`** · `Save` · `TCCelvin` · **`TComfort`** · **`TComfortC`** · `TDeepSleep` · `THCelvin` · `TMax` · `TMore` · `TParty` · `TSave` · `Temp` · `TimeC` · `TimeMove` · `TimeMoveC` · `TimeMv` · `TimeS` · **`Window`**
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AMode` | — | | *unmatched* |
+| `AQ` | — | | *unmatched* |
+| `AQ2` | — | | *unmatched* |
+| `AQc` | — | | *unmatched* |
+| `AQc2` | — | | *unmatched* |
+| `AQcm` | — | | *unmatched* |
+| `AQhm` | — | | *unmatched* |
+| `AQs` | — | | *unmatched* |
+| `AQss` | — | | *unmatched* |
+| `AQt` | — | | *unmatched* |
+| `AQti` | — | | *unmatched* |
+| `AQtr` | — | | *unmatched* |
+| `Comfort` | — | | *unmatched* |
+| `DisMv` | — | | *unmatched* |
+| `Input` | — | | *unmatched* |
+| `InputDisable` | Disable presence `DisP` | in | 1 word, unique |
+| `Move` | — | | *unmatched* |
+| `Q` | — | | *unmatched* |
+| `Q2` | — | | *unmatched* |
+| `Qa` | — | | *unmatched* |
+| `Qc` | — | | *unmatched* |
+| `Qc2` | — | | *unmatched* |
+| `Qe` | — | | *unmatched* |
+| `Qp` | — | | *unmatched* |
+| `Qs` | — | | *unmatched* |
+| `Reset` | Reset to default `Rtd` | in | 1 word, unique |
+| `SMode` | — | | *unmatched* |
+| `Save` | — | | *unmatched* |
+| `TCCelvin` | — | | *unmatched* |
+| `TComfort` | — | | *unmatched* |
+| `TComfortC` | — | | *unmatched* |
+| `TDeepSleep` | — | | *unmatched* |
+| `THCelvin` | — | | *unmatched* |
+| `TMax` | — | | *unmatched* |
+| `TMore` | — | | *unmatched* |
+| `TParty` | — | | *unmatched* |
+| `TSave` | — | | *unmatched* |
+| `Temp` | — | | *unmatched* |
+| `TimeC` | — | | *unmatched* |
+| `TimeMove` | — | | *unmatched* |
+| `TimeMoveC` | — | | *unmatched* |
+| `TimeMv` | — | | *unmatched* |
+| `TimeS` | — | | *unmatched* |
+| `Window` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -789,9 +1152,24 @@ names · Travel duration mixing valve · Sampling time · Gain · Integral part 
 
 **Knowledge Base:** [Intercom](https://www.loxone.com/enen/kb/intercom-2/)
 
-**Observed ports (14)** — bold where the name also appears in the documentation
+**Port alignment** — 3 of 14 observed ports resolve to a documented entry, computed from code and name overlap
 
-`API` · `Ib` · `Lbr` · `Lon` · **`Mute`** · `Q1` · `Q2` · `Q3` · `Qb` · `Qmute` · `Reset` · `TTS` · `Timeout` · `Tp`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `API` | API Connector `API` | out | code |
+| `Ib` | — | | *unmatched* |
+| `Lbr` | — | | *unmatched* |
+| `Lon` | — | | *unmatched* |
+| `Mute` | Mute bell `Mute` | in | code |
+| `Q1` | — | | *unmatched* |
+| `Q2` | — | | *unmatched* |
+| `Q3` | — | | *unmatched* |
+| `Qb` | — | | *unmatched* |
+| `Qmute` | — | | *unmatched* |
+| `Reset` | — | | *unmatched* |
+| `TTS` | Text to speech `TTS` | in | code |
+| `Timeout` | — | | *unmatched* |
+| `Tp` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -828,9 +1206,85 @@ names · Travel duration mixing valve · Sampling time · Gain · Integral part 
 
 **Knowledge Base:** [Lighting Controller](https://www.loxone.com/enen/kb/lighting-controller/)
 
-**Observed ports (75)** — bold where the name also appears in the documentation
+**Port alignment** — 28 of 75 observed ports resolve to a documented entry, computed from code and name overlap
 
-`AQ1` · `AQ10` · `AQ11` · `AQ12` · `AQ13` · `AQ14` · `AQ15` · `AQ16` · `AQ17` · `AQ18` · `AQ19` · `AQ2` · `AQ20` · `AQ3` · `AQ4` · `AQ5` · `AQ6` · `AQ7` · `AQ8` · `AQ9` · **`Alarm`** · **`AlarmBrightness`** · **`AlarmClock`** · **`AlarmClockPeriod`** · **`AlarmPeriod`** · **`Brightness`** · **`BrightnessLimit`** · `DayMaxTemp` · `DayMinTemp` · `EnMove` · **`FadingTime`** · `I1` · `I2` · `I3` · `I4` · `I5` · `I6` · `I7` · `I8` · **`InputDisable`** · `InputTriggerDown` · `InputTriggerUp` · **`MasterBr`** · `Max` · `MaxP` · `Min` · `Move` · `MoveIgnore` · `MoveOn` · `MoveScene` · **`MoveTimeout`** · **`NoLast`** · `On` · `OutputAPI` · **`OutputReset`** · **`OutputResetAll`** · **`Presence`** · `RGBalt` · **`Remanence`** · **`Reset`** · `RtD` · `Scene` · `SceneMixTime` · `Sel1` · `Sel2` · `Sel3` · `Sel4` · `Sel5` · `Sel6` · `Sel7` · `Sel8` · **`Select`** · **`Step`** · `Steptime` · `Wrap`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AQ1` | — | | *unmatched* |
+| `AQ10` | — | | *unmatched* |
+| `AQ11` | — | | *unmatched* |
+| `AQ12` | — | | *unmatched* |
+| `AQ13` | — | | *unmatched* |
+| `AQ14` | — | | *unmatched* |
+| `AQ15` | — | | *unmatched* |
+| `AQ16` | — | | *unmatched* |
+| `AQ17` | — | | *unmatched* |
+| `AQ18` | — | | *unmatched* |
+| `AQ19` | — | | *unmatched* |
+| `AQ2` | — | | *unmatched* |
+| `AQ20` | — | | *unmatched* |
+| `AQ3` | — | | *unmatched* |
+| `AQ4` | — | | *unmatched* |
+| `AQ5` | — | | *unmatched* |
+| `AQ6` | — | | *unmatched* |
+| `AQ7` | — | | *unmatched* |
+| `AQ8` | — | | *unmatched* |
+| `AQ9` | — | | *unmatched* |
+| `Alarm` | Alarm `Alarm` | in | code |
+| `AlarmBrightness` | Maximum alarm brightness `MaxAbr` | param | 2 words |
+| `AlarmClock` | — | | *unmatched* |
+| `AlarmClockPeriod` | — | | *unmatched* |
+| `AlarmPeriod` | — | | *unmatched* |
+| `Brightness` | — | | *unmatched* |
+| `BrightnessLimit` | — | | *unmatched* |
+| `DayMaxTemp` | — | | *unmatched* |
+| `DayMinTemp` | — | | *unmatched* |
+| `EnMove` | — | | *unmatched* |
+| `FadingTime` | — | | *unmatched* |
+| `I1` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `I2` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `I3` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `I4` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `I5` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `I6` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `I7` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `I8` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `InputDisable` | — | | *unmatched* |
+| `InputTriggerDown` | — | | *unmatched* |
+| `InputTriggerUp` | — | | *unmatched* |
+| `MasterBr` | Master Brightness `MBr` | in | 1 word, unique |
+| `Max` | — | | *unmatched* |
+| `MaxP` | — | | *unmatched* |
+| `Min` | — | | *unmatched* |
+| `Move` | — | | *unmatched* |
+| `MoveIgnore` | — | | *unmatched* |
+| `MoveOn` | — | | *unmatched* |
+| `MoveScene` | — | | *unmatched* |
+| `MoveTimeout` | Presence automatic timeout `Pto` | param | 1 word, unique |
+| `NoLast` | Last value output Lc1-4 `Lv` | param | 1 word, unique |
+| `On` | All on `On` | in | code |
+| `OutputAPI` | — | | *unmatched* |
+| `OutputReset` | Reset to default `Rtd` | in | 1 word, unique |
+| `OutputResetAll` | All on `On` | in | 1 word, unique |
+| `Presence` | — | | *unmatched* |
+| `RGBalt` | — | | *unmatched* |
+| `Remanence` | Remanence input `Rem` | param | 1 word, unique |
+| `Reset` | Reset to default `Rtd` | in | 1 word, unique |
+| `RtD` | Reset to default `Rtd` | in | code |
+| `Scene` | — | | *unmatched* |
+| `SceneMixTime` | — | | *unmatched* |
+| `Sel1` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `Sel2` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `Sel3` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `Sel4` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `Sel5` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `Sel6` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `Sel7` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `Sel8` | Light circuit 1-8 `Lc1-8` | in | positional in Lc1-8 |
+| `Select` | Select mood by ID `Mood` | in | 1 word, unique |
+| `Step` | — | | *unmatched* |
+| `Steptime` | — | | *unmatched* |
+| `Wrap` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -901,9 +1355,36 @@ names · Travel duration mixing valve · Sampling time · Gain · Integral part 
 
 **Survived refutation:** Structure matches /kb/meter-bidirectional/ exactly: the paired consumption/delivery readings Mrc/Mrd->Mr1/Mr2 with offsets Mroc/Mrod->Mro1/Mro2, output readings OMr1/OMr2, power/flow Pf->OPf, and per-direction period totals Rdc/Rdd->ORd1/ORd2, Rldc/Rldd->ORld1
 
-**Observed ports (26)** — bold where the name also appears in the documentation
+**Port alignment** — 2 of 26 observed ports resolve to a documented entry, computed from code and name overlap
 
-`Mr1` · `Mr2` · `Mro1` · `Mro2` · `OMr1` · `OMr2` · `OPf` · `ORd1` · `ORd2` · `ORld1` · `ORld2` · `ORlm1` · `ORlm2` · `ORlw1` · `ORlw2` · `ORly1` · `ORly2` · `ORm1` · `ORm2` · `ORw1` · `ORw2` · `ORy1` · `ORy2` · `OutputAPI` · `Pf` · `R`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `Mr1` | — | | *unmatched* |
+| `Mr2` | — | | *unmatched* |
+| `Mro1` | — | | *unmatched* |
+| `Mro2` | — | | *unmatched* |
+| `OMr1` | — | | *unmatched* |
+| `OMr2` | — | | *unmatched* |
+| `OPf` | — | | *unmatched* |
+| `ORd1` | — | | *unmatched* |
+| `ORd2` | — | | *unmatched* |
+| `ORld1` | — | | *unmatched* |
+| `ORld2` | — | | *unmatched* |
+| `ORlm1` | — | | *unmatched* |
+| `ORlm2` | — | | *unmatched* |
+| `ORlw1` | — | | *unmatched* |
+| `ORlw2` | — | | *unmatched* |
+| `ORly1` | — | | *unmatched* |
+| `ORly2` | — | | *unmatched* |
+| `ORm1` | — | | *unmatched* |
+| `ORm2` | — | | *unmatched* |
+| `ORw1` | — | | *unmatched* |
+| `ORw2` | — | | *unmatched* |
+| `ORy1` | — | | *unmatched* |
+| `ORy2` | — | | *unmatched* |
+| `OutputAPI` | — | | *unmatched* |
+| `Pf` | Power or flow `Pf` | in | code |
+| `R` | Reset `R` | in | code |
 
 **Documented inputs**
 
@@ -954,9 +1435,38 @@ names · Meter reading offset consumption · Meter reading offset delivery · Po
 
 **Survived refutation:** Payload ports (Mr1/Mr2, Mro1/2, OMr1/2, OPf, ORd/ORld/ORw/ORlw/ORm/ORlm/ORy/ORly x2) are a two-channel meter readout set, matching Meter & Storage's charge/discharge pair (KB: Mrc/Mrd inputs, Rdc/Rdd/Rmc/Rmd/Ryc/Ryd outputs). The port list alone is identical t
 
-**Observed ports (28)** — bold where the name also appears in the documentation
+**Port alignment** — 3 of 28 observed ports resolve to a documented entry, computed from code and name overlap
 
-`Mr1` · `Mr2` · `Mro1` · `Mro2` · `OMr1` · `OMr2` · `OPf` · `ORd1` · `ORd2` · `ORld1` · `ORld2` · `ORlm1` · `ORlm2` · `ORlw1` · `ORly1` · `ORly2` · `ORm1` · `ORm2` · `ORw1` · `ORw2` · `ORwl2` · `ORy1` · `ORy2` · `OSlvl` · `OutputAPI` · `Pf` · `R` · `Slvl`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `Mr1` | — | | *unmatched* |
+| `Mr2` | — | | *unmatched* |
+| `Mro1` | — | | *unmatched* |
+| `Mro2` | — | | *unmatched* |
+| `OMr1` | — | | *unmatched* |
+| `OMr2` | — | | *unmatched* |
+| `OPf` | — | | *unmatched* |
+| `ORd1` | — | | *unmatched* |
+| `ORd2` | — | | *unmatched* |
+| `ORld1` | — | | *unmatched* |
+| `ORld2` | — | | *unmatched* |
+| `ORlm1` | — | | *unmatched* |
+| `ORlm2` | — | | *unmatched* |
+| `ORlw1` | — | | *unmatched* |
+| `ORly1` | — | | *unmatched* |
+| `ORly2` | — | | *unmatched* |
+| `ORm1` | — | | *unmatched* |
+| `ORm2` | — | | *unmatched* |
+| `ORw1` | — | | *unmatched* |
+| `ORw2` | — | | *unmatched* |
+| `ORwl2` | — | | *unmatched* |
+| `ORy1` | — | | *unmatched* |
+| `ORy2` | — | | *unmatched* |
+| `OSlvl` | — | | *unmatched* |
+| `OutputAPI` | — | | *unmatched* |
+| `Pf` | Power or flow `Pf` | in | code |
+| `R` | Reset `R` | in | code |
+| `Slvl` | Storage level or state of charge `Slvl` | in | code |
 
 **Documented inputs**
 
@@ -1009,9 +1519,25 @@ names · Meter reading offset consumption · Meter reading offset delivery · Po
 
 **Survived refutation:** Ports match the KB Meter block port-for-port: inputs Pf (power/flow), Mr (meter reading), R (reset); outputs OPf, OMr/Mro (meter reading total), ORd/ORld (today/yesterday), ORm/ORlm (this/last month), ORy/ORly (this/last year), plus OutputAPI. Single-channel (
 
-**Observed ports (15)** — bold where the name also appears in the documentation
+**Port alignment** — 4 of 15 observed ports resolve to a documented entry, computed from code and name overlap
 
-`Mr` · `Mro` · `OMr` · `OPf` · `ORd` · `ORld` · `ORlm` · `ORlw` · `ORly` · `ORm` · `ORw` · `ORy` · `OutputAPI` · `Pf` · `R`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `Mr` | Meter reading `Mr` | in | code |
+| `Mro` | Meter reading offset `Mro` | param | code |
+| `OMr` | — | | *unmatched* |
+| `OPf` | — | | *unmatched* |
+| `ORd` | — | | *unmatched* |
+| `ORld` | — | | *unmatched* |
+| `ORlm` | — | | *unmatched* |
+| `ORlw` | — | | *unmatched* |
+| `ORly` | — | | *unmatched* |
+| `ORm` | — | | *unmatched* |
+| `ORw` | — | | *unmatched* |
+| `ORy` | — | | *unmatched* |
+| `OutputAPI` | — | | *unmatched* |
+| `Pf` | Power or flow `Pf` | in | code |
+| `R` | Reset `R` | in | code |
 
 **Documented inputs**
 
@@ -1053,9 +1579,16 @@ names · Meter reading offset consumption · Meter reading offset delivery · Po
 
 **Survived refutation:** Survives refutation and the sibling is positively excluded. KB /kb/minmax/ documents four analogue value inputs V1-V4 with Min and Max outputs — matching Input1…Input4 → AQmin/AQmax exactly (the 6-port list is short, not truncated). The sibling /kb/minmax-sinc
 
-**Observed ports (6)** — bold where the name also appears in the documentation
+**Port alignment** — 0 of 6 observed ports resolve to a documented entry, computed from code and name overlap
 
-`AQmax` · `AQmin` · `Input1` · `Input2` · `Input3` · `Input4`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AQmax` | — | | *unmatched* |
+| `AQmin` | — | | *unmatched* |
+| `Input1` | — | | *unmatched* |
+| `Input2` | — | | *unmatched* |
+| `Input3` | — | | *unmatched* |
+| `Input4` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -1088,9 +1621,13 @@ names · Meter reading offset consumption · Meter reading offset delivery · Po
 
 **Survived refutation:** Real ports are exactly Input1, Input2 -> AQ, a two-operand arithmetic block. kb_names carries only one Multiply entry (no 2-way/4-way siblings, unlike Add), so arity cannot mis-select a sibling. 'Multiplicator Project' is a project-scaling block with a differe
 
-**Observed ports (3)** — bold where the name also appears in the documentation
+**Port alignment** — 0 of 3 observed ports resolve to a documented entry, computed from code and name overlap
 
-`AQ` · `Input1` · `Input2`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AQ` | — | | *unmatched* |
+| `Input1` | — | | *unmatched* |
+| `Input2` | — | | *unmatched* |
 
 **Documented outputs**
 
@@ -1115,9 +1652,57 @@ codes · `O`
 
 **Survived refutation:** Matches /kb/audio-player/ across the whole set: Fav, Next, LineIn, Alarm/FireAlarm/Bell/Buzzer, Cs, Va/Vbell/Vbuzzer->AlarmVol/BellVol/BuzzVol, Von->DefVol, Vm->MaxVol, Tdc->DblClk, Roff->IgnoreROff/HouseOff, BTp->EnBT, P/DisP->Move/DisableMv, Off->Disable, an
 
-**Observed ports (47)** — bold where the name also appears in the documentation
+**Port alignment** — 23 of 47 observed ports resolve to a documented entry, computed from code and name overlap
 
-**`Alarm`** · **`AlarmVol`** · **`Bell`** · **`BellVol`** · `BuzzVol` · **`Buzzer`** · **`BuzzerFav`** · `Cs` · `DblClk` · `DefVol` · **`Disable`** · **`DisableMv`** · `EnBT` · `Fav` · **`FireAlarm`** · `HouseOff` · **`IgnoreROff`** · **`LineIn`** · `MaxVol` · `Move` · **`Next`** · `OutActive` · `OutAudio` · `OutAudioL` · `OutAudioR` · `OutAudioSub` · **`OutBluetooth`** · `OutVolDownExternal` · `OutVolUpExternal` · **`OutVolume`** · `OutZoneFav` · `OutputAPI` · **`Pause`** · **`Play`** · `Prev` · **`Reset`** · **`RoomOff`** · `RtD` · **`Step`** · `T5` · `TTS` · `TTSVol` · `Tg` · `VolDown` · `VolUp` · **`Volume`** · **`volFading`**
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `Alarm` | Alarm `Alarm` | in | code |
+| `AlarmVol` | — | | *unmatched* |
+| `Bell` | Bell `Bell` | in | code |
+| `BellVol` | Bell `Bell` | in | 1 word, unique |
+| `BuzzVol` | — | | *unmatched* |
+| `Buzzer` | Buzzer `Buzzer` | in | code |
+| `BuzzerFav` | Alarm clock favorite `BuzzerFav` | param | code |
+| `Cs` | Custom sound `Cs` | in | code |
+| `DblClk` | — | | *unmatched* |
+| `DefVol` | — | | *unmatched* |
+| `Disable` | — | | *unmatched* |
+| `DisableMv` | — | | *unmatched* |
+| `EnBT` | — | | *unmatched* |
+| `Fav` | Set favorite `Fav` | in | code |
+| `FireAlarm` | Fire alarm `FireAlarm` | in | code |
+| `HouseOff` | — | | *unmatched* |
+| `IgnoreROff` | Ignore room off command `Roff` | param | 1 word, unique |
+| `LineIn` | Set Line In `LineIn` | in | code |
+| `MaxVol` | — | | *unmatched* |
+| `Move` | — | | *unmatched* |
+| `Next` | Next track `Next` | in | code |
+| `OutActive` | — | | *unmatched* |
+| `OutAudio` | — | | *unmatched* |
+| `OutAudioL` | — | | *unmatched* |
+| `OutAudioR` | — | | *unmatched* |
+| `OutAudioSub` | — | | *unmatched* |
+| `OutBluetooth` | — | | *unmatched* |
+| `OutVolDownExternal` | — | | *unmatched* |
+| `OutVolUpExternal` | — | | *unmatched* |
+| `OutVolume` | — | | *unmatched* |
+| `OutZoneFav` | — | | *unmatched* |
+| `OutputAPI` | — | | *unmatched* |
+| `Pause` | Pause `Pause` | in | code |
+| `Play` | Play `Play` | in | code |
+| `Prev` | Previous track `Prev` | in | code |
+| `Reset` | Reset to default `Rtd` | in | 1 word, unique |
+| `RoomOff` | Ignore room off command `Roff` | param | 1 word, unique |
+| `RtD` | Reset to default `Rtd` | in | code |
+| `Step` | Step size volume `Vsts` | param | 1 word, unique |
+| `T5` | T5 control `T5` | in | code |
+| `TTS` | Text to speech `TTS` | in | code |
+| `TTSVol` | — | | *unmatched* |
+| `Tg` | Toggle `Tg` | in | code |
+| `VolDown` | — | | *unmatched* |
+| `VolUp` | — | | *unmatched* |
+| `Volume` | Current volume `Volume` | out | code |
+| `volFading` | Volume Fading Time `Ft` | param | 1 word, unique |
 
 **Documented inputs**
 
@@ -1192,9 +1777,17 @@ codes · `O`
 
 **Survived refutation:** Exhaustive 1:1 match with /kb/push-button/, which has exactly seven items: Tr->InputTrigger, Off->Reset, DisPc->InputDisable, O->Q, API->OutputAPI, Don->Time, Rem->Remanence. No unmatched port on either side, and no sibling block in the KB list carries that Do
 
-**Observed ports (7)** — bold where the name also appears in the documentation
+**Port alignment** — 3 of 7 observed ports resolve to a documented entry, computed from code and name overlap
 
-**`InputDisable`** · **`InputTrigger`** · `OutputAPI` · `Q` · **`Remanence`** · `Reset` · `Time`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `InputDisable` | Disable periphery control `DisPc` | in | 1 word, unique |
+| `InputTrigger` | Trigger `Tr` | in | 1 word, unique |
+| `OutputAPI` | — | | *unmatched* |
+| `Q` | — | | *unmatched* |
+| `Remanence` | Remanence input `Rem` | param | 1 word, unique |
+| `Reset` | — | | *unmatched* |
+| `Time` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -1230,9 +1823,16 @@ codes · `O`
 
 **Survived refutation:** Survived refutation attempt. KB page /kb/pulse-generator/ documents exactly six ports/parameters: Off (disable), Inv (invert), P (pulse output), Rem (remanence), Don (on-duration), Doff (off-duration). The internal type has exactly six, one-to-one isomorphic: 
 
-**Observed ports (6)** — bold where the name also appears in the documentation
+**Port alignment** — 2 of 6 observed ports resolve to a documented entry, computed from code and name overlap
 
-`InputEnable` · **`InputInvert`** · `Q` · **`Remanence`** · `TimeHigh` · `TimeLow`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `InputEnable` | — | | *unmatched* |
+| `InputInvert` | Invert `Inv` | in | 1 word, unique |
+| `Q` | — | | *unmatched* |
+| `Remanence` | Remanence input `Rem` | param | 1 word, unique |
+| `TimeHigh` | — | | *unmatched* |
+| `TimeLow` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -1261,9 +1861,19 @@ codes · `O`
 
 **Knowledge Base:** [Push Button](https://www.loxone.com/enen/kb/push-button/)
 
-**Observed ports (9)** — bold where the name also appears in the documentation
+**Port alignment** — 3 of 9 observed ports resolve to a documented entry, computed from code and name overlap
 
-**`InputDisable`** · **`InputTrigger`** · `On` · `OutputAPI` · `Q` · `Qoff` · `Qon` · **`Remanence`** · `Reset`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `InputDisable` | Disable periphery control `DisPc` | in | 1 word, unique |
+| `InputTrigger` | Trigger `Tr` | in | 1 word, unique |
+| `On` | — | | *unmatched* |
+| `OutputAPI` | — | | *unmatched* |
+| `Q` | — | | *unmatched* |
+| `Qoff` | — | | *unmatched* |
+| `Qon` | — | | *unmatched* |
+| `Remanence` | Remanence input `Rem` | param | 1 word, unique |
+| `Reset` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -1299,9 +1909,22 @@ codes · `O`
 
 **Survived refutation:** KB selection-switch-plus-minus lists inputs +, -, V (set value), Off, DisPc; output O; params Rem, Vmin, Vmax, Sts, Rr (repetition rate), Vdef. The internal ports map term-for-term: InputTrigger 1/2 = +/-, InputPos = V, Reset = Off, InputDisable = DisPc, AQ = 
 
-**Observed ports (12)** — bold where the name also appears in the documentation
+**Port alignment** — 3 of 12 observed ports resolve to a documented entry, computed from code and name overlap
 
-`AQ` · `Def` · **`InputDisable`** · `InputPos` · `InputTrigger 1` · `InputTrigger 2` · `Max` · `Min` · **`Remanence`** · `Repeat` · `Reset` · **`Step`**
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AQ` | — | | *unmatched* |
+| `Def` | — | | *unmatched* |
+| `InputDisable` | Disable periphery control `DisPc` | in | 1 word, unique |
+| `InputPos` | — | | *unmatched* |
+| `InputTrigger 1` | — | | *unmatched* |
+| `InputTrigger 2` | — | | *unmatched* |
+| `Max` | — | | *unmatched* |
+| `Min` | — | | *unmatched* |
+| `Remanence` | Remanence input `Rem` | param | 1 word, unique |
+| `Repeat` | — | | *unmatched* |
+| `Reset` | — | | *unmatched* |
+| `Step` | Step size `Sts` | param | 1 word, unique |
 
 **Documented inputs**
 
@@ -1343,9 +1966,51 @@ codes · `O`
 
 **Survived refutation:** Survives refutation. Real ports: InputTrigger 1…16, InputTriggerP/M, InputSel, Max, Mode, AQ, Q1 (list is truncated at 24 alphabetically, so Q2…Q16 are cut). KB page /kb/radio-buttons-16x/ documents exactly 16 trigger inputs I1-I16, 16 outputs O1-O16, +/- step
 
-**Observed ports (41)** — bold where the name also appears in the documentation
+**Port alignment** — 19 of 41 observed ports resolve to a documented entry, computed from code and name overlap
 
-`AQ` · **`InputDisable`** · `InputSel` · `InputTrigger 1` · `InputTrigger 10` · `InputTrigger 11` · `InputTrigger 12` · `InputTrigger 13` · `InputTrigger 14` · `InputTrigger 15` · `InputTrigger 16` · `InputTrigger 2` · `InputTrigger 3` · `InputTrigger 4` · `InputTrigger 5` · `InputTrigger 6` · `InputTrigger 7` · `InputTrigger 8` · `InputTrigger 9` · `InputTriggerM` · `InputTriggerP` · **`Max`** · `Mode` · `Q1` · `Q10` · `Q11` · `Q12` · `Q13` · `Q14` · `Q15` · `Q16` · `Q2` · `Q3` · `Q4` · `Q5` · `Q6` · `Q7` · `Q8` · `Q9` · **`Remanence`** · `Reset`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AQ` | — | | *unmatched* |
+| `InputDisable` | Disable periphery control `DisPc` | in | 1 word, unique |
+| `InputSel` | — | | *unmatched* |
+| `InputTrigger 1` | — | | *unmatched* |
+| `InputTrigger 10` | — | | *unmatched* |
+| `InputTrigger 11` | — | | *unmatched* |
+| `InputTrigger 12` | — | | *unmatched* |
+| `InputTrigger 13` | — | | *unmatched* |
+| `InputTrigger 14` | — | | *unmatched* |
+| `InputTrigger 15` | — | | *unmatched* |
+| `InputTrigger 16` | — | | *unmatched* |
+| `InputTrigger 2` | — | | *unmatched* |
+| `InputTrigger 3` | — | | *unmatched* |
+| `InputTrigger 4` | — | | *unmatched* |
+| `InputTrigger 5` | — | | *unmatched* |
+| `InputTrigger 6` | — | | *unmatched* |
+| `InputTrigger 7` | — | | *unmatched* |
+| `InputTrigger 8` | — | | *unmatched* |
+| `InputTrigger 9` | — | | *unmatched* |
+| `InputTriggerM` | — | | *unmatched* |
+| `InputTriggerP` | — | | *unmatched* |
+| `Max` | Max. outputs `Max` | param | code |
+| `Mode` | — | | *unmatched* |
+| `Q1` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q10` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q11` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q12` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q13` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q14` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q15` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q16` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q2` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q3` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q4` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q5` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q6` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q7` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q8` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Q9` | Input 1-16 `I1-16` | in | positional in I1-16 |
+| `Remanence` | Remanence input `Rem` | param | 1 word, unique |
+| `Reset` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -1386,9 +2051,34 @@ codes · `O`
 
 **Survived refutation:** KB slug /kb/skylight/ does document the block literally titled "Window" (the motorised window/skylight block), and its ports map 1:1 onto the internal descriptive names: Co/Cc->FullOpen/FullClose, Po/Pc->Open/Close, Pos->MoveToPos + output Position, Wp->Protec
 
-**Observed ports (24)** — bold where the name also appears in the documentation
+**Port alignment** — 8 of 24 observed ports resolve to a documented entry, computed from code and name overlap
 
-`Block` · **`Close`** · **`CloseOut`** · **`CurrentPos`** · `Direction` · **`DurationClose`** · **`DurationOpen`** · **`FullClose`** · **`FullOpen`** · **`IsClosed`** · **`IsOpen`** · `MinMove` · `MoveToPos` · **`Open`** · **`OpenOut`** · `OutputAPI` · **`Position`** · **`Protection`** · **`ProtectionOut`** · `Reset` · `So` · `SoPos` · **`TargetPos`** · **`Toggle`**
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `Block` | — | | *unmatched* |
+| `Close` | — | | *unmatched* |
+| `CloseOut` | — | | *unmatched* |
+| `CurrentPos` | Current position `CPos` | in | 1 word, unique |
+| `Direction` | — | | *unmatched* |
+| `DurationClose` | — | | *unmatched* |
+| `DurationOpen` | — | | *unmatched* |
+| `FullClose` | — | | *unmatched* |
+| `FullOpen` | — | | *unmatched* |
+| `IsClosed` | Is closed `Ic` | in | 1 word, unique |
+| `IsOpen` | — | | *unmatched* |
+| `MinMove` | — | | *unmatched* |
+| `MoveToPos` | — | | *unmatched* |
+| `Open` | — | | *unmatched* |
+| `OpenOut` | — | | *unmatched* |
+| `OutputAPI` | — | | *unmatched* |
+| `Position` | — | | *unmatched* |
+| `Protection` | Weather protection `Wp` | in | 1 word, unique |
+| `ProtectionOut` | Weather protection `Wp` | in | 1 word, unique |
+| `Reset` | — | | *unmatched* |
+| `So` | Slightly Open `So` | in | code |
+| `SoPos` | Slightly Open Position `SoPos` | param | code |
+| `TargetPos` | Target position `TPos` | out | 1 word, unique |
+| `Toggle` | Toggle `Tg` | in | 1 word, unique |
 
 **Documented inputs**
 
@@ -1439,9 +2129,48 @@ codes · `O`
 
 **Survived refutation:** Ports are the shading family, not the window family (FullUp/FullDown/OutputDown/OutputPos/OutputLock rather than Open/IsClosed), and every sun-automatic port matches /kb/skylight-blinds/: Sps/DisSp/Spr->AutoEnable/AutoDisable/AutoReacivate, Spm->AutoMode, Spe-
 
-**Observed ports (38)** — bold where the name also appears in the documentation
+**Port alignment** — 6 of 38 observed ports resolve to a documented entry, computed from code and name overlap
 
-**`AutoDisable`** · `AutoEnable` · **`AutoEndState`** · **`AutoMode`** · **`AutoOffset1`** · **`AutoOffset2`** · `AutoReacivate` · **`AutoState`** · `Dir` · `DirTol1` · `DirTol2` · **`Disable`** · `FullDown` · `FullUp` · `InputTrigger` · `InputTriggerDown` · `InputTriggerUp` · **`ManualPosition`** · `OutputAPI` · `OutputDown` · **`OutputLock`** · `OutputPos` · `OutputSafety` · `OutputUp` · `Protection` · `SO` · `Shade` · `Shadepos` · `Stop` · `T5` · **`TDoubleClick`** · `TMinMove` · `TMinPulse` · `Tilt` · `TimeBlock` · `TimeFullDown` · `TimeFullUp` · **`Window`**
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `AutoDisable` | — | | *unmatched* |
+| `AutoEnable` | — | | *unmatched* |
+| `AutoEndState` | — | | *unmatched* |
+| `AutoMode` | Sun position automatic mode `Spm` | param | 1 word, unique |
+| `AutoOffset1` | — | | *unmatched* |
+| `AutoOffset2` | — | | *unmatched* |
+| `AutoReacivate` | — | | *unmatched* |
+| `AutoState` | Wind, door/window contact state `Wds` | out | 1 word, unique |
+| `Dir` | Compass direction `Dir` | param | code |
+| `DirTol1` | — | | *unmatched* |
+| `DirTol2` | — | | *unmatched* |
+| `Disable` | — | | *unmatched* |
+| `FullDown` | — | | *unmatched* |
+| `FullUp` | — | | *unmatched* |
+| `InputTrigger` | — | | *unmatched* |
+| `InputTriggerDown` | — | | *unmatched* |
+| `InputTriggerUp` | — | | *unmatched* |
+| `ManualPosition` | — | | *unmatched* |
+| `OutputAPI` | — | | *unmatched* |
+| `OutputDown` | — | | *unmatched* |
+| `OutputLock` | — | | *unmatched* |
+| `OutputPos` | — | | *unmatched* |
+| `OutputSafety` | — | | *unmatched* |
+| `OutputUp` | — | | *unmatched* |
+| `Protection` | — | | *unmatched* |
+| `SO` | Slightly open `So` | in | code |
+| `Shade` | — | | *unmatched* |
+| `Shadepos` | — | | *unmatched* |
+| `Stop` | — | | *unmatched* |
+| `T5` | T5 control `T5` | in | code |
+| `TDoubleClick` | Time double-click `Tdc` | param | 2 words |
+| `TMinMove` | — | | *unmatched* |
+| `TMinPulse` | — | | *unmatched* |
+| `Tilt` | — | | *unmatched* |
+| `TimeBlock` | — | | *unmatched* |
+| `TimeFullDown` | — | | *unmatched* |
+| `TimeFullUp` | — | | *unmatched* |
+| `Window` | — | | *unmatched* |
 
 **Documented inputs**
 
@@ -1502,9 +2231,22 @@ codes · `O`
 
 **Knowledge Base:** [Tablet](https://www.loxone.com/enen/kb/tablet/)
 
-**Observed ports (12)** — bold where the name also appears in the documentation
+**Port alignment** — 8 of 12 observed ports resolve to a documented entry, computed from code and name overlap
 
-`API` · `DBr` · `Dnd` · `Ds` · `Hs` · `Lm` · `OBat` · `OCac` · `ODBr` · `OUi` · `P` · `SBr`
+| observed port | documented | side | matched via |
+|---|---|---|---|
+| `API` | API Connector `API` | out | code |
+| `DBr` | Current display brightness `DBr` | out | code |
+| `Dnd` | Do not disturb `Dnd` | in | code |
+| `Ds` | Default screen `Ds` | in | code |
+| `Hs` | Header style `Hs` | param | code |
+| `Lm` | Light mode `Lm` | param | code |
+| `OBat` | — | | *unmatched* |
+| `OCac` | — | | *unmatched* |
+| `ODBr` | — | | *unmatched* |
+| `OUi` | — | | *unmatched* |
+| `P` | Presence `P` | in | code |
+| `SBr` | Screensaver brightness `SBr` | param | code |
 
 **Documented inputs**
 
