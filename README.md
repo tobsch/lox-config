@@ -52,6 +52,8 @@ python3 tools/loxcheck.py <config> --baseline baseline.json
 | [`tools/loxedit.py`](tools/loxedit.py) | Surgical attribute edits with backup and verification |
 | [`tools/loxnorm.py`](tools/loxnorm.py) | Losslessly normalise into valid XML, unlocking the XML toolchain for analysis |
 | [`tools/loxtypes.py`](tools/loxtypes.py) | Build the block type index from real configs — mergeable, so others can contribute |
+| [`tools/loxverify.py`](tools/loxverify.py) | Structurally refute a proposed mapping via documented I/O counts |
+| [`tools/loxblockdoc.py`](tools/loxblockdoc.py) | Render the mapped-block reference from the data |
 
 ## Documentation
 
@@ -59,6 +61,7 @@ python3 tools/loxcheck.py <config> --baseline baseline.json
 |---|---|
 | [docs/format.md](docs/format.md) | The data model — objects, ports, wiring, references |
 | [docs/blocks.md](docs/blocks.md) | Function blocks: mapping KB names to config names, and how to work one out |
+| [docs/mapped-blocks.md](docs/mapped-blocks.md) | **Reference for every mapped block** — observed ports beside the documented codes and names |
 | [docs/types.md](docs/types.md) | **Index of 168 block types and their 547 ports** — the thing that exists nowhere else |
 | [docs/kb-reference.md](docs/kb-reference.md) | **87 documented blocks with their 1135 abbreviation codes**, harvested and linked |
 | [docs/validation.md](docs/validation.md) | Why not an XSD, and what to check instead |

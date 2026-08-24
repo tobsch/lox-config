@@ -152,6 +152,9 @@ Every mapping below survived three independent steps — a semantic proposal, an
 attempt to refute it, and a structural check on port counts — with all three stored as
 evidence in [`data/types.json`](../data/types.json).
 
+Full reference for each — observed ports beside documented codes and names — in
+[mapped-blocks.md](mapped-blocks.md).
+
 | config type | KB block |
 |---|---|
 | `Alarm` | Burglar Alarm |
