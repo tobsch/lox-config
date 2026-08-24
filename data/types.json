@@ -1,0 +1,3588 @@
+{
+  "Access": {
+    "attrs": [
+      "LtE",
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Disable",
+      "ExternalID",
+      "PulseTime",
+      "Q",
+      "Qd",
+      "TQ",
+      "TrTime",
+      "Trigger"
+    ],
+    "sources": 1
+  },
+  "Actor": {
+    "attrs": [
+      "IName",
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "I"
+    ],
+    "sources": 1
+  },
+  "Alarm": {
+    "attrs": [
+      "CentralOut",
+      "Entries",
+      "LtE",
+      "MCzones",
+      "MServer",
+      "MZoneNr",
+      "Nio",
+      "Objects",
+      "SType",
+      "SpStates",
+      "Type",
+      "V",
+      "WF",
+      "WaitAfterRestart"
+    ],
+    "kb": null,
+    "ports": [
+      "AQ",
+      "AQr",
+      "Active",
+      "ActiveDelay",
+      "ActiveDelayP",
+      "ActiveOO",
+      "ActiveOOP",
+      "ActiveP",
+      "AutoConfirm",
+      "Confirm",
+      "Delay",
+      "DisMv",
+      "HI1",
+      "HI2",
+      "HI3",
+      "HI4",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "IInit",
+      "Inactive",
+      "InputDisable",
+      "MaxDurOut",
+      "OutTime",
+      "OutputAPI",
+      "Q",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "QT",
+      "Qo",
+      "Remanence",
+      "TI",
+      "TM",
+      "TQ",
+      "TQ1",
+      "TQ2",
+      "TQ3",
+      "TQ4",
+      "TQ5",
+      "TQ6",
+      "TTS",
+      "WI2"
+    ],
+    "sources": 1
+  },
+  "AlarmChain": {
+    "attrs": [
+      "AT",
+      "EST",
+      "LtE",
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "ActiveLevel",
+      "Alarm",
+      "Confirm",
+      "ConfirmCause",
+      "ConfirmTime",
+      "InEmgService",
+      "LastStart",
+      "LastStop",
+      "Level1",
+      "Level10",
+      "Level2",
+      "Level3",
+      "Level4",
+      "Level5",
+      "Level6",
+      "Level7",
+      "Level8",
+      "Level9",
+      "MaxRuns",
+      "OutEmgService",
+      "Reset",
+      "Text1",
+      "Text2",
+      "Text3",
+      "Time",
+      "Urgent"
+    ],
+    "sources": 1
+  },
+  "AnalogInputCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "AnalogOutputCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "AnalogThresholdTrigger": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "FallingEdge",
+      "Input",
+      "Off",
+      "On",
+      "PulseTime",
+      "Q",
+      "Remanence",
+      "RisingEdge"
+    ],
+    "sources": 1
+  },
+  "And": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "I1",
+      "I2",
+      "Q"
+    ],
+    "sources": 1
+  },
+  "ApiActor": {
+    "attrs": [
+      "AiT",
+      "AiX",
+      "NDOC",
+      "Nio",
+      "Tp",
+      "Type",
+      "V",
+      "WF",
+      "gid"
+    ],
+    "kb": null,
+    "ports": [
+      "I"
+    ],
+    "sources": 1
+  },
+  "AudioOut": {
+    "attrs": [
+      "Chn",
+      "MxV",
+      "Nio",
+      "OfV",
+      "OutT",
+      "Ply",
+      "SpT",
+      "Type",
+      "V",
+      "VOLL",
+      "VOLM",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "I"
+    ],
+    "sources": 1
+  },
+  "AudioServer": {
+    "attrs": [
+      "AP",
+      "Addr",
+      "CA",
+      "CCRC",
+      "DA",
+      "DM",
+      "ETTS",
+      "ISM",
+      "LD",
+      "LiId",
+      "MAC",
+      "Master",
+      "PLST",
+      "SCO",
+      "SType",
+      "SpStates",
+      "SubType",
+      "SwitchBoard",
+      "SwitchBoardPos",
+      "SwitchBoardRow",
+      "TC",
+      "Type",
+      "V",
+      "WF",
+      "WaitAfterRestart"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "AutoJalousie": {
+    "attrs": [
+      "LtE",
+      "Nio",
+      "SpStates",
+      "Sun",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AutMode",
+      "AutoShade",
+      "AutoShadeEnd",
+      "AutoShadeTime",
+      "Back",
+      "DblClk",
+      "Deadtime",
+      "Dir",
+      "DirTol",
+      "DirTol2",
+      "EnAutoShade",
+      "EndDown",
+      "EndUp",
+      "Gesture",
+      "InputDisable",
+      "InputTrigger",
+      "InputTriggerDown",
+      "InputTriggerUp",
+      "ManualLamelle",
+      "ManualPosition",
+      "MinMove",
+      "MinPulse",
+      "OutputAPI",
+      "OutputAutoShade",
+      "OutputCombined",
+      "OutputDown",
+      "OutputLPos",
+      "OutputLock",
+      "OutputPos",
+      "OutputSafety",
+      "OutputUp",
+      "Rdd",
+      "ReactAutoShade",
+      "SO",
+      "SRoff",
+      "SSoff",
+      "Safety",
+      "Shade",
+      "Space",
+      "Stop",
+      "TargetPos",
+      "TimeBlock",
+      "TimeEnd",
+      "TimeEndDown",
+      "TurnOffset",
+      "Type",
+      "WP",
+      "Width",
+      "Window"
+    ],
+    "sources": 1
+  },
+  "AutoPilot": {
+    "attrs": [
+      "Nio",
+      "SpStates",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Input",
+      "output"
+    ],
+    "sources": 1
+  },
+  "Calendar": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "CalendarCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "CalendarEntry": {
+    "attrs": [
+      "CalType",
+      "Day",
+      "Day2",
+      "From",
+      "Mode",
+      "Month",
+      "Month2",
+      "Nio",
+      "To",
+      "Type",
+      "V",
+      "WF",
+      "WeekDayInMonth"
+    ],
+    "kb": null,
+    "ports": [
+      "I",
+      "Q"
+    ],
+    "sources": 1
+  },
+  "Caller": {
+    "attrs": [
+      "Callback",
+      "Desc",
+      "ES",
+      "EnableSys",
+      "Phone",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "CallerVirtualIn": {
+    "attrs": [
+      "CallerKey",
+      "IName",
+      "MinTime",
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Qe",
+      "Qm"
+    ],
+    "sources": 1
+  },
+  "Category": {
+    "attrs": [
+      "BkColor",
+      "CatGroup",
+      "First",
+      "Icon",
+      "PType",
+      "RGR",
+      "Rating",
+      "Type",
+      "UseFav",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "CategoryCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "CentralLight": {
+    "attrs": [
+      "Nio",
+      "SpStates",
+      "Type",
+      "V",
+      "WF",
+      "rec"
+    ],
+    "kb": null,
+    "ports": [
+      "Alarm",
+      "AlarmClock",
+      "EnMove",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "InputDisable",
+      "InputTriggerDown",
+      "InputTriggerUp",
+      "On",
+      "OutActive",
+      "OutputAPI",
+      "Reset",
+      "RtD",
+      "Sel1",
+      "Sel2",
+      "Sel3",
+      "Sel4",
+      "Sel5",
+      "Sel6",
+      "Sel7",
+      "Sel8",
+      "Select"
+    ],
+    "sources": 1
+  },
+  "CentralShade": {
+    "attrs": [
+      "Desc",
+      "LtE",
+      "Nio",
+      "SpStates",
+      "Type",
+      "V",
+      "WF",
+      "rec"
+    ],
+    "kb": null,
+    "ports": [
+      "AutoShade",
+      "EnAutoShade",
+      "EndDown",
+      "EndUp",
+      "Gesture",
+      "InputDisable",
+      "InputTrigger",
+      "InputTriggerDown",
+      "InputTriggerUp",
+      "ManualLamelle",
+      "ManualPosition",
+      "OutClose",
+      "OutOpen",
+      "OutputAPI",
+      "ReactAutoShade",
+      "Safety",
+      "Shade",
+      "Stop"
+    ],
+    "sources": 1
+  },
+  "ClimateControllerUS": {
+    "attrs": [
+      "DType",
+      "LtE",
+      "Nio",
+      "SpStates",
+      "Type",
+      "V",
+      "WF",
+      "cCap"
+    ],
+    "kb": null,
+    "ports": [
+      "Boost",
+      "CoolAvailable",
+      "DirV",
+      "Emergency",
+      "Fan",
+      "FanDelay",
+      "HTarget",
+      "HeatAvailable",
+      "InHumid",
+      "Mode",
+      "OnThreshold",
+      "OutCompressor",
+      "OutCool2",
+      "OutEmergency",
+      "OutFan",
+      "OutHeat1",
+      "OutHeat2",
+      "OutHumid",
+      "OutValve",
+      "OutputAPI",
+      "ServiceMode",
+      "Stop",
+      "TOm",
+      "TPMax",
+      "TPMin",
+      "TPMinH",
+      "Temp",
+      "TempDelta",
+      "TempLimitC",
+      "TempLimitH",
+      "TimeAddional",
+      "TimeOffPump"
+    ],
+    "sources": 1
+  },
+  "Code16": {
+    "attrs": [
+      "Code",
+      "Nio",
+      "Task",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AI1",
+      "AI10",
+      "AI11",
+      "AI12",
+      "AI13",
+      "AI2",
+      "AI3",
+      "AI4",
+      "AI5",
+      "AI6",
+      "AI7",
+      "AI8",
+      "AI9",
+      "AQ1",
+      "AQ10",
+      "AQ11",
+      "AQ12",
+      "AQ13",
+      "AQ2",
+      "AQ3",
+      "AQ4",
+      "AQ5",
+      "AQ6",
+      "AQ7",
+      "AQ8",
+      "AQ9",
+      "Remanence",
+      "TI1",
+      "TI2",
+      "TI3",
+      "TQ1",
+      "TQ2",
+      "TQ3",
+      "TeQ"
+    ],
+    "sources": 1
+  },
+  "Constant": {
+    "attrs": [
+      "Analog",
+      "AnalogConstant",
+      "NDOC",
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AQ"
+    ],
+    "sources": 1
+  },
+  "ConstantCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "DaliActor": {
+    "attrs": [
+      "CCap",
+      "Channel",
+      "DestValHigh",
+      "DimmType",
+      "Dimmer",
+      "Gamma",
+      "IName",
+      "Idx",
+      "Nio",
+      "Percent",
+      "Slewrate",
+      "SourceValHigh",
+      "SubType",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "I"
+    ],
+    "sources": 1
+  },
+  "DaliDevice": {
+    "attrs": [
+      "Addr",
+      "DType",
+      "Faderate",
+      "Groups",
+      "Inst",
+      "Max",
+      "MemberOf",
+      "Min",
+      "PhyMin",
+      "Serial",
+      "Slewrate",
+      "SubType",
+      "Type",
+      "V",
+      "Verr",
+      "Von",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "DaliGroup": {
+    "attrs": [
+      "CCap",
+      "DestValHigh",
+      "DimmType",
+      "Dimmer",
+      "Gamma",
+      "IName",
+      "Nio",
+      "Percent",
+      "Slewrate",
+      "SourceValHigh",
+      "SubType",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "I"
+    ],
+    "sources": 1
+  },
+  "DaliSensor": {
+    "attrs": [
+      "IName",
+      "MinTime",
+      "Nio",
+      "Type",
+      "V",
+      "ValOT",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q",
+      "Qe"
+    ],
+    "sources": 1
+  },
+  "DateTime": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "Day": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "Day2009": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "DayOfWeek": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "DayTimer": {
+    "attrs": [
+      "Modes",
+      "N",
+      "Nio",
+      "Off",
+      "On",
+      "SpStates",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AQ",
+      "AQm",
+      "AQmt",
+      "InputTrigger",
+      "Manual",
+      "Mode",
+      "OutputAPI",
+      "PulseTime",
+      "Qoff",
+      "Qon",
+      "Remanence",
+      "Reset",
+      "RtD"
+    ],
+    "sources": 1
+  },
+  "Daylight": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "Daylight2": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "Devicemonitor": {
+    "attrs": [
+      "SpStates",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "DigitalIn": {
+    "attrs": [
+      "Desc",
+      "EnoceanSubType",
+      "IName",
+      "MinTime",
+      "Nio",
+      "Type",
+      "V",
+      "ValOT",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q",
+      "Qe"
+    ],
+    "sources": 1
+  },
+  "Dimmer": {
+    "attrs": [
+      "CCap",
+      "Channel",
+      "DestValHigh",
+      "DimmType",
+      "Dimmer",
+      "Gamma",
+      "IName",
+      "Nio",
+      "Percent",
+      "Slewrate",
+      "SourceValHigh",
+      "SubType",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "I"
+    ],
+    "sources": 1
+  },
+  "Document": {
+    "attrs": [
+      "APPID",
+      "APPKEY",
+      "AUE",
+      "AutoSave",
+      "BDate",
+      "CDate",
+      "ConfigVersion",
+      "CrashL",
+      "Creator",
+      "Ctry",
+      "Currency",
+      "Cust",
+      "Date",
+      "DateS",
+      "DeviceTelemetry",
+      "FC",
+      "Geo",
+      "Latitude",
+      "Logo",
+      "Longitude",
+      "NumO",
+      "OpenIsHigh",
+      "PaperFormat",
+      "PostCode",
+      "SL",
+      "SPSfreq",
+      "Street",
+      "Tel",
+      "Timeserver",
+      "Timezone",
+      "Town",
+      "Type",
+      "UnitPrecipitation",
+      "UpdTime",
+      "V",
+      "uuidFavCol",
+      "uuidFavSeq",
+      "uuidNotifications",
+      "uuidTime"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "EFM": {
+    "attrs": [
+      "LtE",
+      "Nio",
+      "SpStates",
+      "StatsType",
+      "Type",
+      "Un1",
+      "Un2",
+      "UnSt",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "CO2",
+      "OCd",
+      "OCo2d",
+      "OCpwr",
+      "OEd",
+      "OGpwr",
+      "OId",
+      "OPd",
+      "OPpwr",
+      "OSc",
+      "OScd",
+      "OSpwr",
+      "OYd",
+      "OYt",
+      "OutputAPI",
+      "Pre",
+      "Pri",
+      "R",
+      "Rest"
+    ],
+    "sources": 1
+  },
+  "EdgeDetection": {
+    "attrs": [
+      "LtE",
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Edge",
+      "FallingEdge",
+      "Input",
+      "PulseTime",
+      "RisingEdge"
+    ],
+    "sources": 1
+  },
+  "Eveningtwilight": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "GenAactor": {
+    "attrs": [
+      "Channel",
+      "DestValHigh",
+      "DimmType",
+      "Idx",
+      "NTXT",
+      "Nio",
+      "SourceValHigh",
+      "SubType",
+      "Type",
+      "V",
+      "WF",
+      "gid",
+      "max",
+      "min"
+    ],
+    "kb": null,
+    "ports": [
+      "I"
+    ],
+    "sources": 1
+  },
+  "GenActor": {
+    "attrs": [
+      "Idx",
+      "NTXT",
+      "Nio",
+      "SubType",
+      "Type",
+      "V",
+      "WF",
+      "cT",
+      "gid"
+    ],
+    "kb": null,
+    "ports": [
+      "I"
+    ],
+    "sources": 1
+  },
+  "GenAsensor": {
+    "attrs": [
+      "Analog",
+      "DefVal",
+      "DestValHigh",
+      "DestValLow",
+      "EnoceanSubType",
+      "Idx",
+      "MaxVal",
+      "MinChange",
+      "MinTime",
+      "MinVal",
+      "NTXT",
+      "Nio",
+      "SourceValHigh",
+      "SourceValLow",
+      "Type",
+      "V",
+      "ValOT",
+      "WF",
+      "cT",
+      "gid"
+    ],
+    "kb": null,
+    "ports": [
+      "AQ",
+      "Q"
+    ],
+    "sources": 1
+  },
+  "GenDev": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF",
+      "devT",
+      "gid",
+      "nCat",
+      "nRoom"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "GenSensor": {
+    "attrs": [
+      "EnoceanSubType",
+      "Idx",
+      "MinTime",
+      "NTXT",
+      "Nio",
+      "Type",
+      "V",
+      "ValOT",
+      "WF",
+      "cT",
+      "gid"
+    ],
+    "kb": null,
+    "ports": [
+      "Q",
+      "Qe"
+    ],
+    "sources": 1
+  },
+  "GenTActor": {
+    "attrs": [
+      "Nio",
+      "ST",
+      "Type",
+      "V",
+      "WF",
+      "cT",
+      "gid"
+    ],
+    "kb": null,
+    "ports": [
+      "Text"
+    ],
+    "sources": 1
+  },
+  "GenTSensor": {
+    "attrs": [
+      "Nio",
+      "ST",
+      "Type",
+      "V",
+      "WF",
+      "cT",
+      "gid"
+    ],
+    "kb": null,
+    "ports": [
+      "Text"
+    ],
+    "sources": 1
+  },
+  "GlobalStates": {
+    "attrs": [
+      "SpStates",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "HeatIRoomController2": {
+    "attrs": [
+      "Cap",
+      "DefFan",
+      "DefFanNP",
+      "ExT",
+      "Nio",
+      "Objects",
+      "PrioC",
+      "PrioH",
+      "SourceCap",
+      "SpStates",
+      "Type",
+      "UUIDTimer",
+      "V",
+      "WF",
+      "custRI",
+      "custRU",
+      "srcName"
+    ],
+    "kb": null,
+    "ports": [
+      "AMode",
+      "AQc",
+      "AQc1",
+      "AQc2",
+      "AQc3",
+      "AQh",
+      "AQh1",
+      "AQh2",
+      "AQh3",
+      "AQhc",
+      "AQhc1",
+      "AQhc2",
+      "AQhc3",
+      "AQhm",
+      "AQs",
+      "AQt",
+      "AQtm",
+      "Comfort",
+      "DisMv",
+      "InCo2",
+      "InHumid",
+      "Input",
+      "Move",
+      "OutputAPI",
+      "Qa",
+      "Qb",
+      "Qe",
+      "Qs",
+      "Reset",
+      "RtD",
+      "Save",
+      "Save2",
+      "TCCelvin",
+      "TComfort",
+      "TComfortC",
+      "TComfortHC",
+      "TDeepSleep",
+      "TDiff",
+      "TExcess",
+      "THCelvin",
+      "TMax",
+      "TPWM",
+      "TSave",
+      "TSaveL",
+      "TSaveU",
+      "TShadeCool",
+      "TShadeHeat",
+      "TWin",
+      "Temp",
+      "TempO",
+      "TimeC",
+      "TimeMove",
+      "TimeMv",
+      "TimeS",
+      "Window",
+      "inAirDir",
+      "inFan"
+    ],
+    "sources": 1
+  },
+  "Heatmixer2": {
+    "attrs": [
+      "ControllerMode",
+      "Cool",
+      "HVAC",
+      "Irr",
+      "Nio",
+      "Room",
+      "SpStates",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AQb",
+      "AQf",
+      "AQi",
+      "AQl",
+      "AQr",
+      "AQt",
+      "Boost",
+      "BufferInc",
+      "Gain",
+      "InBuffer",
+      "Max",
+      "Min",
+      "Outer",
+      "OutputAPI",
+      "PrevInc",
+      "Qe",
+      "Qp",
+      "Stop",
+      "TimeActive",
+      "Transconductance",
+      "Translate",
+      "Treshold",
+      "TxQr"
+    ],
+    "sources": 1
+  },
+  "Hour": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "ImpulseDay": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "ImpulseEveningtwilight": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "ImpulseHour": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "ImpulseMinute": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "ImpulseMonth": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "ImpulseMorningtwilight": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "ImpulseSecond": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "ImpulseSunrise": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "ImpulseSunset": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "ImpulseYear": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "InputCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "InputRef": {
+    "attrs": [
+      "Analog",
+      "LinkRefType",
+      "Nio",
+      "Ref",
+      "RefL",
+      "Text",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AI",
+      "AQ",
+      "I",
+      "Q"
+    ],
+    "sources": 1
+  },
+  "Intercom": {
+    "attrs": [
+      "LtE",
+      "MCzones",
+      "MServer",
+      "MZoneNr",
+      "Nio",
+      "Objects",
+      "OutName1",
+      "Ref",
+      "SType",
+      "SpStates",
+      "Type",
+      "V",
+      "WF",
+      "ans",
+      "bpv"
+    ],
+    "kb": null,
+    "ports": [
+      "API",
+      "Ib",
+      "Lbr",
+      "Lon",
+      "Mute",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Qb",
+      "Qmute",
+      "Reset",
+      "TTS",
+      "Timeout",
+      "Tp"
+    ],
+    "sources": 1
+  },
+  "Keycode": {
+    "attrs": [
+      "AcT",
+      "Cde",
+      "EndT",
+      "IName",
+      "IPD",
+      "Idx",
+      "LValMod",
+      "MinTime",
+      "Nio",
+      "OutFlags",
+      "StartT",
+      "StdO",
+      "Type",
+      "V",
+      "ValMod",
+      "ValOT",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "KeycodeCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "LanInt": {
+    "attrs": [
+      "MId",
+      "Pt",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "LightController2": {
+    "attrs": [
+      "COName",
+      "CapAI0",
+      "CapAI1",
+      "CapAI2",
+      "CapAI3",
+      "CapAI4",
+      "CapAI5",
+      "LtE",
+      "NameAI0",
+      "NameAI1",
+      "NameAI2",
+      "NameAI3",
+      "NameAI4",
+      "NameAI5",
+      "Nio",
+      "PresM0",
+      "PresM1",
+      "PresM2",
+      "PresM3",
+      "PresM4",
+      "PresM5",
+      "SpStates",
+      "Type",
+      "V",
+      "WF",
+      "uuidSeqenceIx",
+      "uuidSeqencing"
+    ],
+    "kb": "https://www.loxone.com/enen/kb/lighting-controller/",
+    "ports": [
+      "AQ1",
+      "AQ10",
+      "AQ11",
+      "AQ12",
+      "AQ13",
+      "AQ14",
+      "AQ15",
+      "AQ16",
+      "AQ17",
+      "AQ18",
+      "AQ19",
+      "AQ2",
+      "AQ20",
+      "AQ3",
+      "AQ4",
+      "AQ5",
+      "AQ6",
+      "AQ7",
+      "AQ8",
+      "AQ9",
+      "Alarm",
+      "AlarmBrightness",
+      "AlarmClock",
+      "AlarmClockPeriod",
+      "AlarmPeriod",
+      "Brightness",
+      "BrightnessLimit",
+      "DayMaxTemp",
+      "DayMinTemp",
+      "EnMove",
+      "FadingTime",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "InputDisable",
+      "InputTriggerDown",
+      "InputTriggerUp",
+      "MasterBr",
+      "Max",
+      "MaxP",
+      "Min",
+      "Move",
+      "MoveIgnore",
+      "MoveOn",
+      "MoveScene",
+      "MoveTimeout",
+      "NoLast",
+      "On",
+      "OutputAPI",
+      "OutputReset",
+      "OutputResetAll",
+      "Presence",
+      "RGBalt",
+      "Remanence",
+      "Reset",
+      "RtD",
+      "Scene",
+      "SceneMixTime",
+      "Sel1",
+      "Sel2",
+      "Sel3",
+      "Sel4",
+      "Sel5",
+      "Sel6",
+      "Sel7",
+      "Sel8",
+      "Select",
+      "Step",
+      "Steptime",
+      "Wrap"
+    ],
+    "sources": 1
+  },
+  "LightGroup": {
+    "attrs": [
+      "GrID",
+      "Inst",
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "I"
+    ],
+    "sources": 1
+  },
+  "Logger": {
+    "attrs": [
+      "Address",
+      "MailSubjText",
+      "Std",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "LoggerOutCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "LoxAIR": {
+    "attrs": [
+      "AirCh",
+      "AirRdcCh",
+      "BaseID",
+      "CycleUserProt",
+      "ExtensionBlinkNum",
+      "HwVersion",
+      "Installation",
+      "IntAddr",
+      "Pause",
+      "RxTimeout",
+      "Serial",
+      "SwitchBoard",
+      "SwitchBoardPos",
+      "SwitchBoardRow",
+      "Type",
+      "UnicastUpdate",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "LoxAIRAactor": {
+    "attrs": [
+      "CCap",
+      "Channel",
+      "DestValHigh",
+      "DimmType",
+      "IName",
+      "Idx",
+      "Nio",
+      "Percent",
+      "SourceValHigh",
+      "SubType",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "I"
+    ],
+    "sources": 1
+  },
+  "LoxAIRAsensor": {
+    "attrs": [
+      "Analog",
+      "DestValHigh",
+      "EnoceanSubType",
+      "IName",
+      "Idx",
+      "MaxVal",
+      "MinChange",
+      "MinTime",
+      "MinVal",
+      "Nio",
+      "SourceValHigh",
+      "Type",
+      "V",
+      "ValOT",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AQ",
+      "Q"
+    ],
+    "sources": 1
+  },
+  "LoxAIRDevice": {
+    "attrs": [
+      "AirType",
+      "Battery",
+      "DC",
+      "HP",
+      "Hw",
+      "IP",
+      "Installation",
+      "PG",
+      "PWMFrequency",
+      "SC",
+      "SubType",
+      "SwitchBoard",
+      "SwitchBoardPos",
+      "SwitchBoardRow",
+      "Type",
+      "UseDimmer",
+      "UseRGBDimmer",
+      "V",
+      "WF",
+      "WW"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "LoxAIRsensor": {
+    "attrs": [
+      "EnoceanSubType",
+      "IName",
+      "Idx",
+      "MinTime",
+      "Nio",
+      "Type",
+      "V",
+      "ValOT",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q",
+      "Qe"
+    ],
+    "sources": 1
+  },
+  "LoxCaption": {
+    "attrs": [
+      "CaptionType",
+      "IntId",
+      "SubType",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "LoxDIMM": {
+    "attrs": [
+      "BaseID",
+      "CycleUserProt",
+      "ExtensionBlinkNum",
+      "HwVersion",
+      "Installation",
+      "IntAddr",
+      "Pause",
+      "RxTimeout",
+      "Serial",
+      "SwitchBoard",
+      "SwitchBoardPos",
+      "SwitchBoardRow",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "LoxDali": {
+    "attrs": [
+      "BaseID",
+      "CycleUserProt",
+      "ExtensionBlinkNum",
+      "HwVersion",
+      "Installation",
+      "IntAddr",
+      "Pause",
+      "RetransCycl",
+      "RxTimeout",
+      "Serial",
+      "Supply",
+      "SwitchBoard",
+      "SwitchBoardPos",
+      "SwitchBoardRow",
+      "Type",
+      "UseCase",
+      "V",
+      "WF",
+      "gid",
+      "type"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "LoxDeviceCaption": {
+    "attrs": [
+      "Poll",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "LoxDeviceCaption2": {
+    "attrs": [
+      "Poll",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "LoxDigin": {
+    "attrs": [
+      "BaseID",
+      "CycleUserProt",
+      "ExtensionBlinkNum",
+      "Installation",
+      "IntAddr",
+      "Pause",
+      "RxTimeout",
+      "Serial",
+      "SwitchBoard",
+      "SwitchBoardPos",
+      "SwitchBoardRow",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "LoxLIVE": {
+    "attrs": [
+      "BaseID",
+      "CycleUserProt",
+      "ExP",
+      "ExP2",
+      "ExtAddr",
+      "HoN",
+      "HwVersion",
+      "Installation",
+      "IntAddr",
+      "IntAddr6",
+      "Miniserver",
+      "Pause",
+      "RefAS",
+      "RxTimeout",
+      "Serial",
+      "SwitchBoard",
+      "SwitchBoardPos",
+      "SwitchBoardRow",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "LoxREL": {
+    "attrs": [
+      "BaseID",
+      "CycleUserProt",
+      "ExtensionBlinkNum",
+      "HwVersion",
+      "Installation",
+      "IntAddr",
+      "Pause",
+      "RxTimeout",
+      "Serial",
+      "SwitchBoard",
+      "SwitchBoardPos",
+      "SwitchBoardRow",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "LoxTree": {
+    "attrs": [
+      "BaseID",
+      "CycleUserProt",
+      "DynS",
+      "ExtensionBlinkNum",
+      "HwVersion",
+      "IDev",
+      "Installation",
+      "IntAddr",
+      "Pause",
+      "RxTimeout",
+      "Serial",
+      "SwitchBoard",
+      "SwitchBoardPos",
+      "SwitchBoardRow",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "MTablet": {
+    "attrs": [
+      "ALink",
+      "AmE",
+      "AmR",
+      "ApPwH",
+      "CfgV",
+      "Iod",
+      "Not",
+      "Scs",
+      "Type",
+      "V",
+      "WF",
+      "dId",
+      "dM",
+      "dOs",
+      "user"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "Mailer": {
+    "attrs": [
+      "Cloud",
+      "EnableSys",
+      "Msg",
+      "SmtpReceiver",
+      "SmtpSubject",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "Memory": {
+    "attrs": [
+      "Nio",
+      "Tp",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AQ",
+      "Input",
+      "Q"
+    ],
+    "sources": 1
+  },
+  "MemoryCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "MessageCenter": {
+    "attrs": [
+      "SpStates",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "MeterAbsBi": {
+    "attrs": [
+      "IName",
+      "LtE",
+      "NOEFM",
+      "Nio",
+      "PwrN",
+      "Rec",
+      "StatsType",
+      "Type",
+      "Un1",
+      "Un2",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Mr1",
+      "Mr2",
+      "Mro1",
+      "Mro2",
+      "OMr1",
+      "OMr2",
+      "OPf",
+      "ORd1",
+      "ORd2",
+      "ORld1",
+      "ORld2",
+      "ORlm1",
+      "ORlm2",
+      "ORlw1",
+      "ORlw2",
+      "ORly1",
+      "ORly2",
+      "ORm1",
+      "ORm2",
+      "ORw1",
+      "ORw2",
+      "ORy1",
+      "ORy2",
+      "OutputAPI",
+      "Pf",
+      "R"
+    ],
+    "sources": 1
+  },
+  "MeterAbsSt": {
+    "attrs": [
+      "LtE",
+      "MaxLvl",
+      "Nio",
+      "PwrN",
+      "Rec",
+      "StatsType",
+      "Type",
+      "Un1",
+      "Un2",
+      "UnSt",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Mr1",
+      "Mr2",
+      "Mro1",
+      "Mro2",
+      "OMr1",
+      "OMr2",
+      "OPf",
+      "ORd1",
+      "ORd2",
+      "ORld1",
+      "ORld2",
+      "ORlm1",
+      "ORlm2",
+      "ORlw1",
+      "ORly1",
+      "ORly2",
+      "ORm1",
+      "ORm2",
+      "ORw1",
+      "ORw2",
+      "ORwl2",
+      "ORy1",
+      "ORy2",
+      "OSlvl",
+      "OutputAPI",
+      "Pf",
+      "R",
+      "Slvl"
+    ],
+    "sources": 1
+  },
+  "MeterAbsUni": {
+    "attrs": [
+      "LtE",
+      "Nio",
+      "PwrN",
+      "Rec",
+      "StatsType",
+      "Type",
+      "Un1",
+      "Un2",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Mr",
+      "Mro",
+      "OMr",
+      "OPf",
+      "ORd",
+      "ORld",
+      "ORlm",
+      "ORlw",
+      "ORly",
+      "ORm",
+      "ORw",
+      "ORy",
+      "OutputAPI",
+      "Pf",
+      "R"
+    ],
+    "sources": 1
+  },
+  "Minute": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "Mode": {
+    "attrs": [
+      "Mode",
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "I",
+      "Q"
+    ],
+    "sources": 1
+  },
+  "ModeCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "Month": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "Morningtwilight": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "MultiClick": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AQ",
+      "InputTrigger",
+      "Max",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Remanence",
+      "Reset",
+      "Time",
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "sources": 1
+  },
+  "MusicExt": {
+    "attrs": [
+      "BlN",
+      "ExtType",
+      "Sn",
+      "SubType",
+      "SwP",
+      "SwR",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "MusicPlayer": {
+    "attrs": [
+      "APL",
+      "BZM",
+      "Desc",
+      "HPF",
+      "LtE",
+      "Nio",
+      "PGrP",
+      "PID",
+      "PR",
+      "SPC",
+      "SpCfg",
+      "SpStates",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Alarm",
+      "AlarmVol",
+      "Bell",
+      "BellVol",
+      "BuzzVol",
+      "Buzzer",
+      "BuzzerFav",
+      "Cs",
+      "DblClk",
+      "DefVol",
+      "Disable",
+      "DisableMv",
+      "EnBT",
+      "Fav",
+      "FireAlarm",
+      "HouseOff",
+      "IgnoreROff",
+      "LineIn",
+      "MaxVol",
+      "Move",
+      "Next",
+      "OutActive",
+      "OutAudio",
+      "OutAudioL",
+      "OutAudioR",
+      "OutAudioSub",
+      "OutBluetooth",
+      "OutVolDownExternal",
+      "OutVolUpExternal",
+      "OutVolume",
+      "OutZoneFav",
+      "OutputAPI",
+      "Pause",
+      "Play",
+      "Prev",
+      "Reset",
+      "RoomOff",
+      "RtD",
+      "Step",
+      "T5",
+      "TTS",
+      "TTSVol",
+      "Tg",
+      "VolDown",
+      "VolUp",
+      "Volume",
+      "volFading"
+    ],
+    "sources": 1
+  },
+  "NFCIDCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "NetworkDevice": {
+    "attrs": [
+      "APWD",
+      "AUrl",
+      "Addr",
+      "EAU",
+      "IAU",
+      "MAC",
+      "NDOC",
+      "OnT",
+      "SubType",
+      "Type",
+      "V",
+      "VUrl",
+      "WF",
+      "frE",
+      "frI",
+      "nBImg",
+      "reE",
+      "reI",
+      "tn"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "NfcCodeTouch": {
+    "attrs": [
+      "AP",
+      "HSize",
+      "LtE",
+      "Nio",
+      "OStr",
+      "Ref",
+      "SpCdUuid",
+      "SpStates",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Au",
+      "Be",
+      "BeSel",
+      "Bfb",
+      "Bg",
+      "Disable",
+      "ExA",
+      "ExARem",
+      "La",
+      "Lb",
+      "Lbr",
+      "Lg",
+      "Lon",
+      "Lr",
+      "Lw",
+      "OutputAPI",
+      "PUDel",
+      "PulseTime",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Qa",
+      "Qd",
+      "Qn",
+      "TQ",
+      "TQU",
+      "TQU2",
+      "TQU3",
+      "TQo",
+      "TQt"
+    ],
+    "sources": 1
+  },
+  "NightTime": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "Not": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "I",
+      "Q"
+    ],
+    "sources": 1
+  },
+  "Notification": {
+    "attrs": [
+      "Entries",
+      "Sys",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "OffDelay": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "InputTrigger",
+      "Q",
+      "Remanence",
+      "Reset",
+      "Time"
+    ],
+    "sources": 1
+  },
+  "Online": {
+    "attrs": [
+      "EnoceanSubType",
+      "IName",
+      "Idx",
+      "MinTime",
+      "Nio",
+      "NoMsg",
+      "Type",
+      "V",
+      "ValOT",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "OutputCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "OutputRef": {
+    "attrs": [
+      "Analog",
+      "LinkRefType",
+      "Nio",
+      "Ref",
+      "RefL",
+      "Text",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AI",
+      "AQ"
+    ],
+    "sources": 1
+  },
+  "OutputRefLM": {
+    "attrs": [
+      "Nio",
+      "Ref",
+      "RefL",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AI",
+      "AQ"
+    ],
+    "sources": 1
+  },
+  "OvertempShutdown": {
+    "attrs": [
+      "IName",
+      "Idx",
+      "MinTime",
+      "Nio",
+      "Type",
+      "V",
+      "ValOT",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "PButtonT": {
+    "attrs": [
+      "LtE",
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "InputDisable",
+      "InputTrigger",
+      "OutputAPI",
+      "Q",
+      "Remanence",
+      "Reset",
+      "Time"
+    ],
+    "sources": 1
+  },
+  "Page": {
+    "attrs": [
+      "LtE",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "Permission": {
+    "attrs": [
+      "PT",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "Place": {
+    "attrs": [
+      "First",
+      "Icon",
+      "PGroup",
+      "PType",
+      "RGR",
+      "Rating",
+      "Sqm",
+      "Type",
+      "UseFav",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "PlaceCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF",
+      "u"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "Plugin": {
+    "attrs": [
+      "Addr",
+      "Desc",
+      "MAC",
+      "NDOC",
+      "Type",
+      "V",
+      "WF",
+      "aU",
+      "gid",
+      "oU"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "PresenceDetector": {
+    "attrs": [
+      "DEVS",
+      "LtE",
+      "Nio",
+      "SpStates",
+      "TRK_MAX",
+      "TRK_NE",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "ControlInput",
+      "DeviceActivate",
+      "DeviceExtend",
+      "DeviceTrigger",
+      "InputActivate",
+      "InputExtend",
+      "InputReset",
+      "InputTrigger",
+      "OutputAPI",
+      "OutputActive",
+      "OutputDevActiveTime",
+      "OutputDevOnTime",
+      "OutputOff",
+      "OutputOn",
+      "OutputOnTime",
+      "OutputPresence",
+      "OutputWarn",
+      "ParamTOn",
+      "ParamTWarn"
+    ],
+    "sources": 1
+  },
+  "Program": {
+    "attrs": [
+      "Ref",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "PuDe": {
+    "attrs": [
+      "DevOs",
+      "DevT",
+      "PCfg",
+      "Type",
+      "Usr",
+      "V",
+      "WF",
+      "pTkn"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "PulseAt": {
+    "attrs": [
+      "Nio",
+      "Sec",
+      "SpStates",
+      "Typ",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "InputDisable",
+      "OutputAPI",
+      "Q",
+      "Remanence",
+      "Time"
+    ],
+    "sources": 1
+  },
+  "PushButton": {
+    "attrs": [
+      "LtE",
+      "NTXT",
+      "Nio",
+      "SpStates",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "InputDisable",
+      "InputTrigger",
+      "On",
+      "OutputAPI",
+      "Q",
+      "Qoff",
+      "Qon",
+      "Remanence",
+      "Reset"
+    ],
+    "sources": 1
+  },
+  "Radio": {
+    "attrs": [
+      "LtE",
+      "Nio",
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AQ",
+      "InputDisable",
+      "InputSel",
+      "InputTrigger 1",
+      "InputTrigger 2",
+      "InputTrigger 3",
+      "InputTrigger 4",
+      "InputTrigger 5",
+      "InputTrigger 6",
+      "InputTrigger 7",
+      "InputTrigger 8",
+      "InputTriggerM",
+      "InputTriggerP",
+      "Max",
+      "Mode",
+      "OutputAPI",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8",
+      "Remanence",
+      "Reset"
+    ],
+    "sources": 1
+  },
+  "RemoteControls": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "RightGroup": {
+    "attrs": [
+      "GT",
+      "MG",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "RoofWindow": {
+    "attrs": [
+      "LtE",
+      "Nio",
+      "SpStates",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Block",
+      "Close",
+      "CloseOut",
+      "CurrentPos",
+      "Direction",
+      "DurationClose",
+      "DurationOpen",
+      "FullClose",
+      "FullOpen",
+      "IsClosed",
+      "IsOpen",
+      "MinMove",
+      "MoveToPos",
+      "Open",
+      "OpenOut",
+      "OutputAPI",
+      "Position",
+      "Protection",
+      "ProtectionOut",
+      "Reset",
+      "So",
+      "SoPos",
+      "TargetPos",
+      "Toggle"
+    ],
+    "sources": 1
+  },
+  "Second": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "SecondsBoot": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "ShadeRoof": {
+    "attrs": [
+      "LtE",
+      "Nio",
+      "SpStates",
+      "Sun",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AutoDisable",
+      "AutoEnable",
+      "AutoEndState",
+      "AutoMode",
+      "AutoOffset1",
+      "AutoOffset2",
+      "AutoReacivate",
+      "AutoState",
+      "Dir",
+      "DirTol1",
+      "DirTol2",
+      "Disable",
+      "FullDown",
+      "FullUp",
+      "InputTrigger",
+      "InputTriggerDown",
+      "InputTriggerUp",
+      "ManualPosition",
+      "OutputAPI",
+      "OutputDown",
+      "OutputLock",
+      "OutputPos",
+      "OutputSafety",
+      "OutputUp",
+      "Protection",
+      "SO",
+      "Shade",
+      "Shadepos",
+      "Stop",
+      "T5",
+      "TDoubleClick",
+      "TMinMove",
+      "TMinPulse",
+      "Tilt",
+      "TimeBlock",
+      "TimeFullDown",
+      "TimeFullUp",
+      "Window"
+    ],
+    "sources": 1
+  },
+  "SmokeAlarm": {
+    "attrs": [
+      "CentralOut",
+      "Entries",
+      "LtE",
+      "Nio",
+      "Objects",
+      "ST",
+      "SpStates",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AlarmDelay",
+      "Autoconfirm",
+      "Confirm",
+      "InputAirAnalog",
+      "InputAirDigitalS",
+      "InputAirDigitalW",
+      "InputAlarm",
+      "InputAlarmS",
+      "InputAlarmW",
+      "InputTemp",
+      "MaxDuration",
+      "MaxTemp",
+      "Mute",
+      "OutActive",
+      "OutAlarm1",
+      "OutAlarm2",
+      "OutAlarmTest",
+      "OutHorn",
+      "OutHornSpd",
+      "OutNumAlarms",
+      "OutSilent",
+      "OutText",
+      "OutTime",
+      "OutputAPI",
+      "Remanence",
+      "Reset",
+      "Servicemode"
+    ],
+    "sources": 1
+  },
+  "StartPulse": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "State": {
+    "attrs": [
+      "LtE",
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AQ",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "OutputAPI",
+      "TQ"
+    ],
+    "sources": 1
+  },
+  "SunAltitude": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "SunAzimuth": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "Sunrise": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "Sunset": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "SwitchingTimer": {
+    "attrs": [
+      "FIX",
+      "M",
+      "Modes",
+      "N",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "SysTemp": {
+    "attrs": [
+      "Analog",
+      "DestValHigh",
+      "IName",
+      "Idx",
+      "MaxVal",
+      "MinChange",
+      "MinTime",
+      "MinVal",
+      "Nio",
+      "SourceValHigh",
+      "Type",
+      "V",
+      "ValOT",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AQ",
+      "Q"
+    ],
+    "sources": 1
+  },
+  "SysVar": {
+    "attrs": [
+      "DestValHigh",
+      "EU",
+      "Fch",
+      "IName",
+      "MaxVal",
+      "MinVal",
+      "Nio",
+      "OM",
+      "SourceValHigh",
+      "SpStates",
+      "SubType",
+      "Type",
+      "V",
+      "WF",
+      "source"
+    ],
+    "kb": null,
+    "ports": [
+      "AI",
+      "AQ",
+      "Q"
+    ],
+    "sources": 1
+  },
+  "Tablet": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "API",
+      "DBr",
+      "Dnd",
+      "Ds",
+      "Hs",
+      "Lm",
+      "OBat",
+      "OCac",
+      "ODBr",
+      "OUi",
+      "P",
+      "SBr"
+    ],
+    "sources": 1
+  },
+  "TaskCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF",
+      "gT",
+      "pT"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "Time": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "TimeCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "Tracker": {
+    "attrs": [
+      "Entries",
+      "Rem",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "TreeAactor": {
+    "attrs": [
+      "CCap",
+      "Channel",
+      "DestValHigh",
+      "DimmType",
+      "Dimmer",
+      "Gamma",
+      "IName",
+      "Idx",
+      "Nio",
+      "Percent",
+      "Slewrate",
+      "SourceValHigh",
+      "SubType",
+      "TWMAX",
+      "TWMIN",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "I"
+    ],
+    "sources": 1
+  },
+  "TreeActor": {
+    "attrs": [
+      "IName",
+      "Idx",
+      "Nio",
+      "SubType",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "I"
+    ],
+    "sources": 1
+  },
+  "TreeAsensor": {
+    "attrs": [
+      "Analog",
+      "DestValHigh",
+      "EnoceanSubType",
+      "IName",
+      "Idx",
+      "MaxVal",
+      "MinChange",
+      "MinTime",
+      "MinVal",
+      "Nio",
+      "SourceValHigh",
+      "Type",
+      "V",
+      "ValOT",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AQ",
+      "Q"
+    ],
+    "sources": 1
+  },
+  "TreeDevice": {
+    "attrs": [
+      "AC",
+      "BlinkPos",
+      "HwVersion",
+      "Installation",
+      "LS",
+      "MA",
+      "OnTime",
+      "OnTimeLim",
+      "OnTimeM",
+      "PG",
+      "Rgb",
+      "SendC",
+      "SendCB",
+      "Serial",
+      "SubType",
+      "SwitchBoard",
+      "SwitchBoardPos",
+      "SwitchBoardRow",
+      "TOr",
+      "TrA",
+      "TrPres",
+      "TreeType",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "TreeSensor": {
+    "attrs": [
+      "Desc",
+      "EnoceanSubType",
+      "IName",
+      "Idx",
+      "MaxTime",
+      "MinTime",
+      "Nio",
+      "Type",
+      "V",
+      "ValOT",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q",
+      "Qe"
+    ],
+    "sources": 1
+  },
+  "User": {
+    "attrs": [
+      "AppGroup",
+      "CodeArr",
+      "Desc",
+      "EAIdArr",
+      "Ema",
+      "FiN",
+      "IDS",
+      "LaN",
+      "LastEdit",
+      "Main",
+      "NFCArr",
+      "NFCNArr",
+      "OcId",
+      "Phn",
+      "RpCt",
+      "RpCtN",
+      "Type",
+      "UsCf0",
+      "UsCf1",
+      "UsCf2",
+      "UsCf3",
+      "UsCf4",
+      "UsCo",
+      "UsDb",
+      "UsDp",
+      "UsId",
+      "UsPn",
+      "UsR",
+      "UsRnA",
+      "UsTt",
+      "V",
+      "WF",
+      "iBtnArr"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "UserCaption": {
+    "attrs": [
+      "Type",
+      "UsCf0",
+      "UsCf1",
+      "UsCf2",
+      "UsCf3",
+      "UsCf4",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "UserGroup": {
+    "attrs": [
+      "LEd",
+      "Rights",
+      "TMR",
+      "Type",
+      "UgType",
+      "User",
+      "UserGroups",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "UserGroupCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "VirtualInCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "VirtualOutCaption": {
+    "attrs": [
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "VoltageIn": {
+    "attrs": [
+      "Analog",
+      "DestValHigh",
+      "IName",
+      "Idx",
+      "MaxVal",
+      "MinChange",
+      "MinTime",
+      "Nio",
+      "SourceValHigh",
+      "Type",
+      "V",
+      "ValOT",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AQ",
+      "Q"
+    ],
+    "sources": 1
+  },
+  "WeatherCaption": {
+    "attrs": [
+      "CaptionType",
+      "SubType",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "WeatherData": {
+    "attrs": [
+      "HzdType",
+      "IName",
+      "Nio",
+      "SLs",
+      "SLw",
+      "Type",
+      "V",
+      "WF",
+      "WType"
+    ],
+    "kb": null,
+    "ports": [
+      "AQ"
+    ],
+    "sources": 1
+  },
+  "WeatherServer": {
+    "attrs": [
+      "Address",
+      "EnableSys",
+      "SType",
+      "SpStates",
+      "Type",
+      "V",
+      "VisuUUID",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [],
+    "sources": 1
+  },
+  "Week": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  },
+  "WindowsMonitor": {
+    "attrs": [
+      "Nio",
+      "SpStates",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "AQc",
+      "AQl",
+      "AQo",
+      "AQof",
+      "AQt",
+      "AQu",
+      "HI1",
+      "HI2",
+      "HI3",
+      "OutputAPI",
+      "Remanence",
+      "TQ",
+      "TQo",
+      "W",
+      "Wh",
+      "Wl",
+      "Wt"
+    ],
+    "sources": 1
+  },
+  "Year": {
+    "attrs": [
+      "Nio",
+      "Type",
+      "V",
+      "WF"
+    ],
+    "kb": null,
+    "ports": [
+      "Q"
+    ],
+    "sources": 1
+  }
+}

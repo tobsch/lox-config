@@ -51,6 +51,7 @@ python3 tools/loxcheck.py <config> --baseline baseline.json
 | [`tools/loxstat.py`](tools/loxstat.py) | Inventory: objects, types, rooms, categories, ports |
 | [`tools/loxedit.py`](tools/loxedit.py) | Surgical attribute edits with backup and verification |
 | [`tools/loxnorm.py`](tools/loxnorm.py) | Losslessly normalise into valid XML, unlocking the XML toolchain for analysis |
+| [`tools/loxtypes.py`](tools/loxtypes.py) | Build the block type index from real configs — mergeable, so others can contribute |
 
 ## Documentation
 
@@ -58,6 +59,7 @@ python3 tools/loxcheck.py <config> --baseline baseline.json
 |---|---|
 | [docs/format.md](docs/format.md) | The data model — objects, ports, wiring, references |
 | [docs/blocks.md](docs/blocks.md) | Function blocks: mapping KB names to config names, and how to work one out |
+| [docs/types.md](docs/types.md) | **Index of 168 block types and their 547 ports** — the thing that exists nowhere else |
 | [docs/validation.md](docs/validation.md) | Why not an XSD, and what to check instead |
 | [docs/editing.md](docs/editing.md) | What's safe, what isn't, and the workflow around it |
 | [docs/workflow.md](docs/workflow.md) | Working together with `lox` |
@@ -67,6 +69,14 @@ python3 tools/loxcheck.py <config> --baseline baseline.json
 
 [`examples/minimal.Loxone`](examples/minimal.Loxone) is a **synthetic** miniature config
 for testing the tools — handwritten, not derived from any real installation.
+
+## What this repo does not do
+
+It does **not** mirror Loxone's Knowledge Base. That content is Loxone's, a copy would go
+stale, and the volume would drown the useful parts. What was missing is the *index* — the
+correspondence between the names Loxone publishes and the names in the file. That is
+derived from the file format, and it lives in [docs/types.md](docs/types.md) and
+[docs/blocks.md](docs/blocks.md), linking out to the KB where a mapping has been verified.
 
 ## Scope
 
