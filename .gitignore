@@ -1,0 +1,7 @@
+# Niemals echte Konfigurationen einchecken
+*.Loxone
+!examples/*.Loxone
+*.zip
+baseline.json
+__pycache__/
+.venv/
