@@ -54,6 +54,7 @@ python3 tools/loxcheck.py <config> --baseline baseline.json
 | [`tools/loxtypes.py`](tools/loxtypes.py) | Build the block type index from real configs — mergeable, so others can contribute |
 | [`tools/loxverify.py`](tools/loxverify.py) | Structurally refute a proposed mapping via documented I/O counts |
 | [`tools/loxblockdoc.py`](tools/loxblockdoc.py) | Render the mapped-block reference from the data |
+| [`tools/loxdiff.py`](tools/loxdiff.py) | Diff two configs — what a block adds, which counters move, how UUIDs are minted |
 
 ## Documentation
 
@@ -67,6 +68,7 @@ python3 tools/loxcheck.py <config> --baseline baseline.json
 | [docs/validation.md](docs/validation.md) | Why not an XSD, and what to check instead |
 | [docs/editing.md](docs/editing.md) | What's safe, what isn't, and the workflow around it |
 | [docs/workflow.md](docs/workflow.md) | Working together with `lox` |
+| [docs/experiments.md](docs/experiments.md) | **Ground truth**: insert a block in Loxone Config, diff, and read the answer off |
 | [AGENTS.md](AGENTS.md) | Context for AI agents |
 
 ## Example
