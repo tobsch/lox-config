@@ -34,17 +34,56 @@ Controller*, `AutoJalousie` → *Automatic Shading*: semantically obvious, lexic
 apart. Fuzzy matching just produces confident-looking mistakes, so the tool prints those
 as candidates and refuses to write them.
 
-### Tier 2 — evidence from ports (semi-automatic, strong)
+### Tier 2 — evidence from ports: **tried, does not work**
 
-The reliable signal is the **ports**. A KB page lists inputs, outputs and parameters with
-their abbreviations; the config gives the observed `K=` values. Comparing counts and
-looking for shared abbreviations turns a guess into evidence.
+The plausible idea: a KB page lists abbreviations, the config gives observed `K=` values,
+so shared names should identify a block. All 87 KB pages were harvested for this
+(`data/kb-blocks.json`, 1135 abbreviations). It fails, and the measurement says why.
 
-Worked example below: for the lighting controller, `On`, `Alarm` and `RtD` appear on both
-sides verbatim — three independent confirmations that the mapping is right.
+Take the one pair whose answer is known — `LightController2` ↔ *Lighting Controller*:
 
-This needs one KB page fetch per block, so it is a one-off crawl rather than something
-that runs on every config.
+| | |
+|---|---:|
+| KB abbreviation families | 39 |
+| config port families | 42 |
+| **shared** | **3** (`alarm`, `on`, `rtd`) |
+
+Three out of 42 is the **ceiling of available evidence for a correct pair**. Meanwhile
+wrong pairs share generic tokens — `ai`, `aq`, `i`, `q`, `on`, `off` — that appear on
+dozens of blocks. The signal sits below the noise.
+
+Two rounds of fixing the scoring did not help, and the failure mode is instructive:
+
+- Raw overlap ranked `Code16` → *Sequence Controller* first, on `ai1`…`ai16`.
+- Weighting rare abbreviations higher (inverse document frequency) just promoted
+  different nonsense, because expanding a range like `AI1-16` mints sixteen
+  individually rare tokens.
+- Collapsing numbered families fixed that and produced `OutputRef`, `SysVar`, `DayTimer`
+  → *Sequence Controller*, all on `ai`/`aq`.
+
+At no point did the known-correct pair surface. [`tools/loxmatch.py`](../tools/loxmatch.py)
+is kept as a documented negative result — it reports candidates and deliberately cannot
+write anything.
+
+**The lesson generalises:** the two name spaces are genuinely different vocabularies, not
+transformations of one another. Statistical matching over them produces confident
+nonsense.
+
+### Tier 2b — what to use instead
+
+The harvested KB data is still the point. With `data/kb-blocks.json` local, a block can be
+identified by putting the two descriptions side by side — the semantic step a person (or a
+language model) does easily and a string metric cannot:
+
+```bash
+python3 -c "import json;d=json.load(open('data/kb-blocks.json'));\
+print([b for b in d if b['name']=='Lighting Controller'])"
+python3 tools/loxstat.py <config> --types | grep -i light
+```
+
+`LightController2` ↔ *Lighting Controller* is obvious to a reader in a second. Automating
+that step means asking a model, then **verifying** its answer against the port overlap —
+using the evidence as a check, never as the search.
 
 ### Tier 3 — reading (manual)
 

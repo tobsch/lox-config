@@ -1,0 +1,2077 @@
+[
+  {
+    "name": "2 Position Controller",
+    "url": "https://www.loxone.com/enen/kb/2-position-controller/",
+    "fetched": true,
+    "inputs": [
+      "PV",
+      "Off"
+    ],
+    "outputs": [
+      "O"
+    ],
+    "parameters": [
+      "SP",
+      "Hys",
+      "Inv"
+    ]
+  },
+  {
+    "name": "3 Position Controller",
+    "url": "https://www.loxone.com/enen/kb/3-position-controller/",
+    "fetched": true,
+    "inputs": [
+      "PV",
+      "Off"
+    ],
+    "outputs": [
+      "O1",
+      "O2"
+    ],
+    "parameters": [
+      "SP1",
+      "SP2"
+    ]
+  },
+  {
+    "name": "AAL Smart Alarm",
+    "url": "https://www.loxone.com/enen/kb/aal-smart-alarm/",
+    "fetched": true,
+    "inputs": [
+      "A",
+      "Mvt",
+      "Mvc",
+      "Mvb",
+      "Ca",
+      "Off",
+      "Dis"
+    ],
+    "outputs": [
+      "A1-2",
+      "Ca",
+      "Ta",
+      "API"
+    ],
+    "parameters": [
+      "Tt",
+      "Tc",
+      "Tb",
+      "D"
+    ]
+  },
+  {
+    "name": "AC Central Controller",
+    "url": "https://www.loxone.com/enen/kb/ac-central-controller/",
+    "fetched": true,
+    "inputs": [
+      "ϑo",
+      "Off",
+      "Ec",
+      "Eh"
+    ],
+    "outputs": [
+      "H",
+      "C",
+      "API"
+    ],
+    "parameters": [
+      "Mode",
+      "ϑLimH",
+      "ϑLimC",
+      "Otm"
+    ]
+  },
+  {
+    "name": "AC Unit Controller",
+    "url": "https://www.loxone.com/enen/kb/ac-control/",
+    "fetched": true,
+    "inputs": [
+      "Tg",
+      "On",
+      "Off",
+      "ϑt",
+      "ϑc",
+      "Mode",
+      "Fan",
+      "ADir",
+      "Rtd",
+      "Dwc",
+      "Pt",
+      "Ls",
+      "Sm"
+    ],
+    "outputs": [
+      "Status",
+      "Mode",
+      "Fan",
+      "Adir",
+      "ϑt",
+      "ϑc",
+      "API"
+    ],
+    "parameters": [
+      "Ptd",
+      "Hys",
+      "O",
+      "minT",
+      "maxT"
+    ]
+  },
+  {
+    "name": "Add (2-way)",
+    "url": "https://www.loxone.com/enen/kb/add-2-way/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [
+      "O"
+    ],
+    "parameters": [
+      "V1-2"
+    ],
+    "note": "Page has only Outputs and Parameters tables; no Inputs table (the addends V1-2 are listed as parameters)."
+  },
+  {
+    "name": "Add (4-way)",
+    "url": "https://www.loxone.com/enen/kb/add-4-way/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [
+      "O"
+    ],
+    "parameters": [
+      "V1-4"
+    ],
+    "note": "Page has only Outputs and Parameters tables; no Inputs table (the addends V1-4 are listed as parameters)."
+  },
+  {
+    "name": "Alarm Chain",
+    "url": "https://www.loxone.com/enen/kb/alarm-chain/",
+    "fetched": true,
+    "inputs": [
+      "A",
+      "Au",
+      "AEs",
+      "T1-3",
+      "Ca",
+      "Off"
+    ],
+    "outputs": [
+      "A1-10",
+      "AEs",
+      "As",
+      "Ton",
+      "Toff",
+      "Cc",
+      "Tc"
+    ],
+    "parameters": [
+      "Rt",
+      "MaxR"
+    ]
+  },
+  {
+    "name": "Analogue Memory",
+    "url": "https://www.loxone.com/enen/kb/analogue-memory/",
+    "fetched": true,
+    "inputs": [
+      "V",
+      "Set",
+      "Off"
+    ],
+    "outputs": [
+      "V"
+    ],
+    "parameters": [
+      "Rem"
+    ]
+  },
+  {
+    "name": "Analogue Multiplexer (2-Way)",
+    "url": "https://www.loxone.com/enen/kb/analogue-multiplexer-2-way/",
+    "fetched": true,
+    "inputs": [
+      "V1",
+      "V2",
+      "Off"
+    ],
+    "outputs": [
+      "V"
+    ],
+    "parameters": [
+      "Sel"
+    ]
+  },
+  {
+    "name": "Analogue Multiplexer (4-Way)",
+    "url": "https://www.loxone.com/enen/kb/analogue-multiplexer-4-way/",
+    "fetched": true,
+    "inputs": [
+      "V1-4",
+      "Off"
+    ],
+    "outputs": [
+      "V"
+    ],
+    "parameters": [
+      "Sel"
+    ]
+  },
+  {
+    "name": "Analogue Value Monitor",
+    "url": "https://www.loxone.com/enen/kb/analogue-watchdog/",
+    "fetched": true,
+    "inputs": [
+      "V",
+      "Off"
+    ],
+    "outputs": [
+      "Te"
+    ],
+    "parameters": [
+      "Rem",
+      "TU",
+      "TL"
+    ]
+  },
+  {
+    "name": "App",
+    "url": "https://www.loxone.com/enen/kb/app/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [],
+    "parameters": [],
+    "note": "Page has no Inputs/Outputs/Parameters tables — only a Properties table (URL, Icon, Symbol color) plus Basic Programming and Documents sections."
+  },
+  {
+    "name": "Audio Central",
+    "url": "https://www.loxone.com/enen/kb/audio-central/",
+    "fetched": true,
+    "inputs": [
+      "TgZ",
+      "Zon",
+      "Zoff",
+      "V+",
+      "V-",
+      "V",
+      "S+",
+      "Play",
+      "AIs",
+      "Pause",
+      "Stop",
+      "Shuffle",
+      "Repeat",
+      "Sleep",
+      "TTS",
+      "Off",
+      "Next",
+      "Prev",
+      "T5",
+      "DisPc",
+      "DisP",
+      "Alarm",
+      "FireAlarm",
+      "Bell",
+      "Buzzer",
+      "Rtd",
+      "Cs"
+    ],
+    "outputs": [
+      "API",
+      "Na"
+    ],
+    "parameters": [
+      "Tdc",
+      "Roff"
+    ],
+    "note": "The Inputs table has three continuation rows with an empty abbreviation cell (Music Server / Audioserver variants of S+ and AIs); these were skipped."
+  },
+  {
+    "name": "Audio Player",
+    "url": "https://www.loxone.com/enen/kb/audio-player/",
+    "fetched": true,
+    "inputs": [
+      "V+",
+      "V-",
+      "V",
+      "Play",
+      "Pause",
+      "P",
+      "Prev",
+      "Next",
+      "Fav",
+      "Alarm",
+      "FireAlarm",
+      "Bell",
+      "Buzzer",
+      "LineIn",
+      "Off",
+      "DisPc",
+      "DisP",
+      "T5",
+      "TTS",
+      "Rtd",
+      "Tg",
+      "Cs"
+    ],
+    "outputs": [
+      "Stereo LR",
+      "Play",
+      "Volume",
+      "2C",
+      "3C",
+      "Stereo L",
+      "Stereo R",
+      "V+",
+      "V-",
+      "Sub",
+      "BTp",
+      "API"
+    ],
+    "parameters": [
+      "Von",
+      "Vm",
+      "Vsts",
+      "Va",
+      "Vbell",
+      "Vbuzzer",
+      "Vtts",
+      "Tdc",
+      "Roff",
+      "BuzzerFav",
+      "BTp",
+      "Ft"
+    ],
+    "note": "Outputs table prints some entries as multi-word labels (e.g. \"Stereo LR\") rather than terse codes; copied as printed."
+  },
+  {
+    "name": "Audio Player Fixed Group",
+    "url": "https://www.loxone.com/enen/kb/audio-player-fixed-group/",
+    "fetched": true,
+    "inputs": [
+      "V+",
+      "V-",
+      "V",
+      "Play",
+      "Pause",
+      "P",
+      "Prev",
+      "Next",
+      "Fav",
+      "Alarm",
+      "FireAlarm",
+      "Bell",
+      "Off",
+      "DisPc",
+      "DisP",
+      "T5",
+      "TTS",
+      "LineIn",
+      "Cs"
+    ],
+    "outputs": [
+      "API"
+    ],
+    "parameters": [
+      "Tdc",
+      "Roff",
+      "BTp"
+    ]
+  },
+  {
+    "name": "Automatic Rule",
+    "url": "https://www.loxone.com/enen/kb/automatic-rule/",
+    "fetched": true,
+    "inputs": [
+      "Tg",
+      "Off",
+      "On"
+    ],
+    "outputs": [
+      "E",
+      "API"
+    ],
+    "parameters": [],
+    "note": "No parameters table with abbreviation codes; the Properties section lists descriptive settings only."
+  },
+  {
+    "name": "Automatic Shading",
+    "url": "https://www.loxone.com/enen/kb/automatic-blinds/",
+    "fetched": true,
+    "inputs": [
+      "Tg",
+      "Po",
+      "Pc",
+      "Co",
+      "Cc",
+      "So",
+      "Sps",
+      "DisSp",
+      "Spr",
+      "Wa",
+      "Dwc",
+      "Off",
+      "Pos",
+      "Slat",
+      "T5",
+      "DisPc"
+    ],
+    "outputs": [
+      "Op",
+      "Cl",
+      "Pos",
+      "Slat",
+      "Sp",
+      "Wds",
+      "Off",
+      "AQpp",
+      "TPos",
+      "API"
+    ],
+    "parameters": [
+      "Wap",
+      "Spe",
+      "Tlc",
+      "Opd",
+      "Cld",
+      "Mld",
+      "Tdc",
+      "Rd",
+      "Bldo",
+      "Bld",
+      "minTd",
+      "Dir",
+      "Dts",
+      "Dte",
+      "Sw",
+      "Sd",
+      "Spm",
+      "Spi",
+      "Spos",
+      "Spoe",
+      "Rdd"
+    ]
+  },
+  {
+    "name": "Automatic Shading Integrated",
+    "url": "https://www.loxone.com/enen/kb/automatic-blinds-integrated/",
+    "fetched": true,
+    "inputs": [
+      "Tg",
+      "Po",
+      "Pc",
+      "Co",
+      "Cc",
+      "So",
+      "Sps",
+      "DisSp",
+      "Spr",
+      "Wa",
+      "Dwc",
+      "Off",
+      "Pos",
+      "Slat",
+      "T5",
+      "DisPc"
+    ],
+    "outputs": [
+      "Pos",
+      "Slat",
+      "Im",
+      "Blk",
+      "Obs",
+      "Sp",
+      "Wds",
+      "Off",
+      "API"
+    ],
+    "parameters": [
+      "Wap",
+      "Spe",
+      "Spm",
+      "Tlc",
+      "Tdc",
+      "Dir",
+      "Dts",
+      "Dte",
+      "Spi",
+      "Spos",
+      "Spoe",
+      "Sop",
+      "Sw",
+      "Sd",
+      "Spu"
+    ]
+  },
+  {
+    "name": "BACnet",
+    "url": "https://www.loxone.com/enen/kb/bacnet/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [],
+    "parameters": [],
+    "note": "Conceptual/protocol page, not a function block: no input/output/parameter abbreviation tables, only a properties table (Port, Password, Instance number)."
+  },
+  {
+    "name": "Binary Decoder",
+    "url": "https://www.loxone.com/enen/kb/binary-decoder-2/",
+    "fetched": true,
+    "inputs": [
+      "V"
+    ],
+    "outputs": [
+      "Bit 0-31"
+    ],
+    "parameters": [],
+    "note": "No parameters table on the page."
+  },
+  {
+    "name": "Binary Encoder",
+    "url": "https://www.loxone.com/enen/kb/binary-encoder/",
+    "fetched": true,
+    "inputs": [
+      "Bit 0-31"
+    ],
+    "outputs": [
+      "V"
+    ],
+    "parameters": [],
+    "note": "No parameters table on the page."
+  },
+  {
+    "name": "Burglar Alarm",
+    "url": "https://www.loxone.com/enen/kb/burglar-alarm/",
+    "fetched": true,
+    "inputs": [
+      "P",
+      "Gb",
+      "Wc",
+      "Dc",
+      "Ot",
+      "Tg",
+      "Tgnp",
+      "A",
+      "Anp",
+      "Ad",
+      "Adnp",
+      "Off",
+      "Ca",
+      "DisPc"
+    ],
+    "outputs": [
+      "S",
+      "Sa",
+      "Aa",
+      "Va",
+      "Ia",
+      "Ea",
+      "Ra",
+      "N",
+      "At",
+      "Rtad",
+      "Ca",
+      "Ta",
+      "WDs",
+      "WDot",
+      "API"
+    ],
+    "parameters": [
+      "Rem",
+      "Ard",
+      "Sad",
+      "Aad",
+      "Vad",
+      "Iad",
+      "Ead",
+      "Rad",
+      "Eip",
+      "Spt",
+      "Atm",
+      "MaxA",
+      "Sac",
+      "Aoc"
+    ]
+  },
+  {
+    "name": "Burglar Alarm Central",
+    "url": "https://www.loxone.com/enen/kb/security-overview/",
+    "fetched": true,
+    "inputs": [
+      "Tg",
+      "Tgnp",
+      "A",
+      "Anp",
+      "Ad",
+      "Adnp",
+      "Off",
+      "Ca",
+      "DisPc"
+    ],
+    "outputs": [
+      "API",
+      "Na"
+    ],
+    "parameters": [],
+    "note": "Properties table contains no abbreviation codes (Selection / Default Value columns only)."
+  },
+  {
+    "name": "Combined Window Contact",
+    "url": "https://www.loxone.com/enen/kb/combined-window-contact/",
+    "fetched": true,
+    "inputs": [
+      "Open",
+      "Tilt",
+      "Secured"
+    ],
+    "outputs": [
+      "S"
+    ],
+    "parameters": [],
+    "note": "No Parameters table; the page has a Properties table whose entries (e.g. \"Sensor position\") have no abbreviation column."
+  },
+  {
+    "name": "Command Recognition",
+    "url": "https://www.loxone.com/enen/kb/command-recognition/",
+    "fetched": true,
+    "inputs": [
+      "T"
+    ],
+    "outputs": [
+      "Lv"
+    ],
+    "parameters": [],
+    "note": "No Parameters table; only a Properties table (Command recognition, Signed values) without abbreviations."
+  },
+  {
+    "name": "Comparator",
+    "url": "https://www.loxone.com/enen/kb/comparator/",
+    "fetched": true,
+    "inputs": [
+      "V1",
+      "V2"
+    ],
+    "outputs": [
+      "De"
+    ],
+    "parameters": [
+      "Von",
+      "Voff"
+    ]
+  },
+  {
+    "name": "Dewpoint Calculator",
+    "url": "https://www.loxone.com/enen/kb/dewpoint-calculator/",
+    "fetched": true,
+    "inputs": [
+      "ϑ",
+      "H"
+    ],
+    "outputs": [
+      "ϑd"
+    ],
+    "parameters": [
+      "O"
+    ]
+  },
+  {
+    "name": "Divide",
+    "url": "https://www.loxone.com/enen/kb/divide/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [
+      "O"
+    ],
+    "parameters": [
+      "V1",
+      "V2"
+    ],
+    "note": "Page has no Inputs table; V1 and V2 are listed under Parameters."
+  },
+  {
+    "name": "EIB Dimmer",
+    "url": "https://www.loxone.com/enen/kb/eib-dimmer/",
+    "fetched": true,
+    "inputs": [
+      "+",
+      "-",
+      "DisPc",
+      "On",
+      "Off",
+      "Set",
+      "S",
+      "Cdv"
+    ],
+    "outputs": [
+      "D",
+      "S",
+      "Cdv",
+      "API"
+    ],
+    "parameters": [
+      "Sts",
+      "Rr"
+    ]
+  },
+  {
+    "name": "EIB Shading",
+    "url": "https://www.loxone.com/enen/kb/eib-shading/",
+    "fetched": true,
+    "inputs": [
+      "Po",
+      "Pc",
+      "Pos",
+      "DisPc"
+    ],
+    "outputs": [
+      "Lo",
+      "So",
+      "Pos",
+      "API"
+    ],
+    "parameters": [
+      "Tlc"
+    ]
+  },
+  {
+    "name": "EIB push-button",
+    "url": "https://www.loxone.com/enen/kb/eib-push-button/",
+    "fetched": true,
+    "inputs": [
+      "Tg",
+      "Off",
+      "On",
+      "DisPc",
+      "S"
+    ],
+    "outputs": [
+      "O",
+      "API"
+    ],
+    "parameters": [
+      "Rem"
+    ]
+  },
+  {
+    "name": "Edge Detection",
+    "url": "https://www.loxone.com/enen/kb/edge-detection/",
+    "fetched": true,
+    "inputs": [
+      "I"
+    ],
+    "outputs": [
+      "P",
+      "On",
+      "Off"
+    ],
+    "parameters": [
+      "Pd"
+    ]
+  },
+  {
+    "name": "Emergency Alarm",
+    "url": "https://www.loxone.com/enen/kb/emergency-alarm/",
+    "fetched": true,
+    "inputs": [
+      "Tg",
+      "A",
+      "Ca",
+      "Off"
+    ],
+    "outputs": [
+      "A",
+      "Aon",
+      "Aoff",
+      "Ca",
+      "Cc",
+      "API"
+    ],
+    "parameters": [
+      "Ta",
+      "Tc"
+    ]
+  },
+  {
+    "name": "Energy Flow Monitor",
+    "url": "https://www.loxone.com/enen/kb/energy-flow-monitor/",
+    "fetched": true,
+    "inputs": [
+      "Off"
+    ],
+    "outputs": [
+      "Gpwr",
+      "Ppwr",
+      "Cpwr",
+      "Spwr",
+      "Ed",
+      "Id",
+      "Pd",
+      "Cd",
+      "Scd",
+      "Co2d",
+      "Yd",
+      "Rest",
+      "API"
+    ],
+    "parameters": [
+      "Pre",
+      "Pri",
+      "CO2"
+    ]
+  },
+  {
+    "name": "Energy Manager",
+    "url": "https://www.loxone.com/enen/kb/energy-manager-2/",
+    "fetched": true,
+    "inputs": [
+      "Gpwr",
+      "Ppwr",
+      "Spwr",
+      "Soc",
+      "Prio",
+      "Recalc",
+      "L1-12",
+      "Off"
+    ],
+    "outputs": [
+      "Next",
+      "L1-12",
+      "MinSoc",
+      "API"
+    ],
+    "parameters": [
+      "O",
+      "MinSoc",
+      "MaxSpwr"
+    ]
+  },
+  {
+    "name": "Event Database Connector",
+    "url": "https://www.loxone.com/enen/kb/event-database-connector/",
+    "fetched": true,
+    "inputs": [
+      "ETr",
+      "Uid",
+      "CI1",
+      "CI2",
+      "CI3",
+      "CI4",
+      "CI5",
+      "CI6",
+      "CI7",
+      "CI8",
+      "CI9",
+      "CI10",
+      "CI11",
+      "CI12",
+      "CI13",
+      "CI14",
+      "CI15",
+      "CI16"
+    ],
+    "outputs": [
+      "Log",
+      "API"
+    ],
+    "parameters": [
+      "Td"
+    ]
+  },
+  {
+    "name": "Fixed Value Meter",
+    "url": "https://www.loxone.com/enen/kb/fixed-value-meter/",
+    "fetched": true,
+    "inputs": [
+      "S",
+      "R"
+    ],
+    "outputs": [
+      "Pf",
+      "Mr",
+      "Rd",
+      "Rld",
+      "Rm",
+      "Rlm",
+      "Ry",
+      "Rly",
+      "API"
+    ],
+    "parameters": [
+      "Mro",
+      "Pf"
+    ]
+  },
+  {
+    "name": "HVAC Controller",
+    "url": "https://www.loxone.com/enen/kb/hvac-controller/",
+    "fetched": true,
+    "inputs": [
+      "Mode",
+      "ϑo",
+      "B",
+      "Off",
+      "Emh",
+      "Fan",
+      "H",
+      "Ec",
+      "Eh"
+    ],
+    "outputs": [
+      "W/W1",
+      "W2",
+      "Y",
+      "Y2",
+      "E",
+      "O/B",
+      "G",
+      "Hmd",
+      "API"
+    ],
+    "parameters": [
+      "minO",
+      "Sot",
+      "Fot",
+      "Tt2s",
+      "∆ϑ",
+      "mioϑc",
+      "maoϑh",
+      "ϑpmic",
+      "ϑpmih",
+      "ϑpmah",
+      "Hs",
+      "DirV",
+      "Otm"
+    ]
+  },
+  {
+    "name": "Home Connect",
+    "url": "https://www.loxone.com/enen/kb/home-connect/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [],
+    "parameters": [],
+    "note": "Conceptual/integration page — no input/output/parameter abbreviation tables. Only a 'Diagnostic Inputs' entry ('Online Status Home Connect', digital 0/1) and a 'Monitor service' property, none with abbreviation codes."
+  },
+  {
+    "name": "Intelligent Room Controller",
+    "url": "https://www.loxone.com/enen/kb/intelligent-room-controller/",
+    "fetched": true,
+    "inputs": [
+      "Mode",
+      "ϑt",
+      "ϑc",
+      "Dwc",
+      "C",
+      "E",
+      "Bp",
+      "P",
+      "Off",
+      "DisP",
+      "ϑo",
+      "CO2",
+      "H",
+      "Fan",
+      "ADir",
+      "Rtd"
+    ],
+    "outputs": [
+      "H",
+      "C",
+      "HC",
+      "H1-3",
+      "C1-3",
+      "HC1-3",
+      "Shd",
+      "HCm",
+      "Error",
+      "TxErr",
+      "ϑt",
+      "Om",
+      "Boost",
+      "Os",
+      "API"
+    ],
+    "parameters": [
+      "ϑch",
+      "ϑcc",
+      "ϑchc",
+      "ϑd",
+      "ϑeh",
+      "ϑec",
+      "ϑe",
+      "ϑsh",
+      "ϑsc",
+      "ϑfp",
+      "ϑhp",
+      "Vs",
+      "Cet",
+      "EBpet",
+      "Pet",
+      "Hs",
+      "Cs",
+      "Pwm",
+      "Ddwc",
+      "ϑExc"
+    ]
+  },
+  {
+    "name": "Intercom",
+    "url": "https://www.loxone.com/enen/kb/intercom-2/",
+    "fetched": true,
+    "inputs": [
+      "Bell",
+      "Mute",
+      "TTS",
+      "Off"
+    ],
+    "outputs": [
+      "Bell",
+      "Mute",
+      "O1",
+      "O2",
+      "O3",
+      "API"
+    ],
+    "parameters": [
+      "maxB",
+      "Bbr",
+      "Bbl",
+      "Qon"
+    ]
+  },
+  {
+    "name": "Irrigation",
+    "url": "https://www.loxone.com/enen/kb/irrigation/",
+    "fetched": true,
+    "inputs": [
+      "Act",
+      "Sel",
+      "Raf",
+      "Ra",
+      "Off"
+    ],
+    "outputs": [
+      "P",
+      "V1-8",
+      "Av",
+      "API"
+    ],
+    "parameters": [
+      "MaxR",
+      "MaxRa",
+      "Tv1-8"
+    ]
+  },
+  {
+    "name": "Lighting Controller",
+    "url": "https://www.loxone.com/enen/kb/lighting-controller/",
+    "fetched": true,
+    "inputs": [
+      "Lc1-8",
+      "M+",
+      "M-",
+      "Mood",
+      "Off",
+      "T5/1-8",
+      "DisP",
+      "Mo",
+      "On",
+      "Alarm",
+      "Buzzer",
+      "Br",
+      "DisPc",
+      "P",
+      "Rtd",
+      "MBr"
+    ],
+    "outputs": [
+      "Lc1-18",
+      "M",
+      "2C",
+      "3C",
+      "API"
+    ],
+    "parameters": [
+      "Rem",
+      "Tdc",
+      "Sts",
+      "Str",
+      "MinBr",
+      "MaxBr",
+      "Dm",
+      "Lv",
+      "Moet",
+      "Pto",
+      "Pm",
+      "Met",
+      "Ao",
+      "Afi",
+      "Fbu",
+      "Brt",
+      "Mmd",
+      "Ft",
+      "MaxAbr",
+      "MinCt",
+      "MaxCt"
+    ]
+  },
+  {
+    "name": "Load Manager",
+    "url": "https://www.loxone.com/enen/kb/load-manager/",
+    "fetched": true,
+    "inputs": [
+      "Gpwr",
+      "Gi",
+      "Tr",
+      "S1-12",
+      "Off"
+    ],
+    "outputs": [
+      "L1-12",
+      "Ap",
+      "AvgP",
+      "TsU",
+      "MaxPe",
+      "ApPeak",
+      "API"
+    ],
+    "parameters": [
+      "MaxP",
+      "Hys",
+      "MaxTp"
+    ]
+  },
+  {
+    "name": "Mail and Parcel Box",
+    "url": "https://www.loxone.com/enen/kb/mail-and-parcel-box/",
+    "fetched": true,
+    "inputs": [
+      "DisN",
+      "P",
+      "M",
+      "Cp",
+      "Cm"
+    ],
+    "outputs": [
+      "P",
+      "M",
+      "Pon",
+      "Poff",
+      "Mon",
+      "Moff",
+      "Txle",
+      "API"
+    ],
+    "parameters": [],
+    "note": "The parameters table on this page lists full-text settings (\"Number of Entries\", \"Assigned Paketsafe Air device\") rather than short abbreviation codes, so no parameter abbreviations are reported."
+  },
+  {
+    "name": "Meter",
+    "url": "https://www.loxone.com/enen/kb/meter/",
+    "fetched": true,
+    "inputs": [
+      "Pf",
+      "Mr",
+      "R"
+    ],
+    "outputs": [
+      "Pf",
+      "Mr",
+      "Rd",
+      "Rld",
+      "Rm",
+      "Rlm",
+      "Ry",
+      "Rly",
+      "API"
+    ],
+    "parameters": [
+      "Mro"
+    ]
+  },
+  {
+    "name": "Meter & Storage",
+    "url": "https://www.loxone.com/enen/kb/meter-storage/",
+    "fetched": true,
+    "inputs": [
+      "Pf",
+      "Mrd",
+      "Mrc",
+      "Slvl",
+      "R"
+    ],
+    "outputs": [
+      "Pf",
+      "Mrd",
+      "Rdd",
+      "Rldd",
+      "Rmd",
+      "Rlmd",
+      "Ryd",
+      "Rlyd",
+      "Mrc",
+      "Rdc",
+      "Rldc",
+      "Rmc",
+      "Rlmc",
+      "Ryc",
+      "Rlyc",
+      "Slvl",
+      "API"
+    ],
+    "parameters": [
+      "Mrod",
+      "Mroc"
+    ]
+  },
+  {
+    "name": "Meter Bidirectional",
+    "url": "https://www.loxone.com/enen/kb/meter-bidirectional/",
+    "fetched": true,
+    "inputs": [
+      "Pf",
+      "Mrc",
+      "Mrd",
+      "R"
+    ],
+    "outputs": [
+      "Pf",
+      "Mrc",
+      "Rdc",
+      "Rldc",
+      "Rmc",
+      "Rlmc",
+      "Ryc",
+      "Rlyc",
+      "Mrd",
+      "Rdd",
+      "Rldd",
+      "Rmd",
+      "Rlmd",
+      "Ryd",
+      "Rlyd",
+      "API"
+    ],
+    "parameters": [
+      "Mroc",
+      "Mrod"
+    ]
+  },
+  {
+    "name": "MinMax",
+    "url": "https://www.loxone.com/enen/kb/minmax/",
+    "fetched": true,
+    "inputs": [
+      "Off"
+    ],
+    "outputs": [
+      "Min",
+      "Max"
+    ],
+    "parameters": [
+      "V1-4"
+    ]
+  },
+  {
+    "name": "MinMax since Reset",
+    "url": "https://www.loxone.com/enen/kb/minmax-since-reset/",
+    "fetched": true,
+    "inputs": [
+      "V",
+      "R"
+    ],
+    "outputs": [
+      "Min",
+      "Max"
+    ],
+    "parameters": [
+      "Rem"
+    ]
+  },
+  {
+    "name": "Miniserver Shortcut",
+    "url": "https://www.loxone.com/enen/kb/miniserver-shortcut/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [],
+    "parameters": [],
+    "note": "No Inputs/Outputs/Parameters tables on this page; it only has a Properties table (no abbreviation column) plus programming examples."
+  },
+  {
+    "name": "Mixing Valve Controller",
+    "url": "https://www.loxone.com/enen/kb/mixing-valve-controller/",
+    "fetched": true,
+    "inputs": [
+      "ϑt",
+      "ϑc",
+      "Off",
+      "DisPc"
+    ],
+    "outputs": [
+      "V",
+      "O",
+      "C",
+      "Error",
+      "API"
+    ],
+    "parameters": [
+      "Td",
+      "St",
+      "Kp%",
+      "Ki%",
+      "Offm",
+      "Mode",
+      "MinP",
+      "MaxP",
+      "Inv",
+      "Vs"
+    ]
+  },
+  {
+    "name": "Modulo",
+    "url": "https://www.loxone.com/enen/kb/modulo/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [
+      "Int",
+      "Dec"
+    ],
+    "parameters": [
+      "V1-2"
+    ],
+    "note": "Page has no Inputs table; only Outputs and Parameters."
+  },
+  {
+    "name": "Multiplicator Project",
+    "url": "https://www.loxone.com/enen/kb/multiplicator-project/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [],
+    "parameters": [],
+    "note": "Conceptual page about distributing identical programming across Miniservers; no abbreviation tables."
+  },
+  {
+    "name": "Multiply",
+    "url": "https://www.loxone.com/enen/kb/multiply/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [
+      "O"
+    ],
+    "parameters": [
+      "V1-2"
+    ],
+    "note": "Page has no Inputs table; only Outputs and Parameters."
+  },
+  {
+    "name": "Network Intercommunication",
+    "url": "https://www.loxone.com/enen/kb/network-intercommunication/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [],
+    "parameters": [],
+    "note": "Conceptual/configuration page — no inputs/outputs/parameters abbreviation tables."
+  },
+  {
+    "name": "Power Supply & Backup",
+    "url": "https://www.loxone.com/enen/kb/power-supply-backup-block/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [
+      "Pt",
+      "Bm",
+      "P1-7",
+      "Soc",
+      "Ol",
+      "API"
+    ],
+    "parameters": [],
+    "note": "Only an outputs table with abbreviations; no inputs or parameter abbreviations printed."
+  },
+  {
+    "name": "Presence",
+    "url": "https://www.loxone.com/enen/kb/presence/",
+    "fetched": true,
+    "inputs": [
+      "Act",
+      "Ext",
+      "AE",
+      "Off"
+    ],
+    "outputs": [
+      "Pc",
+      "P",
+      "Pon",
+      "Poff",
+      "Pd",
+      "Warn",
+      "API"
+    ],
+    "parameters": [
+      "Pet",
+      "Tw"
+    ]
+  },
+  {
+    "name": "Pulse Generator",
+    "url": "https://www.loxone.com/enen/kb/pulse-generator/",
+    "fetched": true,
+    "inputs": [
+      "Off",
+      "Inv"
+    ],
+    "outputs": [
+      "P"
+    ],
+    "parameters": [
+      "Rem",
+      "Don",
+      "Doff"
+    ]
+  },
+  {
+    "name": "Pulse Meter",
+    "url": "https://www.loxone.com/enen/kb/pulse-meter/",
+    "fetched": true,
+    "inputs": [
+      "P",
+      "F",
+      "R"
+    ],
+    "outputs": [
+      "Pf",
+      "Mr",
+      "Rd",
+      "Rld",
+      "Rm",
+      "Rlm",
+      "Ry",
+      "Rly",
+      "API"
+    ],
+    "parameters": [
+      "Np",
+      "Mro"
+    ]
+  },
+  {
+    "name": "Pulse Meter & Storage",
+    "url": "https://www.loxone.com/enen/kb/pulse-meter-storage/",
+    "fetched": true,
+    "inputs": [
+      "Pd",
+      "Pc",
+      "Fd",
+      "Fc",
+      "Slvl",
+      "R"
+    ],
+    "outputs": [
+      "Pf",
+      "Mrd",
+      "Rdd",
+      "Rldd",
+      "Rmd",
+      "Rlmd",
+      "Ryd",
+      "Rlyd",
+      "Mrc",
+      "Rdc",
+      "Rldc",
+      "Rmc",
+      "Rlmc",
+      "Ryc",
+      "Rlyc",
+      "Slvl",
+      "API"
+    ],
+    "parameters": [
+      "Npd",
+      "Npc",
+      "Mrod",
+      "Mroc"
+    ]
+  },
+  {
+    "name": "Pulse Meter Bidirectional",
+    "url": "https://www.loxone.com/enen/kb/pulse-meter-bidirectional/",
+    "fetched": true,
+    "inputs": [
+      "Pc",
+      "Pd",
+      "Fc",
+      "Fd",
+      "R"
+    ],
+    "outputs": [
+      "Pf",
+      "Mrc",
+      "Rdc",
+      "Rldc",
+      "Rmc",
+      "Rlmc",
+      "Ryc",
+      "Rlyc",
+      "Mrd",
+      "Rdd",
+      "Rldd",
+      "Rmd",
+      "Rlmd",
+      "Ryd",
+      "Rlyd",
+      "API"
+    ],
+    "parameters": [
+      "Npc",
+      "Npd",
+      "Mroc",
+      "Mrod"
+    ]
+  },
+  {
+    "name": "Pulse by",
+    "url": "https://www.loxone.com/enen/kb/pulse-by/",
+    "fetched": true,
+    "inputs": [
+      "T"
+    ],
+    "outputs": [
+      "P"
+    ],
+    "parameters": [
+      "Pd"
+    ]
+  },
+  {
+    "name": "Push Button",
+    "url": "https://www.loxone.com/enen/kb/push-button/",
+    "fetched": true,
+    "inputs": [
+      "Tr",
+      "Off",
+      "DisPc"
+    ],
+    "outputs": [
+      "O",
+      "API"
+    ],
+    "parameters": [
+      "Rem",
+      "Don"
+    ]
+  },
+  {
+    "name": "Push Notification",
+    "url": "https://www.loxone.com/enen/kb/push-notification/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [],
+    "parameters": [],
+    "note": "Conceptual page: no Inputs/Outputs/Parameters tables, only programming example and notification display/sound sections."
+  },
+  {
+    "name": "RGB Lighting Controller",
+    "url": "https://www.loxone.com/enen/kb/rgb-scene-controller/",
+    "fetched": true,
+    "inputs": [
+      "AI",
+      "+",
+      "-",
+      "AIs",
+      "Dis",
+      "R",
+      "O"
+    ],
+    "outputs": [
+      "AQr",
+      "AQg",
+      "AQb",
+      "AQs",
+      "AQa"
+    ],
+    "parameters": [
+      "Rem"
+    ]
+  },
+  {
+    "name": "Radio Buttons (16x)",
+    "url": "https://www.loxone.com/enen/kb/radio-buttons-16x/",
+    "fetched": true,
+    "inputs": [
+      "I1-16",
+      "+",
+      "-",
+      "Sel",
+      "Off",
+      "DisPc"
+    ],
+    "outputs": [
+      "O1-16",
+      "N",
+      "API"
+    ],
+    "parameters": [
+      "Rem",
+      "Max",
+      "Sk0"
+    ]
+  },
+  {
+    "name": "Roof Window Shading",
+    "url": "https://www.loxone.com/enen/kb/skylight-blinds/",
+    "fetched": true,
+    "inputs": [
+      "Tg",
+      "Po",
+      "Pc",
+      "Co",
+      "Cc",
+      "Dwc",
+      "Wa",
+      "Off",
+      "Pos",
+      "T5",
+      "DisPc",
+      "So",
+      "Sps",
+      "DisSp",
+      "Spr"
+    ],
+    "outputs": [
+      "Op",
+      "Cl",
+      "Pos",
+      "Wds",
+      "Off",
+      "Sp",
+      "API"
+    ],
+    "parameters": [
+      "Wap",
+      "Opd",
+      "Cld",
+      "Mld",
+      "Tdc",
+      "Tlc",
+      "minTd",
+      "Spm",
+      "Spe",
+      "Dir",
+      "Dts",
+      "Dte",
+      "Pi",
+      "Spos",
+      "Spoe",
+      "Sop"
+    ]
+  },
+  {
+    "name": "SIA DC-09",
+    "url": "https://www.loxone.com/enen/kb/sia-dc-09/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [],
+    "parameters": [],
+    "note": "No Inputs/Outputs/Parameters tables; only a Properties table of configuration settings (Server address, Polling [s], Protocol, etc.) with no abbreviation codes."
+  },
+  {
+    "name": "Selection Switch +/-",
+    "url": "https://www.loxone.com/enen/kb/selection-switch-plus-minus/",
+    "fetched": true,
+    "inputs": [
+      "+",
+      "-",
+      "V",
+      "Off",
+      "DisPc"
+    ],
+    "outputs": [
+      "O",
+      "API"
+    ],
+    "parameters": [
+      "Rem",
+      "Vmin",
+      "Vmax",
+      "Sts",
+      "Rr",
+      "Vdef"
+    ]
+  },
+  {
+    "name": "Sequence Controller",
+    "url": "https://www.loxone.com/enen/kb/sequential-controller/",
+    "fetched": true,
+    "inputs": [
+      "S1-8",
+      "AI1-8",
+      "S",
+      "Off",
+      "Rem"
+    ],
+    "outputs": [
+      "AQ1-8",
+      "S",
+      "L",
+      "TQ",
+      "API"
+    ],
+    "parameters": [],
+    "note": "No Parameters table; the page has a Properties table (Configuration, Interval[ms]) instead."
+  },
+  {
+    "name": "Session Database Connector",
+    "url": "https://www.loxone.com/enen/kb/session-database-connector/",
+    "fetched": true,
+    "inputs": [
+      "SStart",
+      "SEnd",
+      "Uid",
+      "CI1",
+      "CI2",
+      "CI3",
+      "CI4",
+      "CI5",
+      "CI6",
+      "CI7",
+      "CI8",
+      "CI9",
+      "CI10",
+      "CI11",
+      "CI12",
+      "CI13",
+      "CI14",
+      "CI15",
+      "CI16"
+    ],
+    "outputs": [
+      "Log",
+      "Sa",
+      "API"
+    ],
+    "parameters": [
+      "Td"
+    ]
+  },
+  {
+    "name": "Spot Price Optimizer",
+    "url": "https://www.loxone.com/enen/kb/spot-price-optimizer/",
+    "fetched": true,
+    "inputs": [
+      "Off",
+      "Tr",
+      "+0 to +23"
+    ],
+    "outputs": [
+      "O",
+      "Cv",
+      "vHigh",
+      "High",
+      "Low",
+      "vLow",
+      "Max",
+      "Min",
+      "Avg",
+      "Nv",
+      "API"
+    ],
+    "parameters": [
+      "Demand",
+      "Period",
+      "Minimum Runtime",
+      "Max",
+      "I2",
+      "I3"
+    ],
+    "note": "Parameters table lists some full-word labels (Demand, Period, Minimum Runtime) in the Abbreviation column; reproduced as printed."
+  },
+  {
+    "name": "Status Monitor",
+    "url": "https://www.loxone.com/enen/kb/status-monitor/",
+    "fetched": true,
+    "inputs": [
+      "Stat"
+    ],
+    "outputs": [
+      "Txlc",
+      "Csr",
+      "Cs1-10",
+      "API"
+    ],
+    "parameters": [],
+    "note": "No Parameters table; page has a Properties section instead (no abbreviation codes)."
+  },
+  {
+    "name": "Subtract",
+    "url": "https://www.loxone.com/enen/kb/subtract/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [
+      "O"
+    ],
+    "parameters": [
+      "V1-2"
+    ],
+    "note": "Page has only Outputs and Parameters tables; no Inputs table."
+  },
+  {
+    "name": "Switch (On/Off)",
+    "url": "https://www.loxone.com/enen/kb/selection-switch-onoff/",
+    "fetched": true,
+    "inputs": [
+      "Son",
+      "Soff",
+      "Off",
+      "DisPc"
+    ],
+    "outputs": [
+      "O",
+      "API"
+    ],
+    "parameters": [
+      "Rem"
+    ]
+  },
+  {
+    "name": "Tablet",
+    "url": "https://www.loxone.com/enen/kb/tablet/",
+    "fetched": true,
+    "inputs": [
+      "Ds",
+      "P",
+      "Dnd"
+    ],
+    "outputs": [
+      "DBr",
+      "Cac",
+      "Blvl",
+      "Ui",
+      "API"
+    ],
+    "parameters": [
+      "DBr",
+      "SBr",
+      "Lm",
+      "Hs"
+    ]
+  },
+  {
+    "name": "Text Generator",
+    "url": "https://www.loxone.com/enen/kb/text-generator/",
+    "fetched": true,
+    "inputs": [
+      "Tr",
+      "V1-8",
+      "Uid"
+    ],
+    "outputs": [
+      "Txt",
+      "Txt1-4",
+      "API"
+    ],
+    "parameters": [
+      "Td",
+      "Tu"
+    ]
+  },
+  {
+    "name": "Touch Pure Flex Controller",
+    "url": "https://www.loxone.com/enen/kb/touch-pure-flex-controller/",
+    "fetched": true,
+    "inputs": [
+      "P",
+      "DnD",
+      "LbT",
+      "L",
+      "Br",
+      "Set",
+      "Off",
+      "Don",
+      "Bl",
+      "Txt"
+    ],
+    "outputs": [
+      "CBrB",
+      "P",
+      "L",
+      "B",
+      "Br",
+      "BrD",
+      "API"
+    ],
+    "parameters": [
+      "BrDP",
+      "BrDnP",
+      "BrLP",
+      "BrLnP",
+      "BrBP",
+      "BrBnP",
+      "BrDef",
+      "Brt"
+    ]
+  },
+  {
+    "name": "Trust",
+    "url": "https://www.loxone.com/enen/kb/trust/",
+    "fetched": true,
+    "inputs": [],
+    "outputs": [],
+    "parameters": [],
+    "note": "Conceptual page about sharing users/credentials across Miniservers; no function-block abbreviation tables."
+  },
+  {
+    "name": "Value Validator",
+    "url": "https://www.loxone.com/enen/kb/value-validator/",
+    "fetched": true,
+    "inputs": [
+      "V",
+      "En"
+    ],
+    "outputs": [
+      "V",
+      "E"
+    ],
+    "parameters": [
+      "Tmc",
+      "Min",
+      "Max",
+      "D"
+    ]
+  },
+  {
+    "name": "Virtual Status",
+    "url": "https://www.loxone.com/enen/kb/virtual-status/",
+    "fetched": true,
+    "inputs": [
+      "I"
+    ],
+    "outputs": [],
+    "parameters": [],
+    "note": "Only an Inputs table (single entry 'I') plus a Properties table; no Outputs or Parameters tables."
+  },
+  {
+    "name": "Wallbox",
+    "url": "https://www.loxone.com/enen/kb/wallbox-block/",
+    "fetched": true,
+    "inputs": [
+      "Ec",
+      "Ecp",
+      "Vc",
+      "Cp",
+      "Mr",
+      "Cac",
+      "Sm1-5",
+      "Lm1-5",
+      "Pm1-5",
+      "Pmm",
+      "Uid",
+      "Ls",
+      "Off",
+      "R"
+    ],
+    "outputs": [
+      "Ca",
+      "Vc",
+      "Cp",
+      "M",
+      "Tp",
+      "Ls",
+      "Mr",
+      "Ccc",
+      "Clc",
+      "Cd",
+      "Cw",
+      "Cm",
+      "Cy",
+      "Lcl",
+      "Cac",
+      "Cld",
+      "Clm",
+      "Cly",
+      "Cclc",
+      "Uid",
+      "Se",
+      "Ss",
+      "API"
+    ],
+    "parameters": [
+      "Muv",
+      "Cfp",
+      "Mro"
+    ]
+  },
+  {
+    "name": "Wallbox Manager",
+    "url": "https://www.loxone.com/enen/kb/wallbox-manager/",
+    "fetched": true,
+    "inputs": [
+      "Pmax",
+      "Peco",
+      "Off"
+    ],
+    "outputs": [
+      "Cp",
+      "Ap",
+      "API"
+    ],
+    "parameters": [
+      "PrEco",
+      "PrPrio",
+      "Cfp"
+    ]
+  },
+  {
+    "name": "Window",
+    "url": "https://www.loxone.com/enen/kb/skylight/",
+    "fetched": true,
+    "inputs": [
+      "Co",
+      "Cc",
+      "Tg",
+      "Pos",
+      "Po",
+      "Pc",
+      "Wp",
+      "Off",
+      "Io",
+      "Ic",
+      "CPos",
+      "So"
+    ],
+    "outputs": [
+      "Op",
+      "Cl",
+      "Pos",
+      "TPos",
+      "API"
+    ],
+    "parameters": [
+      "Opd",
+      "Cld",
+      "minTd",
+      "Mld",
+      "SoPos"
+    ]
+  },
+  {
+    "name": "Window Central",
+    "url": "https://www.loxone.com/enen/kb/window-central/",
+    "fetched": true,
+    "inputs": [
+      "Co",
+      "Cc",
+      "Tg",
+      "Pos",
+      "Po",
+      "Pc",
+      "So",
+      "Wp",
+      "Off"
+    ],
+    "outputs": [
+      "API",
+      "No",
+      "Nc"
+    ],
+    "parameters": [],
+    "note": "No Parameters table; page has a Properties table instead (entry: Selection)."
+  }
+]
