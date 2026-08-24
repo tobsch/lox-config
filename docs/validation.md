@@ -1,75 +1,79 @@
-# Prüfen statt Schema
+# Checking, not schema validation
 
-## Warum kein XSD
+## Why not an XSD
 
-Der naheliegende Gedanke ist, aus einer vorhandenen Config ein XML-Schema zu generieren
-und künftig dagegen zu validieren. Das führt in die Irre:
+The obvious idea is to generate an XML schema from an existing config and validate
+against it from then on. That misleads:
 
-**Es beschreibt eine Instanz, nicht das Format.** Ein generiertes Schema kennt nur die
-Bausteintypen, die zufällig in *dieser* Anlage vorkommen. Baust du einen neuen Baustein
-ein, meldet es einen Fehler, obwohl alles richtig ist.
+**It describes one instance, not the format.** A generated schema only knows the block
+types that happen to appear in *this* installation. Add a new block and it reports an
+error although everything is correct.
 
-**Es prüft die falsche Ebene.** Ein Schema sichert Elementnamen und Attributtypen.
-Kaputt gehen beim Editieren aber Referenzen, UUID-Eindeutigkeit und Zähler — alles
-Dinge, die ein XSD nicht ausdrücken kann.
+**It checks the wrong layer.** A schema constrains element names and attribute types.
+What breaks during editing is references, UUID uniqueness and counters — none of which
+a schema can express.
 
-**Es läuft gar nicht erst.** Die Datei ist nicht wohlgeformt (siehe
-[format.md](format.md)), `xmllint` bricht vor jeder Schemaprüfung ab.
+**It won't even run — at least not directly.** The raw file is not well-formed (see
+[format.md](format.md)), so `xmllint` aborts before any schema check. That part is
+fixable: the duplicate attributes are value-identical, so `loxnorm.py` removes them
+losslessly and the result parses. But the first two objections stand regardless.
 
-## Was stattdessen zu prüfen ist
+## What to check instead
 
-`tools/loxcheck.py` prüft fünf Dinge:
+`tools/loxcheck.py` verifies five things:
 
-**1 — Wohlgeformtheit mit bekannter Ausnahme.** Die doppelten `Title`-Attribute der
-API-Connector-Blöcke werden gezählt und toleriert. *Jeder andere* XML-Fehler ist ein
-Problem — insbesondere ein nach einer Änderung neu entstandener.
+**1 — XML validity, proven not assumed.** The file is normalised in memory
+(value-identical duplicate attributes removed — lossless) and then parsed with a real XML
+parser. Anything that still fails to parse is a genuine problem, reported with line and
+column. Duplicates whose values *differ* are refused rather than guessed at.
 
-**2 — Eindeutigkeit.** Keine UUID darf zweimal als Objekt oder als Anschluss definiert
-sein.
+This is stricter than tolerating a list of known errors: nothing is waved through.
 
-**3 — Referentielle Integrität.** Jede Programm-Referenz muss auf ein existierendes
-Objekt oder einen existierenden Anschluss zeigen. Hardware-UUIDs und die Null-UUID sind
-ausgenommen — ohne diese Ausnahmen produziert die Prüfung Fehlalarme.
+**2 — Uniqueness.** No UUID may be defined twice, as an object or as a port.
 
-**4 — Zähler.** `NextObj` darf gegenüber der Baseline nicht sinken.
+**3 — Referential integrity.** Every program reference must resolve to an existing
+object or port. Hardware UUIDs and the null UUID are excluded — without those exceptions
+the check produces false positives.
 
-**5 — Regression.** Anzahl Objekte, Anschlüsse, Controls und Typen gegen einen früheren
-Stand. Eine unerwartete Änderung fällt so auf, auch wenn die Datei formal in Ordnung ist.
+**4 — Counters.** `NextObj` must not decrease relative to the baseline.
+
+**5 — Regression.** Object, port, control and type counts against an earlier state. An
+unexpected change surfaces even when the file is formally fine.
 
 ## Baseline
 
-Der Prüfer ist erst nützlich, wenn er weiß, was normal ist:
+The checker only becomes useful once it knows what normal looks like:
 
 ```bash
 python3 tools/loxcheck.py config.Loxone --write-baseline baseline.json
 ```
 
-Das an einem **bekannt guten Stand** machen — am besten direkt nach einem `lox config pull`
-und bevor irgendetwas geändert wird.
+Do this on a **known-good state** — ideally right after `lox config pull` and before
+touching anything.
 
-An einer intakten Anlage sollte herauskommen:
+On a healthy installation you should see:
 
 ```
-✓ XML: N bekannte Verstöße (doppeltes Title), 0 unerwartete
-✓ Objekt-UUIDs eindeutig
-✓ Anschluss-UUIDs eindeutig
-✓ alle NNNN Programm-Referenzen aufgelöst
-✓ NN Hardware-UUIDs (nicht im Programm definiert — erwartet)
+✓ valid XML after removing N redundant duplicate attribute(s)
+✓ object UUIDs unique
+✓ port UUIDs unique
+✓ all NNNN program references resolve
+✓ NN hardware UUIDs (not defined in the program — expected)
 ```
 
-**Null unaufgelöste Referenzen ist der erwartete Zustand.** Zeigt die erste Prüfung
-schon welche an, stimmt entweder das Verständnis des Formats nicht (siehe den `<Co>`-
-Hinweis in [format.md](format.md)) oder die Datei hat ein echtes Problem.
+**Zero unresolved references is the expected state.** If your very first run reports
+some, either your understanding of the format is off (see the `<Co>` note in
+[format.md](format.md)) or the file has a real problem.
 
-## Grenzen
+## Limits
 
-Der Prüfer beantwortet genau eine Frage: **Ist die Datei strukturell noch intakt?**
+The checker answers exactly one question: **is the file structurally intact?**
 
-Nicht beantwortet werden:
+It does not answer:
 
-- Hat ein Parameter einen sinnvollen Wert?
-- Tut die Logik, was sie soll?
-- Hängt ein Baustein an der richtigen Stelle?
-- Ist die Konfiguration mit der vorhandenen Hardware kompatibel?
+- Does a parameter hold a sensible value?
+- Does the logic do what it should?
+- Is a block wired into the right place?
+- Is the configuration compatible with the installed hardware?
 
-Das sieht nur Loxone Config — und letztlich das Verhalten der Anlage.
+Only Loxone Config sees that — and ultimately, the behaviour of the house.

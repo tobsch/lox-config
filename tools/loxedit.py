@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Chirurgische Änderungen an einer Loxone-Config.
+"""Surgical edits to a Loxone config.
 
-Ändert **nur Attributwerte** an einem per UUID adressierten Objekt. Struktur, Anzahl
-der Objekte, Anschlüsse und Referenzen bleiben unangetastet — genau das prüft
-loxcheck.py anschließend gegen die Baseline.
+Changes **attribute values only**, on an object addressed by UUID. Structure and the
+counts of objects, ports and references stay untouched — which is exactly what
+loxcheck.py then verifies against the baseline.
 
     python3 loxedit.py config.Loxone --show <uuid>
-    python3 loxedit.py config.Loxone --set <uuid> Title "Neuer Name"
-    python3 loxedit.py config.Loxone --set <uuid> Title "Neuer Name" --dry-run
-    python3 loxedit.py config.Loxone --find "Küche"
+    python3 loxedit.py config.Loxone --set <uuid> Title "New name"
+    python3 loxedit.py config.Loxone --set <uuid> Title "New name" --dry-run
+    python3 loxedit.py config.Loxone --find "kitchen"
 
-Arbeitet textbasiert. Ein XML-Round-Trip würde die Datei beschädigen, weil sie nicht
-wohlgeformt ist — siehe docs/format.md.
+Text-based. An XML round-trip would corrupt the file, which is not well-formed — see
+docs/format.md.
 
-Was hier NICHT geht (bewusst): Objekte anlegen oder löschen, Verdrahtung ändern,
-Anschlüsse hinzufügen. Dafür ist Loxone Config zuständig.
+Deliberately NOT supported: creating or deleting objects, changing wiring, adding ports.
+That is Loxone Config's job.
 """
 import argparse
 import re
@@ -26,7 +26,7 @@ U = r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{16}"
 
 
 def find_element(text, uuid):
-    """Findet das öffnende <C …>-Tag mit dieser UUID. Gibt (start, end, tag) zurück."""
+    """Find the opening <C …> tag with this UUID. Returns (start, end, tag)."""
     m = re.search(rf'<C\s[^>]*?\bU="{re.escape(uuid)}"[^>]*>', text)
     return (m.start(), m.end(), m.group(0)) if m else (None, None, None)
 
@@ -36,7 +36,7 @@ def attrs(tag):
 
 
 def esc(v):
-    """XML-Attributwert maskieren — sonst zerlegt ein & oder \" die Datei."""
+    """Escape an XML attribute value — an & or \" would otherwise break the file."""
     return (v.replace("&", "&amp;").replace("<", "&lt;")
              .replace(">", "&gt;").replace('"', "&quot;"))
 
@@ -44,7 +44,7 @@ def esc(v):
 def cmd_show(text, uuid):
     _, _, tag = find_element(text, uuid)
     if not tag:
-        print(f"  Kein Objekt mit UUID {uuid}")
+        print(f"  no object with UUID {uuid}")
         return 1
     a = attrs(tag)
     print(f"  <C Type=\"{a.get('Type')}\">")
@@ -61,43 +61,43 @@ def cmd_find(text, needle):
             print(f"  {a.get('U')}  {a.get('Type'):<24} {a.get('Title')}")
             hits += 1
     if not hits:
-        print(f"  Nichts gefunden für {needle!r}")
+        print(f"  nothing found for {needle!r}")
     else:
-        print(f"\n  {hits} Treffer")
+        print(f"\n  {hits} match(es)")
     return 0
 
 
 def cmd_set(path, text, uuid, attr, value, dry):
     s, e, tag = find_element(text, uuid)
     if not tag:
-        print(f"  Kein Objekt mit UUID {uuid}")
+        print(f"  no object with UUID {uuid}")
         return 1
     a = attrs(tag)
     if attr not in a:
-        print(f"  Objekt hat kein Attribut {attr!r}. Vorhanden: {', '.join(sorted(a))}")
+        print(f"  object has no attribute {attr!r}. Available: {', '.join(sorted(a))}")
         return 1
     if attr in ("U", "Type"):
-        print(f"  {attr} wird nicht geändert — das bricht Referenzen bzw. die Semantik.")
+        print(f"  refusing to change {attr} — that breaks references or semantics.")
         return 1
 
     alt = a[attr]
     neu_tag = re.sub(rf'(\b{attr}=")[^"]*(")', lambda m: m.group(1) + esc(value) + m.group(2),
                      tag, count=1)
 
-    print(f"  Objekt   {a.get('Type')}  {uuid}")
+    print(f"  object   {a.get('Type')}  {uuid}")
     print(f"  {attr}:")
-    print(f"    vorher   {alt}")
-    print(f"    nachher  {value}")
+    print(f"    before   {alt}")
+    print(f"    after    {value}")
 
     if dry:
-        print("\n  --dry-run: nichts geschrieben.")
+        print("\n  --dry-run: nothing written.")
         return 0
 
     backup = Path(str(path) + ".bak")
     shutil.copy2(path, backup)
     Path(path).write_text(text[:s] + neu_tag + text[e:], encoding="utf-8")
-    print(f"\n  Geschrieben. Sicherung: {backup.name}")
-    print("  Jetzt prüfen:  python3 loxcheck.py <config> --baseline baseline.json")
+    print(f"\n  written. backup: {backup.name}")
+    print("  now verify:  python3 loxcheck.py <config> --baseline baseline.json")
     return 0
 
 
@@ -106,7 +106,7 @@ def main():
     ap.add_argument("file")
     ap.add_argument("--show", metavar="UUID")
     ap.add_argument("--find", metavar="TEXT")
-    ap.add_argument("--set", nargs=3, metavar=("UUID", "ATTR", "WERT"))
+    ap.add_argument("--set", nargs=3, metavar=("UUID", "ATTR", "VALUE"))
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 

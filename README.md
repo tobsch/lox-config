@@ -1,76 +1,77 @@
 # lox-config
 
-Werkzeuge und Doku für das **`.Loxone`-Konfigurationsformat** des Loxone Miniservers —
-gedacht als Ergänzung zu [`lox`](https://github.com/discostu105/lox), das Configs
-herunterlädt und versioniert, aber nicht hineinschaut.
+Tools and documentation for the Loxone Miniserver's **`.Loxone` configuration format** —
+a companion to [`lox`](https://github.com/discostu105/lox), which downloads and versions
+configs but doesn't look inside them.
 
-> **Kein offizielles Loxone-Projekt.** Alles hier ist durch Beobachtung entstanden.
-> Loxone dokumentiert das Dateiformat nicht.
+> **Not an official Loxone project.** Everything here was reverse-engineered by
+> observation. Loxone does not document the file format.
 
-## Wofür
+## Why
 
-`lox` löst das Holen und Versionieren. Was fehlt, ist alles danach:
+`lox` solves fetching and versioning. What's missing is everything after that:
 
-- **Was steht eigentlich drin?** Das Format ist undokumentiert.
-- **Ist die Datei nach einer Änderung noch heil?** Es gibt kein Schema.
-- **Wie ändert man etwas, ohne alles zu zerlegen?**
+- **What's actually in the file?** The format is undocumented.
+- **Is it still intact after an edit?** There is no schema.
+- **How do you change something without breaking it?**
 
-Dieses Repo beantwortet diese drei Fragen — mit einem beschriebenen Datenmodell, einem
-Integritätsprüfer und Werkzeugen für eng begrenzte Änderungen.
+This repo answers those three questions: a described data model, an integrity checker,
+and tools for narrowly scoped edits.
 
-## Der wichtigste Satz zuerst
+## Read this first
 
-**Bearbeite deine Hausprogrammierung mit Loxone Config, nicht mit diesen Werkzeugen.**
+**Edit your home configuration in Loxone Config, not with these tools.**
 
-Loxone Config ist die einzige Software, die das Format wirklich kennt. Was hier liegt,
-ist für Analyse, Prüfung und eng umrissene mechanische Änderungen gedacht — nicht als
-Ersatz. Ein fehlerhafter Upload ersetzt die laufende Steuerung deines Hauses.
+Loxone Config is the only software that truly understands the format. What's here is for
+analysis, verification, and mechanical edits — not a replacement. A bad upload replaces
+the running control system of a real house.
 
-## Schnellstart
+## Quick start
 
 ```bash
-# Config mit lox holen und versionieren
+# Fetch and version the config with lox
 lox config init ~/loxone-config
 lox config pull
 
-# Ansehen
+# See what's in it
 python3 tools/loxstat.py ~/loxone-config/<host>/config.Loxone
 
-# Ausgangszustand als Referenz festhalten
+# Record a known-good reference point
 python3 tools/loxcheck.py <config> --write-baseline baseline.json
 
-# Nach jeder Änderung prüfen (Exit-Code 1 bei Problemen)
+# Verify after every change (exit code 1 on problems)
 python3 tools/loxcheck.py <config> --baseline baseline.json
 ```
 
-## Werkzeuge
+## Tools
 
 | | |
 |---|---|
-| [`tools/loxcheck.py`](tools/loxcheck.py) | Integritätsprüfung: Referenzen, UUID-Eindeutigkeit, Zähler, Regression gegen Baseline |
-| [`tools/loxstat.py`](tools/loxstat.py) | Inventar: Objekte, Typen, Räume, Kategorien, Anschlüsse |
-| [`tools/loxedit.py`](tools/loxedit.py) | Chirurgische Attributänderungen mit Vorher/Nachher-Prüfung |
+| [`tools/loxcheck.py`](tools/loxcheck.py) | Integrity check: references, UUID uniqueness, counters, regression against a baseline |
+| [`tools/loxstat.py`](tools/loxstat.py) | Inventory: objects, types, rooms, categories, ports |
+| [`tools/loxedit.py`](tools/loxedit.py) | Surgical attribute edits with backup and verification |
+| [`tools/loxnorm.py`](tools/loxnorm.py) | Losslessly normalise into valid XML, unlocking the XML toolchain for analysis |
 
-## Doku
+## Documentation
 
 | | |
 |---|---|
-| [docs/format.md](docs/format.md) | Das Datenmodell — Objekte, Anschlüsse, Verdrahtung, Referenzen |
-| [docs/validation.md](docs/validation.md) | Warum kein XSD, und was stattdessen zu prüfen ist |
-| [docs/editing.md](docs/editing.md) | Was sicher ist, was nicht, und der Ablauf drumherum |
-| [docs/workflow.md](docs/workflow.md) | Zusammenspiel mit `lox` |
-| [AGENTS.md](AGENTS.md) | Kontext für KI-Agenten |
+| [docs/format.md](docs/format.md) | The data model — objects, ports, wiring, references |
+| [docs/validation.md](docs/validation.md) | Why not an XSD, and what to check instead |
+| [docs/editing.md](docs/editing.md) | What's safe, what isn't, and the workflow around it |
+| [docs/workflow.md](docs/workflow.md) | Working together with `lox` |
+| [AGENTS.md](AGENTS.md) | Context for AI agents |
 
-## Beispiel
+## Example
 
-[`examples/minimal.Loxone`](examples/minimal.Loxone) ist eine **synthetische** Mini-Config
-zum Testen der Werkzeuge — von Hand gebaut, aus keiner echten Anlage abgeleitet.
+[`examples/minimal.Loxone`](examples/minimal.Loxone) is a **synthetic** miniature config
+for testing the tools — handwritten, not derived from any real installation.
 
-## Stand
+## Scope
 
-Beobachtet an Loxone Config **17.1** (`ConfigVersion="17010727"`). Ältere und neuere
-Versionen können abweichen; das Format ist nicht garantiert stabil.
+Observed on Loxone Config **17.1** (`ConfigVersion="17010727"`). Older and newer versions
+may differ; the format carries no stability guarantee.
 
-## Lizenz
+## License
 
 MIT

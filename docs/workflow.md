@@ -1,49 +1,49 @@
-# Zusammenspiel mit `lox`
+# Working with `lox`
 
-[`lox`](https://github.com/discostu105/lox) redet mit dem Miniserver; dieses Repo
-schaut in die Datei hinein. Die Arbeitsteilung:
+[`lox`](https://github.com/discostu105/lox) talks to the Miniserver; this repo looks
+inside the file. The division of labour:
 
-| Aufgabe | Werkzeug |
+| Task | Tool |
 |---|---|
-| Config herunterladen | `lox config download` / `pull` |
-| Versionieren, Historie, Diff | `lox config init` / `pull` / `log` / `diff` |
-| Zurückspielen | `lox config restore` |
-| Hochladen | `lox config upload --force` |
-| **Inhalt verstehen** | `tools/loxstat.py` |
-| **Integrität prüfen** | `tools/loxcheck.py` |
-| **Gezielt ändern** | `tools/loxedit.py` |
-| Zustände lesen, schalten | `lox ls` / `get` / `on` / `off` / … |
+| Download a config | `lox config download` / `pull` |
+| Version, history, diff | `lox config init` / `pull` / `log` / `diff` |
+| Roll back | `lox config restore` |
+| Upload | `lox config upload --force` |
+| **Understand the contents** | `tools/loxstat.py` |
+| **Verify integrity** | `tools/loxcheck.py` |
+| **Make a targeted change** | `tools/loxedit.py` |
+| Read states, switch things | `lox ls` / `get` / `on` / `off` / … |
 
-## Einrichten
+## Setup
 
 ```bash
 brew tap discostu105/lox https://github.com/discostu105/lox
 brew install discostu105/lox/lox
 
-# Zugangsdaten NICHT im Klartext ablegen — lox liest Umgebungsvariablen:
+# Don't store the password in plain text — lox reads environment variables:
 export LOX_HOST=http://<miniserver-ip>
 export LOX_USER=<user>
-export LOX_PASS=<pass>        # z.B. aus einem Passwortmanager
+export LOX_PASS=<pass>        # e.g. from a password manager
 
 lox config init ~/loxone-config
 lox config pull
 ```
 
-`lox config download` und `upload` laufen über **FTP**. Der Port muss am Miniserver
-offen sein — das ist bei Sicherheitsüberlegungen zu bedenken, denn FTP überträgt im
-Klartext. Der Miniserver sollte ohnehin nicht aus dem Internet erreichbar sein.
+`lox config download` and `upload` run over **FTP**, so that port must be open on the
+Miniserver. Worth weighing against security policy — FTP transmits in the clear. The
+Miniserver should not be reachable from the internet regardless.
 
-## Regelmäßig
+## On a schedule
 
 ```bash
 lox config pull && python3 tools/loxcheck.py <config> --baseline baseline.json
 ```
 
-Ein Cron- oder Timer-Eintrag hält damit die Historie aktuell und meldet, wenn eine
-Änderung die Struktur beschädigt hat — auch eine, die über Loxone Config gemacht wurde.
+A cron job or timer keeps the history current and tells you when a change damaged the
+structure — including one made through Loxone Config.
 
-## Was `lox config diff` nicht zeigt
+## What `lox config diff` won't show you
 
-`diff` vergleicht Dateien. Was sich *fachlich* geändert hat — welcher Baustein, welcher
-Raum, welche Verdrahtung — geht daraus nur mühsam hervor. `loxstat.py` auf beide Stände
-angewandt und die Ausgaben verglichen ist oft aufschlussreicher.
+`diff` compares files. What changed *functionally* — which block, which room, which wire
+— is hard to read out of it. Running `loxstat.py` against both states and comparing the
+output is often more revealing.

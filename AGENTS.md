@@ -1,74 +1,76 @@
-# Kontext für Agenten
+# Context for agents
 
-Dieses Repo hilft beim Umgang mit dem **undokumentierten `.Loxone`-Konfigurationsformat**
-des Loxone Miniservers. Wer hier arbeitet, sollte drei Dinge wissen, bevor er etwas anfasst.
+This repo deals with the Loxone Miniserver's **undocumented `.Loxone` configuration
+format**. Three things to know before touching anything.
 
-## 1. Die Datei ist kein gültiges XML
+## 1. The raw file is not valid XML — but it normalises cleanly
 
-In mindestens einer Loxone-Version tragen die API-Connector-Blöcke dasselbe Attribut
-zweimal (`Attribute Title redefined`). Folgen:
+Some Loxone versions emit the same attribute twice on API Connector elements
+(`Attribute Title redefined`). Observed so far the duplicates are **value-identical**, so
+`tools/loxnorm.py` removes the redundant copy losslessly and the result parses.
 
-- **Niemals** `ElementTree.parse()` → ändern → `write()`. Ein strenger Parser lehnt die
-  Datei ab, ein toleranter verschluckt beim Serialisieren ein Attribut und beschädigt
-  sie still.
-- Alle Werkzeuge hier arbeiten **textbasiert** (Regex auf dem Dateiinhalt). Das ist
-  Absicht, kein Pfusch.
+Two rules follow:
 
-## 2. `<Co>` ist kein „Connection"
+- **Never** `ElementTree.parse()` → modify → `write()` on the original. A strict parser
+  rejects it, a lenient one drops an attribute on write and corrupts it silently. Every
+  tool here works **on the text**. That is deliberate.
+- Use the normalised copy for **analysis only**. Upload the original.
 
-Der häufigste Irrtum beim Lesen dieses Formats:
+## 2. `<Co>` is not a "connection"
+
+The most common misreading of this format:
 
 ```xml
-<C Type="Switch" U="…-0001-…">      <!-- Objekt -->
-    <Co K="Q" U="…-0002-…"/>        <!-- ANSCHLUSS dieses Objekts, eigene UUID -->
-    <In Input="…-andere-…"/>        <!-- Verdrahtung: zeigt auf einen Anschluss -->
+<C Type="Switch" U="…-0001-…">      <!-- object -->
+    <Co K="Q" U="…-0002-…"/>        <!-- PORT of this object, own UUID -->
+    <In Input="…-other-…"/>         <!-- wiring: points at a port -->
 </C>
 ```
 
-`<Co>` beschreibt einen **Port des umgebenden Bausteins**, keine Verbindung zu einem
-anderen. Wer das verwechselt, findet in einem normalen Haus tausende scheinbar verwaister
-Referenzen und hält eine intakte Datei für kaputt.
+`<Co>` describes a **port of the enclosing block**, not a link to another one. Confuse
+the two and a normal house yields thousands of apparently dangling references — leaving
+you convinced an intact file is broken.
 
-Die Verdrahtung läuft über `<In Input="…">` und zeigt auf eine **Anschluss**-UUID.
+Wiring runs through `<In Input="…">` and points at a **port** UUID.
 
-## 3. Zwei Ausnahmen bei Referenzprüfungen
+## 3. Two exceptions in reference checks
 
-Ohne diese produziert jede Prüfung Fehlalarme:
+Without these, any check produces false positives:
 
 | | |
 |---|---|
-| `UUID="…"` | Hardware-Identität (Tree-/DALI-Gerät), zeigt bewusst nicht ins Programm |
-| `00000000-0000-0000-0000000000000000` | Null-UUID = „nicht gesetzt", keine Referenz |
+| `UUID="…"` | hardware identity (Tree/DALI device), deliberately not pointing into the program |
+| `00000000-0000-0000-0000000000000000` | null UUID = "unset", not a reference |
 
-## Arbeitsweise
+## How to work here
 
-**Lesen und prüfen ist risikofrei. Schreiben nicht.** Ein fehlerhafter Upload ersetzt die
-laufende Steuerung eines echten Hauses.
+**Reading and checking is risk-free. Writing is not.** A bad upload replaces the running
+control system of a real house.
 
-Erlaubt sind Änderungen, die **nur einen Attributwert ersetzen** — die Anzahl von
-Objekten, Anschlüssen und Referenzen bleibt exakt gleich. Alles, was UUIDs erzeugt oder
-entfernt (Bausteine anlegen, Verdrahtung ändern), gehört in Loxone Config.
+Permitted are changes that **replace a single attribute value** — the counts of objects,
+ports and references stay exactly the same. Anything that mints or removes UUIDs
+(creating blocks, changing wiring) belongs in Loxone Config.
 
-Nach jeder Änderung:
+After every change:
 
 ```bash
-python3 tools/loxcheck.py <config> --baseline baseline.json   # Exit 1 = Problem
+python3 tools/loxcheck.py <config> --baseline baseline.json   # exit 1 = problem
 ```
 
-`loxcheck.py` beantwortet **nur**: ist die Datei strukturell intakt? Ob eine Änderung
-inhaltlich richtig ist, sieht ausschließlich Loxone Config.
+`loxcheck.py` answers **only**: is the file structurally intact? Whether a change is
+semantically right is visible in Loxone Config alone.
 
-## Beim Testen
+## When testing
 
-`examples/minimal.Loxone` ist eine synthetische Mini-Config. **Keine echte Anlage zum
-Ausprobieren benutzen** — und keine echten Configs, Ausschnitte oder UUIDs in dieses
-Repo einchecken. `.gitignore` blockt `*.Loxone` außerhalb von `examples/`.
+`examples/minimal.Loxone` is a synthetic miniature config. **Do not experiment on a real
+installation** — and never commit real configs, excerpts or UUIDs into this repo.
+`.gitignore` blocks `*.Loxone` outside `examples/`.
 
-Echte Configs enthalten Klarnamen von Räumen und Bewohnern, Gerätebezeichnungen,
-Seriennummern sowie Adresse und Koordinaten des Gebäudes. UUIDs tragen in ihrem letzten
-Segment die Miniserver-Seriennummer.
+Real configs contain plain-text room and occupant names, device labels, serial numbers,
+and the building's address and coordinates. UUIDs carry the Miniserver serial in their
+last segment.
 
-## Verhältnis zu `lox`
+## Relationship to `lox`
 
-[`lox`](https://github.com/discostu105/lox) holt, versioniert und lädt hoch. Dieses Repo
-schaut in die Datei hinein. Details in [docs/workflow.md](docs/workflow.md).
+[`lox`](https://github.com/discostu105/lox) fetches, versions and uploads. This repo looks
+inside the file. Details in [docs/workflow.md](docs/workflow.md).

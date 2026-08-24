@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Inventar einer Loxone-Config: was steckt drin?
+"""Inventory of a Loxone config: what is in there?
 
     python3 loxstat.py config.Loxone
-    python3 loxstat.py config.Loxone --types      # alle Typen mit Anzahl
+    python3 loxstat.py config.Loxone --types      # every type with counts
     python3 loxstat.py config.Loxone --json
 
-Textbasiert, weil die Datei kein gültiges XML ist — siehe docs/format.md.
+Text-based: the raw file is not well-formed XML — see docs/format.md.
 """
 import argparse
 import json
@@ -38,7 +38,7 @@ def stat(text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("file")
-    ap.add_argument("--types", action="store_true", help="alle Typen auflisten")
+    ap.add_argument("--types", action="store_true", help="list every type")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
 
@@ -52,23 +52,22 @@ def main():
 
     print(f"  {Path(a.file).name}")
     print(f"  Version {s['version']}   NextObj={s['next_obj']}\n")
-    print(f"  Objekte        {s['objects']:>6}")
-    print(f"  Anschlüsse     {s['ports']:>6}")
-    print(f"  Verdrahtungen  {s['wires']:>6}")
-    print(f"  Typen          {len(s['types']):>6}")
-    print(f"  Räume          {s['rooms']:>6}")
-    print(f"  Kategorien     {s['categories']:>6}")
+    for label, key in (("objects", "objects"), ("ports", "ports"),
+                       ("wires", "wires"), ("types", None),
+                       ("rooms", "rooms"), ("categories", "categories")):
+        val = len(s["types"]) if key is None else s[key]
+        print(f"  {label:<14} {val:>6}")
 
-    print("\n  Anschlussarten:")
+    print("\n  port kinds:")
     for k, n in s["port_kinds"].most_common(6):
-        print(f"    {k or '(ohne)':<8} {n:>6}")
+        print(f"    {k or '(none)':<8} {n:>6}")
 
     top = s["types"].most_common(None if a.types else 15)
-    print(f"\n  Objekttypen{' (alle)' if a.types else ' (Top 15)'}:")
+    print(f"\n  object types{' (all)' if a.types else ' (top 15)'}:")
     for t, n in top:
         print(f"    {n:>5}× {t}")
     if not a.types and len(s["types"]) > 15:
-        print(f"    … und {len(s['types']) - 15} weitere (--types zeigt alle)")
+        print(f"    … and {len(s['types']) - 15} more (--types shows all)")
     return 0
 
 

@@ -1,91 +1,91 @@
-# Das `.Loxone`-Format
+# The `.Loxone` format
 
-Durch Beobachtung ermittelt an Loxone Config 17.1. **Loxone dokumentiert dieses Format
-nicht** — was hier steht, ist nachvollzogen, nicht autoritativ.
+Reverse-engineered by observation on Loxone Config 17.1. **Loxone does not document this
+format** — what follows is inferred, not authoritative.
 
-## Wo die Datei herkommt
+## Where the file comes from
 
-Der Miniserver hält mehrere Versionsstände als ZIP im FTP-Verzeichnis. `lox config download`
-holt das neueste, `lox config extract` entpackt es zu `config.Loxone` — einer XML-Datei.
-Ein typisches Einfamilienhaus liegt bei rund 1,4 MB und 18.000 Zeilen.
+The Miniserver keeps several versions as ZIP archives in its FTP directory.
+`lox config download` fetches the newest one, `lox config extract` unpacks it into
+`config.Loxone`, an XML file. A typical single-family home lands around 1.4 MB and
+18,000 lines.
 
-## Wurzelelement
+## Root element
 
 ```xml
 <ControlList Version="273" LxAV="86" NextObj="109928" NextConst="1" NextNote="1" NextMem="49">
 ```
 
-| Attribut | Bedeutung |
+| Attribute | Meaning |
 |---|---|
-| `Version` | Fortlaufende Versionsnummer der Konfiguration; steigt bei jedem Speichern |
-| `NextObj` | **Zähler für die nächste Objekt-ID.** Wer Objekte anlegt, muss ihn hochziehen |
-| `NextConst`, `NextNote`, `NextMem` | Zähler für Konstanten, Notizen, Merker |
+| `Version` | Sequential configuration version; increments on every save |
+| `NextObj` | **Counter for the next object ID.** Creating objects means advancing it |
+| `NextConst`, `NextNote`, `NextMem` | Counters for constants, notes, memory flags |
 
-Ein *gesunkener* `NextObj` ist ein starkes Indiz für eine manipulierte Datei.
+A *decreased* `NextObj` is strong evidence of a tampered file.
 
-## Das Datenmodell
+## The data model
 
-Drei Element-Arten tragen die Struktur. Der Punkt, an dem man beim ersten Hinsehen
-falsch abbiegt, ist `<Co>`:
+Three element kinds carry the structure. The one that trips people up on first reading
+is `<Co>`:
 
 ```xml
-<C Type="Day2009" V="175" U="a1b2c3d4-0051-39d8-0000000000000001" Title="Tage seit 2009" Nio="1">
+<C Type="Day2009" V="175" U="a1b2c3d4-0051-39d8-0000000000000001" Title="Days since 2009" Nio="1">
     <Co K="Q" U="a1b2c3d4-0051-39d7-0000000000000001"/>
     <IoData></IoData>
 </C>
 ```
 
-| Element | Bedeutung |
+| Element | Meaning |
 |---|---|
-| `<C Type=… U=…>` | **Objekt** — Baustein, Raum, Kategorie, Seite, Benutzer |
-| `<Co K=… U=…>` | **Anschluss dieses Objekts**, mit eigener UUID |
-| `<In Input="…"/>` | **Verdrahtung** — zeigt auf die UUID eines Anschlusses |
+| `<C Type=… U=…>` | **Object** — function block, room, category, page, user |
+| `<Co K=… U=…>` | **Port of that object**, with its own UUID |
+| `<In Input="…"/>` | **Wiring** — points at a port's UUID |
 
-> ### `<Co>` ist kein „Connection"
+> ### `<Co>` is not a "connection"
 >
-> Naheliegend, aber falsch. `<Co>` steht *innerhalb* eines `<C>` und beschreibt einen
-> **Anschluss (Port) dieses Bausteins** — nicht eine Verbindung zu einem anderen.
-> Jeder Anschluss hat eine eigene UUID, die sich meist nur in einem Segment von der
-> UUID seines Objekts unterscheidet.
+> Tempting, but wrong. `<Co>` sits *inside* a `<C>` and describes a **port of that
+> block** — not a link to another one. Every port carries its own UUID, usually
+> differing from its object's UUID in a single segment.
 >
-> Wer `<Co U=…>` für eine Objektreferenz hält, bekommt in einem normalen Haus
-> **tausende scheinbar verwaister Referenzen** — und hält eine völlig intakte Datei
-> für kaputt.
+> Mistake `<Co U=…>` for an object reference and a normal house yields **thousands of
+> apparently dangling references** — leaving you convinced a perfectly intact file is
+> broken.
 
-Die tatsächliche Verdrahtung läuft über `<In Input="…">`, das auf eine
-**Anschluss-UUID** zeigt. Ein Signalfluss sieht also so aus:
+Actual wiring runs through `<In Input="…">`, which points at a **port** UUID. So a signal
+path looks like this:
 
 ```
-Baustein A ──<Co K="Q" U="port-a">          (Ausgang von A)
-                       ▲
-Baustein B ──<In Input="port-a"/>           (Eingang von B liest Ausgang von A)
+Block A ──<Co K="Q" U="port-a">          (output of A)
+                    ▲
+Block B ──<In Input="port-a"/>           (input of B reads output of A)
 ```
 
-### `K` — Anschlusstypen
+### `K` — port kinds
 
-| Wert | Bedeutung |
+| Value | Meaning |
 |---|---|
-| `Q` | Digitaler Ausgang |
-| `I` | Digitaler Eingang |
-| `AQ` | Analoger Ausgang |
+| `Q` | Digital output |
+| `I` | Digital input |
+| `AQ` | Analog output |
 
-Weitere Werte kommen bausteinspezifisch vor (z. B. benannte Ein- und Ausgänge).
+Block-specific values occur as well (named inputs and outputs).
 
-## Referenzen
+## References
 
-Neben `Input` zeigen weitere Attribute auf Objekte oder Anschlüsse:
+Besides `Input`, these attributes point at objects or ports:
 
 `Ref` · `REF` · `RGR` · `Cr` · `Pr` · `ctrlUuid` · `Usr` · `MemberOf` · `RefLogger` ·
 `source` · `RefCaller` · `RefTracker` · `RefAS` · `RefL`
 
-Zwei Sonderfälle, die man kennen muss, sonst produziert jede Prüfung Fehlalarme:
+Two special cases you must know, or every check produces false positives:
 
-| Fall | Bedeutung |
+| Case | Meaning |
 |---|---|
-| `UUID="…"` | **Hardware-Identität** eines Tree-/DALI-Geräts. Zeigt bewusst *nicht* auf ein Programmobjekt |
-| `00000000-0000-0000-0000000000000000` | **Null-UUID** = „nicht gesetzt". Keine Referenz |
+| `UUID="…"` | **Hardware identity** of a Tree/DALI device. Deliberately does *not* point into the program |
+| `00000000-0000-0000-0000000000000000` | **Null UUID** = "unset". Not a reference |
 
-## UUID-Aufbau
+## UUID anatomy
 
 ```
 a1b2c3d4-0051-39d8-0000000000000001
@@ -93,50 +93,62 @@ a1b2c3d4-0051-39d8-0000000000000001
     1      2    3          4
 ```
 
-Segment 4 ist über weite Teile einer Anlage konstant und enthält u. a. die
-Miniserver-Seriennummer — **beim Veröffentlichen von Ausschnitten also unbedingt
-anonymisieren.**
+Segment 4 is constant across large parts of an installation and encodes, among other
+things, the Miniserver serial number — **anonymise it before publishing excerpts.**
 
-## Die Datei ist kein gültiges XML
+## The file is not valid XML — but trivially fixable
 
-In mindestens einer Loxone-Version enthalten die *API-Connector*-Blöcke dasselbe
-Attribut zweimal:
+In at least one Loxone version, the *API Connector* blocks carry the same attribute
+twice:
 
 ```
 parser error : Attribute Title redefined
 ```
 
-`xmllint` bricht deshalb ab, und das hat praktische Folgen:
+`xmllint` therefore aborts. The good news: **the duplicates are value-identical.**
 
-- **Parsen → Baum ändern → zurückschreiben ist unsicher.** Ein strenger Parser lehnt
-  die Datei ab; ein toleranter verschluckt beim Serialisieren eines der doppelten
-  Attribute und beschädigt sie still.
-- Werkzeuge sollten deshalb **textbasiert** arbeiten, nicht über einen DOM.
+```xml
+<C Type="ApiActor" … Title="API Connector Grid" … Title="API Connector Grid" …>
+```
 
-Genau so sind die Werkzeuge in diesem Repo gebaut.
+Dropping the redundant copy is **lossless** — no information, no decision, no guesswork.
+[`tools/loxnorm.py`](../tools/loxnorm.py) does exactly that and refuses to touch
+duplicates whose values *differ*, since that would be a lossy guess.
 
-## Größenordnungen
+That unlocks the whole XML toolchain for analysis: XPath, real parsing, structural
+comparison. `loxcheck.py` uses it to *prove* validity rather than tolerate known errors.
 
-Als Gefühl dafür, was „normal" ist, aus einer mittelgroßen Anlage:
+Two rules still stand:
+
+- **Never round-trip the original through a DOM.** A strict parser rejects it; a lenient
+  one drops an attribute on write and corrupts it silently. Every tool here works on the
+  text.
+- **Upload the original, not the normalised copy.** There is no upside, and it is no
+  longer byte-identical to what Loxone Config produced.
+
+## Orders of magnitude
+
+To calibrate what "normal" looks like, from a mid-sized installation:
 
 | | |
 |---|---:|
-| Objekte `<C U=>` | ~2.100 |
-| Anschlüsse `<Co U=>` | ~8.100 |
-| Verdrahtungen `<In Input=>` | ~1.300 |
-| verschiedene `Type`-Werte | ~170 |
+| Objects `<C U=>` | ~2,100 |
+| Ports `<Co U=>` | ~8,100 |
+| Wires `<In Input=>` | ~1,300 |
+| distinct `Type` values | ~170 |
 
-## Verhältnis zur Structure File
+## Relationship to the Structure File
 
-Der Miniserver liefert unter `/data/LoxAPP3.json` eine **Structure File** — die ist von
-Loxone dokumentiert. Sie beschreibt aber eine *andere Ebene*:
+The Miniserver serves a **Structure File** at `/data/LoxAPP3.json`, and that one *is*
+documented by Loxone. It describes a different layer:
 
 | | Structure File | `.Loxone` |
 |---|---|---|
-| Zweck | Laufzeit- und Visualisierungssicht | vollständiges Programm |
-| Inhalt | sichtbare Bedienelemente | zusätzlich interne Logik, I/O, Verdrahtung |
-| dokumentiert | ja | nein |
+| Purpose | runtime and visualisation view | complete program |
+| Contents | visible controls | plus internal logic, I/O, wiring |
+| Documented | yes | no |
 
-In einer Beispielanlage standen 134 Controls in 25 Typen der Structure File gegen 2.148
-Objekte in 168 Typen der Config — bei einer Schnittmenge von **neun Typnamen**. Die
-offizielle Doku hilft also beim Fernsteuern, nicht beim Verstehen der Datei.
+In one sample installation, the Structure File exposed 134 controls across 25 types,
+against 2,148 objects across 168 types in the config — overlapping in **nine type
+names**. The official documentation helps you drive the system remotely; it does not
+help you read the file.

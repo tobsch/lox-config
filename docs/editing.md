@@ -1,81 +1,80 @@
-# Editieren — was geht und was nicht
+# Editing — what works and what doesn't
 
-## Die Regel
+## The rule
 
-**Bearbeite deine Hausprogrammierung mit Loxone Config.** Die Werkzeuge hier sind für
-Analyse und eng umrissene mechanische Änderungen gedacht.
+**Edit your home configuration in Loxone Config.** The tools here are for analysis and
+narrowly scoped mechanical changes.
 
-Der Grund ist nicht Vorsicht um ihrer selbst willen, sondern die Struktur der Datei:
+Not out of caution for its own sake, but because of how the file is built:
 
-| | Beispielanlage |
+| | Sample installation |
 |---|---:|
-| Anschlüsse, die konsistent bleiben müssen | ~8.100 |
-| UUIDs im Umlauf | ~10.200 |
-| Zähler im Wurzelelement | `NextObj`, `NextConst`, `NextNote`, `NextMem` |
+| Ports that must stay consistent | ~8,100 |
+| UUIDs in circulation | ~10,200 |
+| Counters in the root element | `NextObj`, `NextConst`, `NextNote`, `NextMem` |
 
-Einen Baustein anzulegen heißt: UUID vergeben, die im ganzen System eindeutig ist,
-Anschlüsse mit eigenen UUIDs erzeugen, Zähler hochziehen und die Verdrahtung konsistent
-halten — ohne Schema, ohne Referenz, ohne Werkzeugunterstützung.
+Creating a block means: minting a UUID unique across the whole system, generating ports
+with their own UUIDs, advancing counters, and keeping the wiring consistent — with no
+schema, no reference, and no tool support.
 
-## Was vertretbar ist
+## What's defensible
 
-Änderungen, die **einen Attributwert ersetzen**, ohne Struktur anzufassen:
+Changes that **replace one attribute value** without touching structure:
 
-- Bezeichnungen (`Title`)
-- Zuordnung zu Raum oder Kategorie (Referenz auf ein existierendes Objekt)
-- numerische Parameter eines Bausteins
-- Notizen und Beschreibungen
+- Labels (`Title`)
+- Room or category assignment (a reference to an existing object)
+- Numeric block parameters
+- Notes and descriptions
 
-Merkmal: Die Menge der Objekte, Anschlüsse und Referenzen bleibt **exakt gleich**. Genau
-das prüft `loxcheck.py` gegen die Baseline.
+The tell: the number of objects, ports and references stays **exactly the same**. That
+is precisely what `loxcheck.py` verifies against the baseline.
 
-## Was nicht
+## What isn't
 
-- Bausteine anlegen oder löschen
-- Verdrahtung ändern
-- Anschlüsse hinzufügen
-- alles, was UUIDs erzeugt oder entfernt
+- Creating or deleting blocks
+- Changing wiring
+- Adding ports
+- Anything that mints or removes UUIDs
 
-Nicht weil es unmöglich wäre, sondern weil es ohne Werkzeug nicht verlässlich konsistent
-zu halten ist — und der Fehler erst nach dem Upload auffällt.
+Not because it's impossible, but because it can't be kept consistent without tooling —
+and the mistake only surfaces after the upload.
 
-## Ablauf
+## Workflow
 
 ```bash
-# 1 — definierter Ausgangspunkt
+# 1 — defined starting point
 lox config pull
 python3 tools/loxcheck.py <config> --write-baseline baseline.json
 
-# 2 — Änderung
-python3 tools/loxedit.py <config> --set-title <uuid> "Neuer Name"
+# 2 — the change
+python3 tools/loxedit.py <config> --set <uuid> Title "New name"
 
-# 3 — strukturell prüfen
-python3 tools/loxcheck.py <config> --baseline baseline.json   # Exit 1 = Problem
+# 3 — structural check
+python3 tools/loxcheck.py <config> --baseline baseline.json   # exit 1 = problem
 
-# 4 — inhaltlich prüfen: in Loxone Config öffnen
+# 4 — semantic check: open it in Loxone Config
 
-# 5 — hochladen und beobachten
+# 5 — upload and watch
 lox config upload <config> --force
-lox status                      # PLC läuft?
+lox status                      # is the PLC running?
 
-# 6 — falls nötig zurück
+# 6 — roll back if needed
 lox config restore <version>
 ```
 
-Schritt 4 ist der wichtigste und lässt sich nicht ersetzen. `loxcheck.py` sagt dir, dass
-die Datei *intakt* ist — nicht, dass sie *richtig* ist.
+Step 4 matters most and cannot be substituted. `loxcheck.py` tells you the file is
+*intact* — not that it is *correct*.
 
-## Warum textbasiert
+## Why text-based
 
-Alle Werkzeuge hier arbeiten auf dem Dateitext, nicht über einen XML-Baum. Das ist kein
-Pfusch, sondern Notwendigkeit: Die Datei ist nicht wohlgeformt, ein DOM-Round-Trip würde
-Attribute verlieren (siehe [format.md](format.md)).
+Every tool here operates on file text rather than an XML tree. That is necessity, not
+sloppiness: the file isn't well-formed, and a DOM round-trip would lose attributes (see
+[format.md](format.md)).
 
-Konsequenz für eigene Skripte: **niemals** `ElementTree.parse()` → ändern → `write()`.
+Consequence for your own scripts: **never** `ElementTree.parse()` → modify → `write()`.
 
-## Vor dem Veröffentlichen von Ausschnitten
+## Before publishing excerpts
 
-Configs enthalten Klarnamen von Räumen und Benutzern, Gerätebezeichnungen, Seriennummern,
-Adresse und Koordinaten des Gebäudes. UUIDs enthalten in Segment 4 die
-Miniserver-Seriennummer. Wer Ausschnitte in ein Issue oder Forum stellt, sollte das
-anonymisieren.
+Configs contain plain-text room and occupant names, device labels, serial numbers, and
+the building's address and coordinates. UUIDs carry the Miniserver serial in their last
+segment. Anonymise before pasting into an issue or forum post.
