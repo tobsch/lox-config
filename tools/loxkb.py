@@ -90,9 +90,14 @@ def render_reference(blocks, out):
          "Input, output and parameter **codes** for every documented Loxone function block,",
          "harvested from the Knowledge Base with [`tools/loxkb.py`](../tools/loxkb.py).",
          "",
-         "Codes only, deliberately: what each one *means* is on the linked page, which is",
-         "Loxone's to publish. This is the index you need when holding a config next to the",
+         "Codes **and names**, no descriptions. Both are functional identifiers needed to",
+         "read a config; what each one *means* is on the linked page, which is Loxone's to",
+         "publish. This is the index you need when holding a config next to the",
          "documentation — see [blocks.md](blocks.md).",
+         "",
+         "**The names matter more than the codes.** Config port names are spelled-out words",
+         "(`FadingTime`, `MasterBr`, `Remanence`) that line up with this column, not with the",
+         "abbreviations shown in the Loxone Config UI.",
          "",
          "Ranges are printed as they appear (`Lc1-8`), not expanded.",
          ""]
@@ -109,11 +114,26 @@ def render_reference(blocks, out):
         if not (b.get("inputs") or b.get("outputs") or b.get("parameters")):
             L += [f"*{b.get('note') or 'No abbreviation tables on this page.'}*", ""]
             continue
-        for label, key in (("Inputs", "inputs"), ("Outputs", "outputs"), ("Parameters", "parameters")):
-            vals = b.get(key) or []
-            if vals:
-                L.append(f"**{label}** · `{'` `'.join(vals)}`")
-                L.append("")
+        for label, key, nkey in (("Inputs", "inputs", "input_names"),
+                                 ("Outputs", "outputs", "output_names"),
+                                 ("Parameters", "parameters", "parameter_names")):
+            codes, names = b.get(key) or [], b.get(nkey) or []
+            if not codes and not names:
+                continue
+            L.append(f"**{label}**")
+            L.append("")
+            if codes and names and len(codes) == len(names):
+                L.append("| code | name |")
+                L.append("|---|---|")
+                for c, n in zip(codes, names):
+                    L.append(f"| `{c}` | {n} |")
+            else:
+                if codes:
+                    L.append(f"codes · `{'` `'.join(codes)}`")
+                    L.append("")
+                if names:
+                    L.append(f"names · {' · '.join(names)}")
+            L.append("")
         if b.get("note"):
             L += [f"> {b['note']}", ""]
     Path(out).write_text("\n".join(L) + "\n")

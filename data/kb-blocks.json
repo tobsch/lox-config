@@ -14,6 +14,18 @@
       "SP",
       "Hys",
       "Inv"
+    ],
+    "input_names": [
+      "Process value",
+      "Off / Lock"
+    ],
+    "output_names": [
+      "Output"
+    ],
+    "parameter_names": [
+      "Setpoint",
+      "Hysteresis",
+      "Inverted"
     ]
   },
   {
@@ -31,6 +43,18 @@
     "parameters": [
       "SP1",
       "SP2"
+    ],
+    "input_names": [
+      "Process value",
+      "Off / Lock"
+    ],
+    "output_names": [
+      "Output 1",
+      "Output 2"
+    ],
+    "parameter_names": [
+      "Setpoint 1",
+      "Setpoint 2"
     ]
   },
   {
@@ -57,6 +81,27 @@
       "Tc",
       "Tb",
       "D"
+    ],
+    "input_names": [
+      "Activate alarm",
+      "Movement transit room",
+      "Movement common room",
+      "Movement bedroom",
+      "Confirm alarm",
+      "Off / Lock",
+      "Disable"
+    ],
+    "output_names": [
+      "Alarm level 1-2",
+      "Cause of alarm",
+      "Time and date of alarm",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Time transit room",
+      "Time common room",
+      "Time bedroom",
+      "Alarm level 2 delay"
     ]
   },
   {
@@ -79,6 +124,23 @@
       "ϑLimH",
       "ϑLimC",
       "Otm"
+    ],
+    "input_names": [
+      "Outdoor Temperature",
+      "Off / Lock",
+      "Excess cooling",
+      "Excess heating"
+    ],
+    "output_names": [
+      "Heating",
+      "Cooling",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Mode",
+      "Temperature Limit Heating",
+      "Temperature Limit Cooling",
+      "Outdoor Temperature Mode"
     ]
   },
   {
@@ -115,6 +177,37 @@
       "O",
       "minT",
       "maxT"
+    ],
+    "input_names": [
+      "Toggles between On and Off",
+      "Set to On",
+      "Off / Lock",
+      "Target Temperature",
+      "Current Temperature",
+      "Mode 1-5",
+      "Fan speed 0-7",
+      "Airflow direction up/down 1-8",
+      "Reset to default",
+      "Door / window contact",
+      "Pause timer",
+      "Load shedding",
+      "Silent Mode"
+    ],
+    "output_names": [
+      "Device-Status",
+      "Current Mode 1-5",
+      "Fan speed 0-7",
+      "Airflow direction up/down 1-7",
+      "Target temperature",
+      "Current temperature",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Pause timer duration",
+      "Hysteresis",
+      "Target Offset",
+      "Minimum Target Temperature",
+      "Maximum Target Temperature"
     ]
   },
   {
@@ -128,7 +221,13 @@
     "parameters": [
       "V1-2"
     ],
-    "note": "Page has only Outputs and Parameters tables; no Inputs table (the addends V1-2 are listed as parameters)."
+    "note": "Page has only Outputs and Parameters tables; no Inputs table (the addends V1-2 are listed as parameters).",
+    "output_names": [
+      "(O) = (V1) + (V2)"
+    ],
+    "parameter_names": [
+      "Value 1-2"
+    ]
   },
   {
     "name": "Add (4-way)",
@@ -141,7 +240,13 @@
     "parameters": [
       "V1-4"
     ],
-    "note": "Page has only Outputs and Parameters tables; no Inputs table (the addends V1-4 are listed as parameters)."
+    "note": "Page has only Outputs and Parameters tables; no Inputs table (the addends V1-4 are listed as parameters).",
+    "output_names": [
+      "(O) = (V1) + (V2) + (V3) + (V4)"
+    ],
+    "parameter_names": [
+      "Value 1-4"
+    ]
   },
   {
     "name": "Alarm Chain",
@@ -167,6 +272,27 @@
     "parameters": [
       "Rt",
       "MaxR"
+    ],
+    "input_names": [
+      "Alarm",
+      "Urgent alarm",
+      "Alarm emergency service",
+      "Alarm texts 1-3",
+      "Confirm alarm",
+      "Off / Lock"
+    ],
+    "output_names": [
+      "Alarm chain stage 1-10",
+      "Alarm text emergency services",
+      "Current alarm stage",
+      "Time of last alarm start",
+      "Time of last alarm stop",
+      "Cause of confirmation",
+      "Time of confirmation"
+    ],
+    "parameter_names": [
+      "Reaction time",
+      "Maximum repetitions"
     ]
   },
   {
@@ -183,6 +309,17 @@
     ],
     "parameters": [
       "Rem"
+    ],
+    "input_names": [
+      "Value",
+      "Set",
+      "Off"
+    ],
+    "output_names": [
+      "Value"
+    ],
+    "parameter_names": [
+      "Remanence input"
     ]
   },
   {
@@ -199,6 +336,17 @@
     ],
     "parameters": [
       "Sel"
+    ],
+    "input_names": [
+      "Value 1",
+      "Value 2",
+      "Off / Lock"
+    ],
+    "output_names": [
+      "Value"
+    ],
+    "parameter_names": [
+      "Select value"
     ]
   },
   {
@@ -214,6 +362,16 @@
     ],
     "parameters": [
       "Sel"
+    ],
+    "input_names": [
+      "Value 1-4",
+      "Off / Lock"
+    ],
+    "output_names": [
+      "Value"
+    ],
+    "parameter_names": [
+      "Select value"
     ]
   },
   {
@@ -231,6 +389,18 @@
       "Rem",
       "TU",
       "TL"
+    ],
+    "input_names": [
+      "Value",
+      "Off / Lock"
+    ],
+    "output_names": [
+      "1 when threshold exceeded"
+    ],
+    "parameter_names": [
+      "Remanence input",
+      "Upper threshold",
+      "Lower threshold"
     ]
   },
   {
@@ -283,7 +453,44 @@
       "Tdc",
       "Roff"
     ],
-    "note": "The Inputs table has three continuation rows with an empty abbreviation cell (Music Server / Audioserver variants of S+ and AIs); these were skipped."
+    "note": "The Inputs table has three continuation rows with an empty abbreviation cell (Music Server / Audioserver variants of S+ and AIs); these were skipped.",
+    "input_names": [
+      "Toggle Zone",
+      "Zone On",
+      "Zone Off",
+      "Volume+",
+      "Volume-",
+      "Set volume",
+      "Next Source",
+      "Play",
+      "Source",
+      "Pause",
+      "Stop playback",
+      "Shuffle",
+      "Repeat",
+      "Sleep timer input",
+      "Text to Speech input",
+      "Off / Lock",
+      "Next track",
+      "Previous track",
+      "T5 control",
+      "Disable periphery control",
+      "Disable presence",
+      "Alarm",
+      "Fire alarm",
+      "Bell",
+      "Buzzer",
+      "Reset to default",
+      "Custom sound"
+    ],
+    "output_names": [
+      "API Connector",
+      "Active Audio Players"
+    ],
+    "parameter_names": [
+      "Time double-click",
+      "Ignore room off command"
+    ]
   },
   {
     "name": "Audio Player",
@@ -341,7 +548,59 @@
       "BTp",
       "Ft"
     ],
-    "note": "Outputs table prints some entries as multi-word labels (e.g. \"Stereo LR\") rather than terse codes; copied as printed."
+    "note": "Outputs table prints some entries as multi-word labels (e.g. \"Stereo LR\") rather than terse codes; copied as printed.",
+    "input_names": [
+      "Volume+",
+      "Volume-",
+      "Set volume",
+      "Play",
+      "Pause",
+      "Presence",
+      "Previous track",
+      "Next track",
+      "Set favorite",
+      "Alarm",
+      "Fire alarm",
+      "Bell",
+      "Buzzer",
+      "Set Line In",
+      "Off / Lock",
+      "Disable periphery control",
+      "Disable presence",
+      "T5 control",
+      "Text to speech",
+      "Reset to default",
+      "Toggle",
+      "Custom sound"
+    ],
+    "output_names": [
+      "Stereo Left & Right",
+      "Play status",
+      "Current volume",
+      "Pulse on double-click",
+      "Pulse on triple-click",
+      "Stereo Left",
+      "Stereo Right",
+      "Pulse on Volume+",
+      "Pulse on Volume-",
+      "Subwoofer",
+      "Bluetooth Pairing",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Power on volume",
+      "Maximum volume",
+      "Step size volume",
+      "Minimum volume alarm sounds",
+      "Minimum volume doorbell",
+      "Minimum volume alarm clock",
+      "Minimum volume TTS and announcements",
+      "Time double-click",
+      "Ignore room off command",
+      "Alarm clock favorite",
+      "Bluetooth pairing",
+      "Volume Fading Time"
+    ]
   },
   {
     "name": "Audio Player Fixed Group",
@@ -375,6 +634,35 @@
       "Tdc",
       "Roff",
       "BTp"
+    ],
+    "input_names": [
+      "Volume+",
+      "Volume-",
+      "Set volume",
+      "Play",
+      "Pause",
+      "Presence",
+      "Previous track",
+      "Next track",
+      "Set favorite",
+      "Alarm",
+      "Fire alarm",
+      "Bell",
+      "Off / Lock",
+      "Disable periphery control",
+      "Disable presence",
+      "T5 control",
+      "Text to speech",
+      "Set Line In",
+      "Custom sound"
+    ],
+    "output_names": [
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Time double-click",
+      "Ignore room off command",
+      "Bluetooth pairing"
     ]
   },
   {
@@ -391,7 +679,20 @@
       "API"
     ],
     "parameters": [],
-    "note": "No parameters table with abbreviation codes; the Properties section lists descriptive settings only."
+    "note": "No parameters table with abbreviation codes; the Properties section lists descriptive settings only.",
+    "input_names": [
+      "Toggle",
+      "Disable automatic rule",
+      "Enable automatic rule"
+    ],
+    "output_names": [
+      "Enabled",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Configuration",
+      "Notification when executing"
+    ]
   },
   {
     "name": "Automatic Shading",
@@ -449,6 +750,60 @@
       "Spos",
       "Spoe",
       "Rdd"
+    ],
+    "input_names": [
+      "Toggle",
+      "Partial open with push & hold",
+      "Partial close with push & hold",
+      "Complete open",
+      "Complete close",
+      "Slightly open",
+      "Sun position automatic start",
+      "Disable sun position automatic",
+      "Sun position automatic restart",
+      "Wind alarm",
+      "Door/window contact",
+      "Off / Lock",
+      "Position of shading",
+      "Position of slats",
+      "T5 control",
+      "Disable periphery control"
+    ],
+    "output_names": [
+      "Open",
+      "Close",
+      "Position of shading",
+      "Position of slats",
+      "Sun position automatic",
+      "Wind, door/window contact state",
+      "Off",
+      "Command output",
+      "Target position",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Shading type",
+      "Wind alarm position",
+      "Sun position automatic end action",
+      "Time long-click",
+      "Opening duration",
+      "Closing duration",
+      "Motor lock duration",
+      "Time double-click",
+      "Return duration",
+      "Backlash duration opposite",
+      "Backlash duration",
+      "Minimum travel duration",
+      "Compass direction",
+      "Direction tolerance start",
+      "Direction tolerance end",
+      "Slat width",
+      "Slat distance",
+      "Sun position automatic mode",
+      "Sun position automatic interval",
+      "Sun position automatic start offset",
+      "Sun position automatic end offset",
+      "Reference Drive Down"
     ]
   },
   {
@@ -500,6 +855,52 @@
       "Sw",
       "Sd",
       "Spu"
+    ],
+    "input_names": [
+      "Toggle",
+      "Partial open with push & hold",
+      "Partial close with push & hold",
+      "Complete open",
+      "Complete close",
+      "Slightly open",
+      "Sun position automatic start",
+      "Disable sun position automatic",
+      "Sun position automatic restart",
+      "Wind alarm",
+      "Door/window contact",
+      "Off / Lock",
+      "Position of shading",
+      "Position of slats",
+      "T5 control",
+      "Disable periphery control"
+    ],
+    "output_names": [
+      "Position of shading",
+      "Position of slats",
+      "In motion",
+      "Motor blocked",
+      "Obstacle",
+      "Sun position automatic",
+      "Wind, door/window contact state",
+      "Off",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Wind alarm position",
+      "Sun position automatic end action",
+      "Sun position automatic mode",
+      "Time long-click",
+      "Time double-click",
+      "Compass direction",
+      "Direction tolerance start",
+      "Direction tolerance end",
+      "Sun position automatic interval",
+      "Sun position automatic start offset",
+      "Sun position automatic end offset",
+      "Slightly open position",
+      "Slat width",
+      "Slat distance",
+      "Slat position upwards movement"
     ]
   },
   {
@@ -509,7 +910,12 @@
     "inputs": [],
     "outputs": [],
     "parameters": [],
-    "note": "Conceptual/protocol page, not a function block: no input/output/parameter abbreviation tables, only a properties table (Port, Password, Instance number)."
+    "note": "Conceptual/protocol page, not a function block: no input/output/parameter abbreviation tables, only a properties table (Port, Password, Instance number).",
+    "parameter_names": [
+      "Port",
+      "Password",
+      "Instance number"
+    ]
   },
   {
     "name": "Binary Decoder",
@@ -522,7 +928,13 @@
       "Bit 0-31"
     ],
     "parameters": [],
-    "note": "No parameters table on the page."
+    "note": "No parameters table on the page.",
+    "input_names": [
+      "Value"
+    ],
+    "output_names": [
+      "Bit 0-31"
+    ]
   },
   {
     "name": "Binary Encoder",
@@ -535,7 +947,13 @@
       "V"
     ],
     "parameters": [],
-    "note": "No parameters table on the page."
+    "note": "No parameters table on the page.",
+    "input_names": [
+      "Bit 0-31"
+    ],
+    "output_names": [
+      "Calculated output value"
+    ]
   },
   {
     "name": "Burglar Alarm",
@@ -589,6 +1007,55 @@
       "MaxA",
       "Sac",
       "Aoc"
+    ],
+    "input_names": [
+      "Presence",
+      "Glass breakage",
+      "Window contacts",
+      "Door contacts",
+      "Other",
+      "Toggle with presence detection",
+      "Toggle without presence detection",
+      "Arm with presence detection",
+      "Arm without presence detection",
+      "Arm delayed with presence detection",
+      "Arm delayed without presence detection",
+      "Off / Lock",
+      "Confirm alarm",
+      "Disable periphery control"
+    ],
+    "output_names": [
+      "Status",
+      "Silent alarm",
+      "Audible alarm",
+      "Visual alarm",
+      "Internal alarm",
+      "External alarm",
+      "Remote alarm",
+      "Number of active sensors",
+      "Alarm test",
+      "Remaining time arming delay",
+      "Cause of alarm",
+      "Time and date of alarm",
+      "Window / door state",
+      "Text output for open windows / doors",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Remanence input",
+      "Arming delay",
+      "Silent alarm delay",
+      "Audible alarm delay",
+      "Visual alarm delay",
+      "Internal alarm delay",
+      "External alarm delay",
+      "Remote alarm delay",
+      "Extension of alarm input pulses",
+      "Second presence sensor time window",
+      "Alarm test mode",
+      "Maximum alarm duration",
+      "Silent alarm confirmation",
+      "Arm open contact"
     ]
   },
   {
@@ -611,7 +1078,25 @@
       "Na"
     ],
     "parameters": [],
-    "note": "Properties table contains no abbreviation codes (Selection / Default Value columns only)."
+    "note": "Properties table contains no abbreviation codes (Selection / Default Value columns only).",
+    "input_names": [
+      "Toggle with presence detection",
+      "Toggle without presence detection",
+      "Arm with presence detection",
+      "Arm without presence detection",
+      "Arm delayed with presence detection",
+      "Arm delayed without presence detection",
+      "Off / Lock",
+      "Confirm alarm",
+      "Disable periphery control"
+    ],
+    "output_names": [
+      "API Connector",
+      "Active Armed Alarms"
+    ],
+    "parameter_names": [
+      "Selection"
+    ]
   },
   {
     "name": "Combined Window Contact",
@@ -626,7 +1111,18 @@
       "S"
     ],
     "parameters": [],
-    "note": "No Parameters table; the page has a Properties table whose entries (e.g. \"Sensor position\") have no abbreviation column."
+    "note": "No Parameters table; the page has a Properties table whose entries (e.g. \"Sensor position\") have no abbreviation column.",
+    "input_names": [
+      "0 = closed, 1 = open",
+      "0 = closed, 1 = tilt",
+      "0 = not secured, 1 = secured"
+    ],
+    "output_names": [
+      "1 = closed, 2 = tilted, 3 = open, 4 = closed and not locked, 5 = closed and locked, 0 = one or more sensors offline"
+    ],
+    "parameter_names": [
+      "Sensor position"
+    ]
   },
   {
     "name": "Command Recognition",
@@ -639,7 +1135,17 @@
       "Lv"
     ],
     "parameters": [],
-    "note": "No Parameters table; only a Properties table (Command recognition, Signed values) without abbreviations."
+    "note": "No Parameters table; only a Properties table (Command recognition, Signed values) without abbreviations.",
+    "input_names": [
+      "Text Input"
+    ],
+    "output_names": [
+      "Last extracted value"
+    ],
+    "parameter_names": [
+      "Command recognition",
+      "Signed values"
+    ]
   },
   {
     "name": "Comparator",
@@ -655,6 +1161,17 @@
     "parameters": [
       "Von",
       "Voff"
+    ],
+    "input_names": [
+      "Value 1",
+      "Value 2"
+    ],
+    "output_names": [
+      "1 when difference exceeded"
+    ],
+    "parameter_names": [
+      "On-value",
+      "Off-value"
     ]
   },
   {
@@ -670,6 +1187,16 @@
     ],
     "parameters": [
       "O"
+    ],
+    "input_names": [
+      "Temperature",
+      "Relative Humidity"
+    ],
+    "output_names": [
+      "Dew Point"
+    ],
+    "parameter_names": [
+      "Output Offset"
     ]
   },
   {
@@ -684,7 +1211,14 @@
       "V1",
       "V2"
     ],
-    "note": "Page has no Inputs table; V1 and V2 are listed under Parameters."
+    "note": "Page has no Inputs table; V1 and V2 are listed under Parameters.",
+    "output_names": [
+      "(O) = (V1) / (V2)"
+    ],
+    "parameter_names": [
+      "Value 1",
+      "Value 2"
+    ]
   },
   {
     "name": "EIB Dimmer",
@@ -709,6 +1243,26 @@
     "parameters": [
       "Sts",
       "Rr"
+    ],
+    "input_names": [
+      "Dim+",
+      "Dim-",
+      "Disable periphery control",
+      "On",
+      "Off",
+      "Sets output (Cdv) to value of input (Set)",
+      "Status",
+      "Current dim value"
+    ],
+    "output_names": [
+      "Dimmer output",
+      "Status",
+      "Current dim value",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Step size",
+      "Repetition rate"
     ]
   },
   {
@@ -729,6 +1283,21 @@
     ],
     "parameters": [
       "Tlc"
+    ],
+    "input_names": [
+      "Partial open with push & hold",
+      "Partial close with push & hold",
+      "Position",
+      "Disable periphery control"
+    ],
+    "output_names": [
+      "Long-term operation",
+      "Short-term operation",
+      "Position of shading",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Time long-click"
     ]
   },
   {
@@ -748,6 +1317,20 @@
     ],
     "parameters": [
       "Rem"
+    ],
+    "input_names": [
+      "Toggle",
+      "Off",
+      "On",
+      "Disable periphery control",
+      "State"
+    ],
+    "output_names": [
+      "Output",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Remanence input"
     ]
   },
   {
@@ -764,6 +1347,17 @@
     ],
     "parameters": [
       "Pd"
+    ],
+    "input_names": [
+      "Input"
+    ],
+    "output_names": [
+      "Pulse at every edge",
+      "Pulse at rising edge",
+      "Pulse at falling edge"
+    ],
+    "parameter_names": [
+      "Pulse duration"
     ]
   },
   {
@@ -787,6 +1381,24 @@
     "parameters": [
       "Ta",
       "Tc"
+    ],
+    "input_names": [
+      "Toggle push & hold",
+      "Activate alarm",
+      "Confirm alarm",
+      "Off / Lock"
+    ],
+    "output_names": [
+      "Alarm",
+      "Pulse on alarm start",
+      "Pulse on alarm end",
+      "Cause of alarm",
+      "Cause of confirmation",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Push & hold time alarm",
+      "Push & hold time confirmation"
     ]
   },
   {
@@ -815,6 +1427,29 @@
       "Pre",
       "Pri",
       "CO2"
+    ],
+    "input_names": [
+      "Off / Lock"
+    ],
+    "output_names": [
+      "Grid power",
+      "Production power",
+      "Consumption power",
+      "Energy storage power",
+      "Export today",
+      "Import today",
+      "Production today",
+      "Consumption today",
+      "Self Consumption today",
+      "CO2 today",
+      "Yield today",
+      "Top Rest Power",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "kWh price export",
+      "kWh price import",
+      "Kg/kWh for CO2 savings"
     ]
   },
   {
@@ -841,6 +1476,27 @@
       "O",
       "MinSoc",
       "MaxSpwr"
+    ],
+    "input_names": [
+      "Grid power",
+      "Production power",
+      "Energy storage power",
+      "Energy storage state of charge",
+      "Priority selection",
+      "Recalculate",
+      "Load 1-12 status",
+      "Off / Lock"
+    ],
+    "output_names": [
+      "Next Calculation",
+      "Load 1-12",
+      "Minimum state of charge",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Offset grid power",
+      "Minimum state of charge",
+      "Maximum energy storage power"
     ]
   },
   {
@@ -873,6 +1529,33 @@
     ],
     "parameters": [
       "Td"
+    ],
+    "input_names": [
+      "Trigger",
+      "User-ID",
+      "Custom input 1",
+      "Custom input 2",
+      "Custom input 3",
+      "Custom input 4",
+      "Custom input 5",
+      "Custom input 6",
+      "Custom input 7",
+      "Custom input 8",
+      "Custom input 9",
+      "Custom input 10",
+      "Custom input 11",
+      "Custom input 12",
+      "Custom input 13",
+      "Custom input 14",
+      "Custom input 15",
+      "Custom input 16"
+    ],
+    "output_names": [
+      "Log output",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Trigger Delay"
     ]
   },
   {
@@ -897,6 +1580,25 @@
     "parameters": [
       "Mro",
       "Pf"
+    ],
+    "input_names": [
+      "State",
+      "Reset"
+    ],
+    "output_names": [
+      "Power or flow",
+      "Meter Reading",
+      "Reading today",
+      "Reading yesterday",
+      "Reading this month",
+      "Reading last month",
+      "Reading this year",
+      "Reading last year",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Meter reading offset",
+      "Power rating or nominal flow"
     ]
   },
   {
@@ -939,6 +1641,42 @@
       "Hs",
       "DirV",
       "Otm"
+    ],
+    "input_names": [
+      "Mode",
+      "Outdoor temperature",
+      "Boost",
+      "Off / Lock",
+      "Emergency Heat",
+      "Fan",
+      "Humidity",
+      "Excess cooling"
+    ],
+    "output_names": [
+      "1st stage heating",
+      "2nd stage heating",
+      "Compressor",
+      "2nd stage cooling",
+      "Emergency Heat",
+      "Reversing valve",
+      "Fan",
+      "Humidifier",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Minimum OFF time",
+      "Switch-on threshold",
+      "Fan overrun time",
+      "Time to second stage",
+      "Delta temperature second stage",
+      "Minimum outdoor temperature cooling",
+      "Maximum outdoor temperature heating",
+      "Protection temperature minimum cooling",
+      "Protection temperature minimum heating",
+      "Protection temperature maximum heating",
+      "Humidity setpoint",
+      "Direction valve",
+      "Outdoor Temperature Mode"
     ]
   },
   {
@@ -948,7 +1686,10 @@
     "inputs": [],
     "outputs": [],
     "parameters": [],
-    "note": "Conceptual/integration page — no input/output/parameter abbreviation tables. Only a 'Diagnostic Inputs' entry ('Online Status Home Connect', digital 0/1) and a 'Monitor service' property, none with abbreviation codes."
+    "note": "Conceptual/integration page — no input/output/parameter abbreviation tables. Only a 'Diagnostic Inputs' entry ('Online Status Home Connect', digital 0/1) and a 'Monitor service' property, none with abbreviation codes.",
+    "input_names": [
+      "Online Status Home Connect"
+    ]
   },
   {
     "name": "Intelligent Room Controller",
@@ -1010,6 +1751,63 @@
       "Pwm",
       "Ddwc",
       "ϑExc"
+    ],
+    "input_names": [
+      "Mode",
+      "Target temperature",
+      "Current room temperature",
+      "Door / window contact",
+      "Comfort",
+      "Eco",
+      "Building protection",
+      "Presence",
+      "Off / Lock",
+      "Disable presence",
+      "Outdoor temperature",
+      "CO2",
+      "Humidity",
+      "Fan speed 0-7",
+      "Airflow direction up/down 1-8",
+      "Reset to default"
+    ],
+    "output_names": [
+      "Heating",
+      "Cooling",
+      "Heating/Cooling",
+      "Heating source 1-3",
+      "Cooling source 1-3",
+      "Heating/Cooling source 1-3",
+      "Shading demand",
+      "Heating / Cooling mode",
+      "Error",
+      "Error text",
+      "Target temperature",
+      "Current operating mode",
+      "Boost",
+      "Current temperature mode",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Temperature comfort heating",
+      "Temperature comfort cooling",
+      "Temperature comfort heating and cooling",
+      "Allowed Deviation",
+      "Temperature eco heating",
+      "Temperature eco cooling",
+      "Allowed Deviation eco mode",
+      "Temperature shading heating",
+      "Temperature shading cooling",
+      "Temperature frost protection",
+      "Temperature heat protection",
+      "Valve standstill",
+      "Comfort extend time",
+      "Eco / Building protection extend time",
+      "Presence extend time",
+      "Heating up speed",
+      "Cooling down speed",
+      "PWM interval",
+      "Delay door/window contact",
+      "Temperature offset Excess Heating/Cooling"
     ]
   },
   {
@@ -1035,6 +1833,26 @@
       "Bbr",
       "Bbl",
       "Qon"
+    ],
+    "input_names": [
+      "Activate bell",
+      "Mute bell",
+      "Text to speech",
+      "Off / Lock"
+    ],
+    "output_names": [
+      "Bell",
+      "Bell muted",
+      "Custom output 1",
+      "Custom output 2",
+      "Custom output 3",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Maximum bell duration",
+      "Button brightness",
+      "Activate bell button light",
+      "ON duration of custom outputs (O1-3)"
     ]
   },
   {
@@ -1058,6 +1876,24 @@
       "MaxR",
       "MaxRa",
       "Tv1-8"
+    ],
+    "input_names": [
+      "Activation",
+      "Select valve",
+      "Rain forecast",
+      "Rain",
+      "Off / Lock"
+    ],
+    "output_names": [
+      "Pump",
+      "Valve 1-8",
+      "Active valve",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Maximum precipitation in the next set hours",
+      "Maximum rain duration in the last 24 hours",
+      "Valve Time 1-8"
     ]
   },
   {
@@ -1111,6 +1947,54 @@
       "MaxAbr",
       "MinCt",
       "MaxCt"
+    ],
+    "input_names": [
+      "Light circuit 1-8",
+      "Next mood",
+      "Previous mood",
+      "Select mood by ID",
+      "Off / Lock",
+      "T5 control",
+      "Disable presence / motion",
+      "Motion",
+      "All on",
+      "Alarm",
+      "Buzzer",
+      "Current brightness",
+      "Disable periphery control",
+      "Presence",
+      "Reset to default",
+      "Master Brightness"
+    ],
+    "output_names": [
+      "Light circuit 1-18",
+      "Current mood",
+      "Pulse on double-click",
+      "Pulse on triple-click",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Remanence input",
+      "Time double-click",
+      "Step size brightness",
+      "Step rate brightness",
+      "Minimum brightness (0 to 50%)",
+      "Maximum brightness (50 to 100%)",
+      "Dim mode",
+      "Last value output Lc1-4",
+      "Motion extend time",
+      "Presence automatic timeout",
+      "Presence mood",
+      "Manual operation extend time",
+      "Alternative operation Lc1-4",
+      "Alarm flashing interval",
+      "Fading time buzzer",
+      "Brightness threshold",
+      "Mixing moods duration",
+      "Fading time",
+      "Maximum alarm brightness",
+      "Minimum color temperature",
+      "Maximum color temperature"
     ]
   },
   {
@@ -1137,6 +2021,27 @@
       "MaxP",
       "Hys",
       "MaxTp"
+    ],
+    "input_names": [
+      "Grid power",
+      "Grid energy import",
+      "Trigger new averaging interval",
+      "Status load 1-12",
+      "Off"
+    ],
+    "output_names": [
+      "Lock load 1-12",
+      "Available power",
+      "Average power",
+      "Time since update averaging interval",
+      "Maximum power exceeded",
+      "Available power Peak",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Maximum power",
+      "Hysteresis",
+      "Maximum technical power"
     ]
   },
   {
@@ -1161,7 +2066,28 @@
       "API"
     ],
     "parameters": [],
-    "note": "The parameters table on this page lists full-text settings (\"Number of Entries\", \"Assigned Paketsafe Air device\") rather than short abbreviation codes, so no parameter abbreviations are reported."
+    "note": "The parameters table on this page lists full-text settings (\"Number of Entries\", \"Assigned Paketsafe Air device\") rather than short abbreviation codes, so no parameter abbreviations are reported.",
+    "input_names": [
+      "Disable Notifications",
+      "Package received",
+      "Mail received",
+      "Confirm package",
+      "Confirm mail"
+    ],
+    "output_names": [
+      "Package present",
+      "Mail present",
+      "Pulse on package received",
+      "Pulse on package confirmed",
+      "Pulse on mail received",
+      "Pulse on mail confirmed",
+      "Text of last event",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Number of Entries",
+      "Assigned Paketsafe Air device"
+    ]
   },
   {
     "name": "Meter",
@@ -1185,6 +2111,25 @@
     ],
     "parameters": [
       "Mro"
+    ],
+    "input_names": [
+      "Power or flow",
+      "Meter reading",
+      "Reset"
+    ],
+    "output_names": [
+      "Power or flow",
+      "Meter Reading",
+      "Reading today",
+      "Reading yesterday",
+      "Reading this month",
+      "Reading last month",
+      "Reading this year",
+      "Reading last year",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Meter reading offset"
     ]
   },
   {
@@ -1220,6 +2165,36 @@
     "parameters": [
       "Mrod",
       "Mroc"
+    ],
+    "input_names": [
+      "Power or flow",
+      "Meter reading Discharge",
+      "Meter reading Charge",
+      "Storage level or state of charge",
+      "Reset"
+    ],
+    "output_names": [
+      "Power or flow",
+      "Meter Reading discharge",
+      "Reading today discharge",
+      "Reading yesterday discharge",
+      "Reading this month discharge",
+      "Reading last month discharge",
+      "Reading this year discharge",
+      "Reading last year discharge",
+      "Meter Reading charge",
+      "Reading today charge",
+      "Reading yesterday charge",
+      "Reading this month charge",
+      "Reading last month charge",
+      "Reading this year charge",
+      "Reading last year charge",
+      "Storage level or state of charge",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Meter reading offset discharge",
+      "Meter reading offset charge"
     ]
   },
   {
@@ -1253,6 +2228,37 @@
     "parameters": [
       "Mroc",
       "Mrod"
+    ],
+    "input_names": [
+      "Power or flow",
+      "Meter reading Consumption",
+      "Meter reading Delivery",
+      "Reset"
+    ],
+    "output_names": [
+      "Power or flow",
+      "Meter Reading consumption",
+      "Reading today consumption",
+      "Reading yesterday consumption",
+      "Reading this month consumption",
+      "Reading last month consumption",
+      "Reading this year consumption",
+      "Reading last year consumption",
+      "Meter Reading delivery",
+      "Reading today delivery",
+      "Reading yesterday delivery",
+      "Reading this month delivery",
+      "Reading last month delivery",
+      "Reading this year delivery",
+      "Reading last year delivery",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Meter reading offset consumption",
+      "Meter reading offset delivery",
+      "Power/Flow direction",
+      "Relative metering",
+      "Report invalid Meter Reading"
     ]
   },
   {
@@ -1268,6 +2274,16 @@
     ],
     "parameters": [
       "V1-4"
+    ],
+    "input_names": [
+      "Off / Lock"
+    ],
+    "output_names": [
+      "Current minimum value",
+      "Current maximum value"
+    ],
+    "parameter_names": [
+      "Value 1-4"
     ]
   },
   {
@@ -1284,6 +2300,17 @@
     ],
     "parameters": [
       "Rem"
+    ],
+    "input_names": [
+      "Value",
+      "Reset"
+    ],
+    "output_names": [
+      "Minimum",
+      "Maximum"
+    ],
+    "parameter_names": [
+      "Remanence input"
     ]
   },
   {
@@ -1293,7 +2320,14 @@
     "inputs": [],
     "outputs": [],
     "parameters": [],
-    "note": "No Inputs/Outputs/Parameters tables on this page; it only has a Properties table (no abbreviation column) plus programming examples."
+    "note": "No Inputs/Outputs/Parameters tables on this page; it only has a Properties table (no abbreviation column) plus programming examples.",
+    "parameter_names": [
+      "Link trusted Miniserver",
+      "Linked Trust Miniserver",
+      "Miniserver serial number",
+      "Miniserver local address",
+      "Miniserver external address"
+    ]
   },
   {
     "name": "Mixing Valve Controller",
@@ -1323,6 +2357,32 @@
       "MaxP",
       "Inv",
       "Vs"
+    ],
+    "input_names": [
+      "Target temperature",
+      "Current temperature",
+      "Off",
+      "Disable periphery control"
+    ],
+    "output_names": [
+      "Valve",
+      "Open",
+      "Close",
+      "Error",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Travel duration mixing valve",
+      "Sampling time",
+      "Gain",
+      "Integral part",
+      "Off mode",
+      "Mode",
+      "Minimum Position",
+      "Maximum Position",
+      "Invert",
+      "Valve standstill",
+      "Use for System Status Messages"
     ]
   },
   {
@@ -1337,7 +2397,14 @@
     "parameters": [
       "V1-2"
     ],
-    "note": "Page has no Inputs table; only Outputs and Parameters."
+    "note": "Page has no Inputs table; only Outputs and Parameters.",
+    "output_names": [
+      "Integer",
+      "Decimals"
+    ],
+    "parameter_names": [
+      "Value 1-2"
+    ]
   },
   {
     "name": "Multiplicator Project",
@@ -1359,7 +2426,10 @@
     "parameters": [
       "V1-2"
     ],
-    "note": "Page has no Inputs table; only Outputs and Parameters."
+    "note": "Page has no Inputs table; only Outputs and Parameters.",
+    "parameter_names": [
+      "Value 1-2"
+    ]
   },
   {
     "name": "Network Intercommunication",
@@ -1384,7 +2454,18 @@
       "API"
     ],
     "parameters": [],
-    "note": "Only an outputs table with abbreviations; no inputs or parameter abbreviations printed."
+    "note": "Only an outputs table with abbreviations; no inputs or parameter abbreviations printed.",
+    "output_names": [
+      "Power total",
+      "Backup mode",
+      "Power 1-7",
+      "Battery state of charge",
+      "Overload",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Number of Entries"
+    ]
   },
   {
     "name": "Presence",
@@ -1408,6 +2489,25 @@
     "parameters": [
       "Pet",
       "Tw"
+    ],
+    "input_names": [
+      "Activate",
+      "Extend",
+      "Activate / Extend",
+      "Off / Lock"
+    ],
+    "output_names": [
+      "Presence combined",
+      "Presence",
+      "Pulse on presence start",
+      "Pulse on presence end",
+      "Current presence duration",
+      "Switch-off warning",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Presence extend time",
+      "Switch-off warning time"
     ]
   },
   {
@@ -1425,6 +2525,18 @@
       "Rem",
       "Don",
       "Doff"
+    ],
+    "input_names": [
+      "Off / Lock",
+      "Invert"
+    ],
+    "output_names": [
+      "Pulse"
+    ],
+    "parameter_names": [
+      "Remanence input",
+      "Duration On",
+      "Duration Off"
     ]
   },
   {
@@ -1450,6 +2562,26 @@
     "parameters": [
       "Np",
       "Mro"
+    ],
+    "input_names": [
+      "Pulse",
+      "Frequency",
+      "Reset"
+    ],
+    "output_names": [
+      "Power or flow",
+      "Meter Reading",
+      "Reading today",
+      "Reading yesterday",
+      "Reading this month",
+      "Reading last month",
+      "Reading this year",
+      "Reading last year",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Number of pulses per unit",
+      "Meter reading offset"
     ]
   },
   {
@@ -1488,6 +2620,39 @@
       "Npc",
       "Mrod",
       "Mroc"
+    ],
+    "input_names": [
+      "Pulse discharge",
+      "Pulse charge",
+      "Frequency discharge",
+      "Frequency charge",
+      "Storage level or state of charge",
+      "Reset"
+    ],
+    "output_names": [
+      "Power or flow",
+      "Meter Reading discharge",
+      "Reading today discharge",
+      "Reading yesterday discharge",
+      "Reading this month discharge",
+      "Reading last month discharge",
+      "Reading this year discharge",
+      "Reading last year discharge",
+      "Meter Reading charge",
+      "Reading today charge",
+      "Reading yesterday charge",
+      "Reading this month charge",
+      "Reading last month charge",
+      "Reading this year charge",
+      "Reading last year charge",
+      "Storage level or state of charge",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Number of pulses per unit",
+      "Number of pulses per unit",
+      "Meter reading offset discharge",
+      "Meter reading offset charge"
     ]
   },
   {
@@ -1524,6 +2689,37 @@
       "Npd",
       "Mroc",
       "Mrod"
+    ],
+    "input_names": [
+      "Pulse consumption",
+      "Pulse delivery",
+      "Frequency consumption",
+      "Frequency delivery",
+      "Reset"
+    ],
+    "output_names": [
+      "Power or flow",
+      "Meter Reading consumption",
+      "Reading today consumption",
+      "Reading yesterday consumption",
+      "Reading this month consumption",
+      "Reading last month consumption",
+      "Reading this year consumption",
+      "Reading last year consumption",
+      "Meter Reading delivery",
+      "Reading today delivery",
+      "Reading yesterday delivery",
+      "Reading this month delivery",
+      "Reading last month delivery",
+      "Reading this year delivery",
+      "Reading last year delivery",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Number of pulses per unit",
+      "Number of pulses per unit",
+      "Meter reading offset consumption",
+      "Meter reading offset delivery"
     ]
   },
   {
@@ -1538,6 +2734,15 @@
     ],
     "parameters": [
       "Pd"
+    ],
+    "input_names": [
+      "Text"
+    ],
+    "output_names": [
+      "Pulse when search pattern is found."
+    ],
+    "parameter_names": [
+      "Pulse Duration"
     ]
   },
   {
@@ -1556,6 +2761,19 @@
     "parameters": [
       "Rem",
       "Don"
+    ],
+    "input_names": [
+      "Trigger",
+      "Off / Lock",
+      "Disable periphery control"
+    ],
+    "output_names": [
+      "Output",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Remanence input",
+      "On-duration of output (O)"
     ]
   },
   {
@@ -1589,6 +2807,25 @@
     ],
     "parameters": [
       "Rem"
+    ],
+    "input_names": [
+      "Analogue input RGB",
+      "Trigger next scene",
+      "Trigger previous scene",
+      "Scene",
+      "Disable",
+      "Reset",
+      "On"
+    ],
+    "output_names": [
+      "Analogue output for the red LED",
+      "Analogue output for the green LED",
+      "Analogue output for the blue LED",
+      "Analogue Output - Value indicating currently active scene",
+      "Analog output RGB"
+    ],
+    "parameter_names": [
+      "Remanence input"
     ]
   },
   {
@@ -1612,6 +2849,24 @@
       "Rem",
       "Max",
       "Sk0"
+    ],
+    "input_names": [
+      "Input 1-16",
+      "Next output",
+      "Previous output",
+      "Select output",
+      "Off / Lock",
+      "Disable periphery control"
+    ],
+    "output_names": [
+      "Output 1-16",
+      "Number of active output",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Remanence input",
+      "Max. outputs",
+      "Skip 0"
     ]
   },
   {
@@ -1661,6 +2916,50 @@
       "Spos",
       "Spoe",
       "Sop"
+    ],
+    "input_names": [
+      "Toggle",
+      "Partial open with push & hold",
+      "Partial close with push & hold",
+      "Complete open",
+      "Complete close",
+      "Door/window contact",
+      "Wind alarm",
+      "Off / Lock",
+      "Position of shading",
+      "T5 control",
+      "Disable periphery control",
+      "Slightly open",
+      "Sun position automatic start",
+      "Disable sun position automatic",
+      "Sun position automatic restart"
+    ],
+    "output_names": [
+      "Open",
+      "Close",
+      "Position of shading",
+      "Wind, door/window contact state",
+      "Off",
+      "Sun position automatic",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Wind alarm position",
+      "Opening duration",
+      "Closing duration",
+      "Motor lock duration",
+      "Time double-click",
+      "Time long-click",
+      "Minimum travel duration",
+      "Sun position automatic mode",
+      "Sun position automatic end action",
+      "Compass direction",
+      "Direction tolerance start",
+      "Direction tolerance end",
+      "Pitch",
+      "Sun position automatic start offset",
+      "Sun position automatic end offset",
+      "Slightly open position"
     ]
   },
   {
@@ -1670,7 +2969,20 @@
     "inputs": [],
     "outputs": [],
     "parameters": [],
-    "note": "No Inputs/Outputs/Parameters tables; only a Properties table of configuration settings (Server address, Polling [s], Protocol, etc.) with no abbreviation codes."
+    "note": "No Inputs/Outputs/Parameters tables; only a Properties table of configuration settings (Server address, Polling [s], Protocol, etc.) with no abbreviation codes.",
+    "parameter_names": [
+      "Server address",
+      "Backup server address",
+      "Polling [s]",
+      "Backup polling [s]",
+      "Server timeout [s]",
+      "Protocol",
+      "Data format",
+      "Encryption Key",
+      "Account Number",
+      "Account prefix",
+      "Receiver number"
+    ]
   },
   {
     "name": "Selection Switch +/-",
@@ -1694,6 +3006,25 @@
       "Sts",
       "Rr",
       "Vdef"
+    ],
+    "input_names": [
+      "Value+",
+      "Value-",
+      "Set value",
+      "Off / Lock",
+      "Disable periphery control"
+    ],
+    "output_names": [
+      "Output",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Remanence input",
+      "Minimum value",
+      "Maximum value",
+      "Step size",
+      "Repetition rate",
+      "Default value"
     ]
   },
   {
@@ -1715,7 +3046,25 @@
       "API"
     ],
     "parameters": [],
-    "note": "No Parameters table; the page has a Properties table (Configuration, Interval[ms]) instead."
+    "note": "No Parameters table; the page has a Properties table (Configuration, Interval[ms]) instead.",
+    "input_names": [
+      "Activate sequence 1-8",
+      "Inputs 1-8",
+      "Select sequence",
+      "Off / Lock",
+      "Remanence input"
+    ],
+    "output_names": [
+      "Outputs 1-8",
+      "Current active sequence",
+      "Current program line",
+      "Text output",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Configuration",
+      "Interval[ms]"
+    ]
   },
   {
     "name": "Session Database Connector",
@@ -1749,6 +3098,35 @@
     ],
     "parameters": [
       "Td"
+    ],
+    "input_names": [
+      "Session start",
+      "Session end",
+      "User-ID",
+      "Custom input 1",
+      "Custom input 2",
+      "Custom input 3",
+      "Custom input 4",
+      "Custom input 5",
+      "Custom input 6",
+      "Custom input 7",
+      "Custom input 8",
+      "Custom input 9",
+      "Custom input 10",
+      "Custom input 11",
+      "Custom input 12",
+      "Custom input 13",
+      "Custom input 14",
+      "Custom input 15",
+      "Custom input 16"
+    ],
+    "output_names": [
+      "Log output",
+      "Session active",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Trigger Delay"
     ]
   },
   {
@@ -1781,7 +3159,34 @@
       "I2",
       "I3"
     ],
-    "note": "Parameters table lists some full-word labels (Demand, Period, Minimum Runtime) in the Abbreviation column; reproduced as printed."
+    "note": "Parameters table lists some full-word labels (Demand, Period, Minimum Runtime) in the Abbreviation column; reproduced as printed.",
+    "input_names": [
+      "Off / Lock",
+      "Trigger",
+      "Relative Mode: Price in the hour now +0 to +23",
+      "Absolute Mode: Price in the hour 00:00 to 23:00"
+    ],
+    "output_names": [
+      "Active Output",
+      "Current Price",
+      "Very High",
+      "High",
+      "Low",
+      "Very Low",
+      "Highest Price",
+      "Lowest Price",
+      "Average Price",
+      "Next Price",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Demand",
+      "Period",
+      "Minimum Runtime",
+      "Max",
+      "Variable Input 2",
+      "Variable Input 3"
+    ]
   },
   {
     "name": "Status Monitor",
@@ -1797,7 +3202,16 @@
       "API"
     ],
     "parameters": [],
-    "note": "No Parameters table; page has a Properties section instead (no abbreviation codes)."
+    "note": "No Parameters table; page has a Properties section instead (no abbreviation codes).",
+    "input_names": [
+      "Status"
+    ],
+    "output_names": [
+      "Text last change",
+      "Count state rest",
+      "Count state 1-10",
+      "API Connector"
+    ]
   },
   {
     "name": "Subtract",
@@ -1810,7 +3224,13 @@
     "parameters": [
       "V1-2"
     ],
-    "note": "Page has only Outputs and Parameters tables; no Inputs table."
+    "note": "Page has only Outputs and Parameters tables; no Inputs table.",
+    "output_names": [
+      "(O) = (V1) - (V2)"
+    ],
+    "parameter_names": [
+      "Value 1-2"
+    ]
   },
   {
     "name": "Switch (On/Off)",
@@ -1828,6 +3248,19 @@
     ],
     "parameters": [
       "Rem"
+    ],
+    "input_names": [
+      "Switch on",
+      "Switch off",
+      "Off / Lock",
+      "Disable periphery control"
+    ],
+    "output_names": [
+      "Output",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Remanence input"
     ]
   },
   {
@@ -1851,6 +3284,24 @@
       "SBr",
       "Lm",
       "Hs"
+    ],
+    "input_names": [
+      "Default screen",
+      "Presence",
+      "Do not disturb"
+    ],
+    "output_names": [
+      "Current display brightness",
+      "Charging active",
+      "Battery level",
+      "User interaction",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Display brightness",
+      "Screensaver brightness",
+      "Light mode",
+      "Header style"
     ]
   },
   {
@@ -1870,6 +3321,20 @@
     "parameters": [
       "Td",
       "Tu"
+    ],
+    "input_names": [
+      "Triggers output",
+      "Value 1-8",
+      "User-ID"
+    ],
+    "output_names": [
+      "Generated text",
+      "Generated text 1-4",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Trigger Delay",
+      "Update Interval"
     ]
   },
   {
@@ -1906,6 +3371,37 @@
       "BrBnP",
       "BrDef",
       "Brt"
+    ],
+    "input_names": [
+      "Presence",
+      "Do not Disturb",
+      "Light by Touch",
+      "Lighting active",
+      "Room brightness",
+      "Set Brightness",
+      "Off",
+      "Display On",
+      "Backlight On",
+      "Display Text"
+    ],
+    "output_names": [
+      "Current Brightness Backlight",
+      "Presence",
+      "Lighting Active",
+      "Bright",
+      "Room brightness",
+      "Brightness Display & status LEDs",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Dark and Presence Brightness",
+      "Dark and no Presence Brightness",
+      "Lighting and Presence Brightness",
+      "Lighting and no Presence Brightness",
+      "Bright and Presence Brightness",
+      "Bright and no Presence Brightness",
+      "Default Brightness",
+      "Brightness threshold"
     ]
   },
   {
@@ -1934,6 +3430,20 @@
       "Min",
       "Max",
       "D"
+    ],
+    "input_names": [
+      "Value",
+      "Enable"
+    ],
+    "output_names": [
+      "Value",
+      "Error"
+    ],
+    "parameter_names": [
+      "Minimum Change Interval",
+      "Minimum Value",
+      "Maximum Value",
+      "Delay"
     ]
   },
   {
@@ -1945,7 +3455,10 @@
     ],
     "outputs": [],
     "parameters": [],
-    "note": "Only an Inputs table (single entry 'I') plus a Properties table; no Outputs or Parameters tables."
+    "note": "Only an Inputs table (single entry 'I') plus a Properties table; no Outputs or Parameters tables.",
+    "input_names": [
+      "Input"
+    ]
   },
   {
     "name": "Wallbox",
@@ -1996,6 +3509,52 @@
       "Muv",
       "Cfp",
       "Mro"
+    ],
+    "input_names": [
+      "Enable charging",
+      "Enable charging priority",
+      "Vehicle Connected",
+      "Current charging power",
+      "Meter reading",
+      "Charging active",
+      "Set charging mode 1-5",
+      "Limit charging mode 1-5",
+      "Price charging mode 1-5",
+      "Price charging mode manual",
+      "User ID",
+      "Load shedding",
+      "Off / Lock",
+      "Reset meter reading outputs"
+    ],
+    "output_names": [
+      "Charging allowed",
+      "Vehicle connected",
+      "Current charging power",
+      "Current charging mode",
+      "Target charging power",
+      "Load shedding",
+      "Meter reading",
+      "Consumption current charge",
+      "Consumption last charge",
+      "Consumption today",
+      "Consumption this week",
+      "Consumption this month",
+      "Consumption this year",
+      "Last charge log",
+      "Charging active",
+      "Consumption yesterday",
+      "Consumption last month",
+      "Consumption last year",
+      "Charging costs last charge",
+      "User Id",
+      "Pulse Session ended",
+      "Pulse Session started",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Mode after unplugging the vehicle",
+      "Connection fee per hour",
+      "Meter reading offset"
     ]
   },
   {
@@ -2016,6 +3575,21 @@
       "PrEco",
       "PrPrio",
       "Cfp"
+    ],
+    "input_names": [
+      "Maximum total power",
+      "Power for Eco charging",
+      "Off / Lock"
+    ],
+    "output_names": [
+      "Current power",
+      "Assigned Power",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Price Eco",
+      "Price Priority",
+      "Connection fee per hour"
     ]
   },
   {
@@ -2049,6 +3623,34 @@
       "minTd",
       "Mld",
       "SoPos"
+    ],
+    "input_names": [
+      "Complete open",
+      "Complete close",
+      "Toggle",
+      "Position of window",
+      "Partial open with push & hold",
+      "Partial close with push & hold",
+      "Weather protection",
+      "Off / Lock",
+      "Is open",
+      "Is closed",
+      "Current position",
+      "Slightly Open"
+    ],
+    "output_names": [
+      "Open",
+      "Close",
+      "Position of Window",
+      "Target position",
+      "API Connector"
+    ],
+    "parameter_names": [
+      "Opening duration",
+      "Closing duration",
+      "Minimum travel time",
+      "Motor lock duration",
+      "Slightly Open Position"
     ]
   },
   {
@@ -2072,6 +3674,25 @@
       "Nc"
     ],
     "parameters": [],
-    "note": "No Parameters table; page has a Properties table instead (entry: Selection)."
+    "note": "No Parameters table; page has a Properties table instead (entry: Selection).",
+    "input_names": [
+      "Complete open",
+      "Complete close",
+      "Toggle",
+      "Position of window",
+      "Partial open with push & hold",
+      "Partial close with push & hold",
+      "Slightly Open",
+      "Weather protection",
+      "Off / Lock"
+    ],
+    "output_names": [
+      "API Connector",
+      "Open windows",
+      "Closed windows"
+    ],
+    "parameter_names": [
+      "Selection"
+    ]
   }
 ]
