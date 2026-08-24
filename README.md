@@ -60,6 +60,7 @@ python3 tools/loxcheck.py <config> --baseline baseline.json
 | [docs/format.md](docs/format.md) | The data model — objects, ports, wiring, references |
 | [docs/blocks.md](docs/blocks.md) | Function blocks: mapping KB names to config names, and how to work one out |
 | [docs/types.md](docs/types.md) | **Index of 168 block types and their 547 ports** — the thing that exists nowhere else |
+| [docs/kb-reference.md](docs/kb-reference.md) | **87 documented blocks with their 1135 abbreviation codes**, harvested and linked |
 | [docs/validation.md](docs/validation.md) | Why not an XSD, and what to check instead |
 | [docs/editing.md](docs/editing.md) | What's safe, what isn't, and the workflow around it |
 | [docs/workflow.md](docs/workflow.md) | Working together with `lox` |

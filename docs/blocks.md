@@ -100,6 +100,23 @@ blocks**.
 
 So the realistic ceiling for this index is somewhere near 87 — not 168.
 
+## What is available now
+
+| | |
+|---|---|
+| [types.md](types.md) | 168 config type names with their 547 observed ports |
+| [kb-reference.md](kb-reference.md) | 87 documented blocks with their 1135 abbreviation codes |
+| [data/types.json](../data/types.json) · [data/kb-blocks.json](../data/kb-blocks.json) | both, machine-readable |
+
+Both halves of the puzzle are now local and comparable. What is *not* solved is joining
+them automatically — see the negative result above. Identifying a block means putting the
+two side by side:
+
+```bash
+python3 tools/loxstat.py <config> --types | grep -i light   # what the config calls it
+grep -A6 'Lighting Controller' docs/kb-reference.md          # what the KB calls it
+```
+
 ## The method
 
 For each block type you actually use:

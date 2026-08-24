@@ -78,3 +78,43 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def render_reference(blocks, out):
+    """Render the harvested abbreviation codes as a reference table.
+
+    Codes only — no descriptions. Short factual identifiers plus a link to the source
+    page, i.e. an index into Loxone's documentation rather than a copy of it.
+    """
+    L = ["# KB abbreviation reference", "",
+         "Input, output and parameter **codes** for every documented Loxone function block,",
+         "harvested from the Knowledge Base with [`tools/loxkb.py`](../tools/loxkb.py).",
+         "",
+         "Codes only, deliberately: what each one *means* is on the linked page, which is",
+         "Loxone's to publish. This is the index you need when holding a config next to the",
+         "documentation — see [blocks.md](blocks.md).",
+         "",
+         "Ranges are printed as they appear (`Lc1-8`), not expanded.",
+         ""]
+    ok = [b for b in blocks if b.get("fetched")]
+    withab = [b for b in ok if (b.get("inputs") or b.get("outputs") or b.get("parameters"))]
+    L += [f"| | |", "|---|---:|",
+          f"| documented blocks | {len(ok)} |",
+          f"| with abbreviation tables | {len(withab)} |",
+          f"| codes captured | {sum(len(b.get('inputs') or []) + len(b.get('outputs') or []) + len(b.get('parameters') or []) for b in ok)} |",
+          ""]
+    for b in sorted(ok, key=lambda x: x["name"].lower()):
+        L.append(f"### [{b['name']}]({b['url']})")
+        L.append("")
+        if not (b.get("inputs") or b.get("outputs") or b.get("parameters")):
+            L += [f"*{b.get('note') or 'No abbreviation tables on this page.'}*", ""]
+            continue
+        for label, key in (("Inputs", "inputs"), ("Outputs", "outputs"), ("Parameters", "parameters")):
+            vals = b.get(key) or []
+            if vals:
+                L.append(f"**{label}** · `{'` `'.join(vals)}`")
+                L.append("")
+        if b.get("note"):
+            L += [f"> {b['note']}", ""]
+    Path(out).write_text("\n".join(L) + "\n")
+    return len(ok)
