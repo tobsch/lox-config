@@ -47,9 +47,11 @@ Without these, any check produces false positives:
 **Reading and checking is risk-free. Writing is not.** A bad upload replaces the running
 control system of a real house.
 
-Permitted are changes that **replace a single attribute value** — the counts of objects,
-ports and references stay exactly the same. Anything that mints or removes UUIDs
-(creating blocks, changing wiring) belongs in Loxone Config.
+This repo's own tools stay **read-only / single-attribute** by design: they may replace a
+single attribute value (object, port and reference counts stay identical), but anything
+that mints or removes UUIDs — creating blocks, changing wiring — they leave alone. For
+*that* there is a capable external writer, `lox-cli`: see **[Building logic
+blocks](#building-logic-blocks-via-lox-cli)** below (with its own safety rules).
 
 After every change:
 
@@ -59,6 +61,46 @@ python3 tools/loxcheck.py <config> --baseline baseline.json   # exit 1 = problem
 
 `loxcheck.py` answers **only**: is the file structurally intact? Whether a change is
 semantically right is visible in Loxone Config alone.
+
+## Building logic blocks (via `lox-cli`)
+
+For **creating and wiring** blocks the capable writer is
+[`eisber/lox-cli`](https://github.com/eisber/lox-cli) (Rust; reads *and* writes `.Loxone`,
+knows ~200 block types with connector maps).
+
+**Do not trust its `config add --help` alone.** The help lists only a handful of friendly
+control types (`memory, timer, light, presence, alarm-clock, …`), so an agent concludes
+"logic gates can't be added" — **wrong**. `--type` accepts **any** type from
+`lox-cli blocks list`, including the whole `logic` category (`And`, `Or`, `Not`, `Xor`, …).
+`blocks list` is the source of truth, not `--help`.
+
+Verified recipe — always on a **copy**, never the live file:
+
+```bash
+lox-cli config add --type Or --title "Kind schläft" copy.Loxone   # → block with ports I1/I2/Q
+lox-cli config wire-connector copy.Loxone "Kind schläft.I1" <source-port-uuid>
+lox-cli config layout   copy.Loxone <page>     # new blocks have no Px/Py → auto-arrange (ELK)
+lox-cli config validate copy.Loxone            # expect 0 errors
+```
+
+Gotchas — each one will trip an agent that hasn't been told:
+
+- **A raw `diff` on `.Loxone` is useless.** `lox-cli` re-serialises the whole file: adding
+  *one* block reports ~11 000 changed lines (identical content, re-emitted). Review inside
+  Loxone Config, or use `lox-cli config diff`.
+- **`config diff` has false positives** when control titles are duplicated. A real house has
+  many `I2` / `T5` / `<room>` duplicates; the diff mis-pairs them and reports a change that
+  is not in the data. Verify against `config controls` before believing it.
+- **New blocks carry no `Px/Py`** — they pile at 0,0 in the editor until `config layout`.
+- **Non-native IDs.** `lox-cli` mints random UUIDs and does **not** bump `NextObj/NextMem`.
+  Functionally fine (UUIDs only need to be unique) but not how Loxone Config numbers them,
+  so let the editor be the final authority on placement and IDs.
+- **Missing `IName` is usually fine** — many block types (e.g. `Memory` in real configs)
+  don't carry one; don't "fix" it.
+
+The safe loop is always: **copy → build/wire → `config layout` → `config validate` → open in
+Loxone Config to review & position → only then push to the Miniserver.** The editor, not a
+text diff, is your review instance.
 
 ## When testing
 
@@ -70,7 +112,16 @@ Real configs contain plain-text room and occupant names, device labels, serial n
 and the building's address and coordinates. UUIDs carry the Miniserver serial in their
 last segment.
 
-## Relationship to `lox`
+## Relationship to the `lox` CLIs
 
-[`lox`](https://github.com/discostu105/lox) fetches, versions and uploads. This repo looks
-inside the file. Details in [docs/workflow.md](docs/workflow.md).
+Two different external CLIs share the name — don't confuse them:
+
+- [`discostu105/lox`](https://github.com/discostu105/lox) — fetches, versions and uploads
+  the config (sync/backup). Read-only w.r.t. the file's contents.
+- [`eisber/lox-cli`](https://github.com/eisber/lox-cli) — reads **and writes** the
+  `.Loxone` (decodes LoxCC, adds/wires blocks, simulates, validates). The writer used in
+  [Building logic blocks](#building-logic-blocks-via-lox-cli).
+
+This repo looks **inside** the file (normalise, check, understand the format) and is the
+place to record hard-won format knowledge so the next agent doesn't relearn it. Details in
+[docs/workflow.md](docs/workflow.md) and [docs/building-logic.md](docs/building-logic.md).
